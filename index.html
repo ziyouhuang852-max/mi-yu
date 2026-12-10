@@ -382,6 +382,41 @@ table.zhuanggua .yao-cell .line.yin i{width:13px}
 table.zhuanggua .bian-cell{font-size:12.5px}
 }
 
+
+/* qimen */
+.qm-summary{margin:0 0 14px;color:var(--ink2);font-size:15px}
+.qm-summary b{color:var(--ink)}
+.qm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.qm-cell{border:1px solid var(--line2);border-radius:14px;padding:12px 13px;background:var(--card2);min-width:0}
+.qm-cell.zhifu{border-color:var(--gold);background:var(--gold-soft)}
+.qm-cell.center{border-style:dashed;text-align:center}
+.qm-cell-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:5px}
+.qm-god{font-weight:900;color:var(--gold);font-size:14.5px;white-space:nowrap}
+.qm-palace{color:var(--ink3);font-size:12.5px;white-space:nowrap}
+.qm-star{font-size:19px;font-weight:900;line-height:1.35;white-space:nowrap}
+.qm-stems{display:flex;justify-content:space-between;gap:6px;margin:6px 0 8px;color:var(--ink3);font-size:13px}
+.qm-stems span{white-space:nowrap}
+.qm-stems b{font-size:19px;margin-left:2px}
+.qm-cell-foot{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:26px}
+.qm-gate{font-weight:900;font-size:15.5px;border:1px solid var(--line);border-radius:999px;padding:0 10px;line-height:1.65;white-space:nowrap}
+.qm-gate.good{color:var(--wood);border-color:var(--wood)}
+.qm-gate.bad{color:var(--accent);border-color:var(--accent)}
+.qm-gate.mid{color:var(--gold);border-color:var(--gold)}
+.qm-gate.zhishi{box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent)}
+.qm-center-note{color:var(--ink2);font-size:13.5px;margin:4px 0 2px}
+.qm-legend{margin:0 0 16px;color:var(--ink3);font-size:13px}
+@media (max-width:640px){
+.qm-grid{gap:6px}
+.qm-cell{padding:9px 8px;border-radius:11px}
+.qm-god{font-size:13px}
+.qm-palace{font-size:11px}
+.qm-star{font-size:15.5px}
+.qm-stems{font-size:11.5px;margin:4px 0 6px}
+.qm-stems b{font-size:15px}
+.qm-gate{font-size:13.5px;padding:0 7px}
+.nav-links .nav-intro{display:none}
+}
+
 /* 工具入口一览 */
 .tool-entries{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .tool-entry{
@@ -621,8 +656,9 @@ width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid 
 <a href="#bazi" class="dup-link">就盘问事</a>
 <a href="#meihua">梅花起卦</a>
 <a href="#liuyao">六爻纳甲</a>
+<a href="#qimen">奇门遁甲</a>
 <a href="#shufang">书房</a>
-<a href="#intro">国学入门</a>
+<a href="#intro" class="nav-intro">国学入门</a>
 <button type="button" class="edit-btn edit-open" aria-label="打开创作者更改设置">更改</button>
 </div>
 </div>
@@ -632,7 +668,7 @@ width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid 
 <div class="wrap hero-in">
 <div>
 <h1 class="serif">古人把时间，<br>写成了<span class="hl" id="heroTitleWord">密语</span>。</h1>
-<p class="lede">年、月、日、时，八个字，就是一个人出厂时的天气。这里不收费算命，只把八字排盘、梅花易数、六爻纳甲这些老工具做成谁都能上手的免费小站。排完盘，还能就着自己的八字连着问姻缘、事业、财运、学业——讲文化，也陪你多认识自己一点。</p>
+<p class="lede">年、月、日、时，八个字，就是一个人出厂时的天气。这里不收费算命，只把八字排盘、梅花易数、六爻纳甲、奇门遁甲这些老工具做成谁都能上手的免费小站。排完盘，还能就着自己的八字连着问姻缘、事业、财运、学业——讲文化，也陪你多认识自己一点。</p>
 <div class="hero-cta">
 <a class="btn btn-primary" href="#bazi">排盘并问事</a>
 <a class="btn btn-ghost" href="#meihua">起一卦看看</a>
@@ -643,8 +679,9 @@ width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid 
 <a class="tool-entry" href="#bazi"><b class="serif">八字排盘 · 就盘问事</b><span>填生辰与出生地排四柱、大运、格局喜用，再就着这张盘连着问姻缘、事业、财运。</span></a>
 <a class="tool-entry" href="#meihua"><b class="serif">梅花易数</b><span>心里默念一件事，用此刻时间或随手报两个数字起卦，看本卦、互卦、变卦。</span></a>
 <a class="tool-entry" href="#liuyao"><b class="serif">六爻纳甲</b><span>三枚铜钱摇六爻，自动装卦：卦宫、纳甲、六亲、世应、六神与用神旺衰。</span></a>
+<a class="tool-entry" href="#qimen"><b class="serif">奇门遁甲</b><span>以起局时刻排时家奇门转盘：阴阳遁局数、值符值使、九宫星门神，一眼看全。</span></a>
 <a class="tool-entry" href="#shufang"><b class="serif">书房</b><span>站长上架的古籍书库，按分类浏览、搜索，在线读 txt/md，或打开、下载 PDF 与 EPUB。</span></a>
-<a class="tool-entry" href="#intro" style="grid-column:1/-1"><b class="serif">紫微斗数 <span class="soon-tag">筹备中</span></b><span>安星排盘还在打磨校验，确认无误后再开放——宁可慢，不排错盘。现在点开可先读入门短文。</span></a>
+<a class="tool-entry" href="#intro"><b class="serif">紫微斗数 <span class="soon-tag">筹备中</span></b><span>安星排盘还在打磨校验，确认无误后再开放——宁可慢，不排错盘。现在点开可先读入门短文。</span></a>
 </div>
 <div class="repo-line">
 <div class="repo-line-row">
@@ -994,10 +1031,68 @@ width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid 
 </div>
 </section>
 
+<!-- 奇门遁甲 -->
+<section id="qimen">
+<div class="sec-head">
+<h2 class="serif"><span class="no">其五</span>奇门遁甲 · 起局</h2>
+<p>奇门以时间为局：先选想问的事，心里默念着它，用此刻或自选的日期时间起局。按拆补法时家奇门转盘排盘，排出阴阳遁局数、值符值使与九宫的星、门、神和天盘地盘干，再按所问之事看用神落宫。盘面是镜子，不是判决书。</p>
+</div>
+<div class="card">
+<form id="qimenForm" novalidate>
+<div class="form-grid">
+<fieldset class="topic-field">
+<legend>想问的事</legend>
+<div class="topic-options" role="radiogroup" aria-label="奇门想问的事">
+<label class="topic-option"><input type="radio" name="qimenTopic" value="zonghe" checked><span>综合</span></label>
+<label class="topic-option"><input type="radio" name="qimenTopic" value="yinyuan"><span>感情</span></label>
+<label class="topic-option"><input type="radio" name="qimenTopic" value="shiye"><span>事业</span></label>
+<label class="topic-option"><input type="radio" name="qimenTopic" value="caiyun"><span>财运</span></label>
+<label class="topic-option"><input type="radio" name="qimenTopic" value="xueye"><span>学业</span></label>
+<label class="topic-option"><input type="radio" name="qimenTopic" value="jiankang"><span>健康</span></label>
+</div>
+</fieldset>
+<div class="field" style="grid-column:span 2">
+<label for="qimenQuestion">具体想问什么（可不填，只留在本页）</label>
+<input type="text" id="qimenQuestion" maxlength="60" placeholder="例如：这件事接下来顺不顺">
+</div>
+<div class="field">
+<label for="qimenDate">起局日期</label>
+<input type="date" id="qimenDate" required>
+</div>
+<div class="field">
+<label for="qimenTime">起局时间</label>
+<input type="time" id="qimenTime" required>
+</div>
+</div>
+<div class="form-actions">
+<button type="submit" class="btn btn-primary">以所选时间起局</button>
+<button type="button" class="btn btn-ghost" id="qimenNowBtn" aria-label="用当前时间重新起局">以此刻起局</button>
+<span class="form-hint">默认用当前时间起局，也可改成任意日期时间。节气按太阳黄经推算、元别按日干支符头（拆补法）；23 点后按次日子时。节气交界前后，局数请再核对。</span>
+</div>
+<div class="error" id="qimenError" role="alert"></div>
+</form>
+
+<div class="result" id="qimenResult" aria-live="polite">
+<div class="result-head">
+<h3 class="serif" id="qimenTitle">奇门局</h3>
+<span class="meta" id="qimenMeta"></span>
+<div class="result-actions">
+<button type="button" class="copy-btn" id="copyQimen" aria-label="复制奇门遁甲排盘结果文字">复制结果</button>
+<button type="button" class="copy-btn" id="saveQimenImg" aria-label="把奇门遁甲排盘结果保存为图片">保存为图片</button>
+</div>
+</div>
+<p class="qm-summary" id="qimenSummary"></p>
+<div class="qm-grid" id="qimenGrid" aria-label="奇门九宫盘"></div>
+<p class="qm-legend">九宫按洛书方位排：上南下北、左东右西。金底为值符宫，红圈的门为值使门；「空」为空亡所临之宫，「马」为马星，「日」「时」为日干、时干在天盘的落宫。中五宫无星无门，天禽寄坤二宫与天芮同宫。</p>
+<div class="verdict" id="qimenVerdict"></div>
+</div>
+</div>
+</section>
+
 <!-- 书房 -->
 <section id="shufang">
 <div class="sec-head">
-<h2 class="serif"><span class="no">其五</span>书房</h2>
+<h2 class="serif"><span class="no">其六</span>书房</h2>
 <p>站长上架的古籍，按分类放在这里供大家浏览。古籍原文为公版内容，仅供文化学习；访客只能浏览、阅读与下载，上架新书仅限站长本人。</p>
 </div>
 <div class="card">
@@ -1093,7 +1188,7 @@ width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid 
 <!-- 国学入门 -->
 <section id="intro">
 <div class="sec-head">
-<h2 class="serif"><span class="no">其六</span>国学入门</h2>
+<h2 class="serif"><span class="no">其七</span>国学入门</h2>
 <p>工具之外，慢慢把道理讲清楚。先放三篇短的，点开就能读。</p>
 </div>
 <div class="articles">
@@ -1130,7 +1225,7 @@ width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid 
 <div class="frow">
 <span class="seal">密</span>
 <b class="serif" id="footBrand" style="letter-spacing:.3em">密语</b>
-<span>八字 · 梅花易数 · 六爻纳甲 · 书房 · 国学文化分享</span>
+<span>八字 · 梅花易数 · 六爻纳甲 · 奇门遁甲 · 书房 · 国学文化分享</span>
 <button type="button" class="edit-btn edit-open">更改设置</button>
 </div>
 <p class="creator-line"><span>创作者：<b>Ryan M</b></span><span class="creator-sep" aria-hidden="true">·</span><span>可通过分享链接在自己的 Muse 中打开使用</span></p>
@@ -3296,6 +3391,396 @@ paras.map(function(t){ return t.replace(/<[^>]+>/g, "");}).join("\n") +
 document.getElementById("liuyaoResult").classList.add("show");
 }
 
+/* ================= 奇门遁甲（时家奇门转盘 · 拆补法） ================= */
+var QM_NUM_CN = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+var QM_PALACES = {
+1:{name:"坎", el:"水", branches:[0]},
+2:{name:"坤", el:"土", branches:[7, 8]},
+3:{name:"震", el:"木", branches:[3]},
+4:{name:"巽", el:"木", branches:[4, 5]},
+5:{name:"中", el:"土", branches:[]},
+6:{name:"乾", el:"金", branches:[10, 11]},
+7:{name:"兑", el:"金", branches:[9]},
+8:{name:"艮", el:"土", branches:[1, 2]},
+9:{name:"离", el:"火", branches:[6]}
+};
+var QM_STAR_HOME = {1:"天蓬", 2:"天芮·天禽", 3:"天冲", 4:"天辅", 5:"天芮·天禽", 6:"天心", 7:"天柱", 8:"天任", 9:"天英"};
+var QM_GATE_HOME = {1:"休门", 2:"死门", 3:"伤门", 4:"杜门", 5:"死门", 6:"开门", 7:"惊门", 8:"生门", 9:"景门"};
+/* 二十四节气自冬至起，每 15° 黄经一节气；ju 为上/中/下元局数 */
+var QM_JIEQI = [
+{name:"冬至", yang:true, ju:[1,7,4]}, {name:"小寒", yang:true, ju:[2,8,5]},
+{name:"大寒", yang:true, ju:[3,9,6]}, {name:"立春", yang:true, ju:[8,5,2]},
+{name:"雨水", yang:true, ju:[9,6,3]}, {name:"惊蛰", yang:true, ju:[1,7,4]},
+{name:"春分", yang:true, ju:[3,9,6]}, {name:"清明", yang:true, ju:[4,1,7]},
+{name:"谷雨", yang:true, ju:[5,2,8]}, {name:"立夏", yang:true, ju:[4,1,7]},
+{name:"小满", yang:true, ju:[5,2,8]}, {name:"芒种", yang:true, ju:[6,3,9]},
+{name:"夏至", yang:false, ju:[9,3,6]}, {name:"小暑", yang:false, ju:[8,2,5]},
+{name:"大暑", yang:false, ju:[7,1,4]}, {name:"立秋", yang:false, ju:[2,5,8]},
+{name:"处暑", yang:false, ju:[1,4,7]}, {name:"白露", yang:false, ju:[9,3,6]},
+{name:"秋分", yang:false, ju:[7,1,4]}, {name:"寒露", yang:false, ju:[6,9,3]},
+{name:"霜降", yang:false, ju:[5,8,2]}, {name:"立冬", yang:false, ju:[6,9,3]},
+{name:"小雪", yang:false, ju:[5,8,2]}, {name:"大雪", yang:false, ju:[4,7,1]}
+];
+var QM_TOPIC_LABELS = {zonghe:"综合", yinyuan:"感情", shiye:"事业", caiyun:"财运", xueye:"学业", jiankang:"健康"};
+var QM_GATE_NATURE = {"休门":1, "生门":1, "开门":1, "杜门":0, "景门":0, "伤门":-1, "死门":-1, "惊门":-1};
+var QM_GOD_NATURE = {"值符":1, "太阴":1, "六合":1, "九天":1, "九地":0, "腾蛇":-1, "白虎":-1, "玄武":-1};
+var QM_ADVICE = {
+zonghe:{good:"盘面气势偏顺，适合按计划主动推进；顺时也别把话说满，留一点余地。",
+mid:"盘面不偏不倚，事情多半要靠耐心磨；先把能确定的部分做好，不确定的等信号。",
+bad:"盘面偏滞，阻力多半不在表面；宜缓不宜硬闯，先补信息、借力，再找时机。"},
+yinyuan:{good:"感情线偏顺，适合自然、轻松地多相处；真诚和边界感，比任何技巧都管用。",
+mid:"感情线不温不火，节奏还没对上；保持正常联系，不猜测、不加码，等对方主动的信号。",
+bad:"感情线偏滞，强行推进容易变成尴尬；先收一收单方面的付出，把自己的生活过好。"},
+shiye:{good:"事业线偏顺，适合主动争取、把想法摆到台面上；有贵人助力时记得接住。",
+mid:"事业线平稳，靠积累和口碑慢慢推；先把手头的事做扎实，机会多在细节里。",
+bad:"事业线偏滞，规则与压力偏重；先补短板、守规矩，别在阻力最大时硬闯。"},
+caiyun:{good:"财运线偏顺，正财与经营所得可期；顺时更要守住预算，不借贷投机。",
+mid:"财运线平稳，适合稳扎稳打、记账储蓄；大额支出先放一放，过几天再决定。",
+bad:"财运线偏滞，宜守不宜攻；捂紧钱包、核对账目，任何「稳赚」的说法都先打问号。"},
+xueye:{good:"学业线偏顺，适合攻难点、请教老师；把状态保持住，分数由准备决定。",
+mid:"学业线平稳，靠方法与节奏取胜；把错题和薄弱环节排个序，逐个清掉。",
+bad:"学业线偏滞，容易分心或钻牛角尖；先调作息、换个方法，别跟一道题死磕。"},
+jiankang:{good:"盘面气势偏顺，也别因此透支；作息、饮食、运动调顺，身体自然给回馈。",
+mid:"盘面平稳，留意身体发出的小信号；睡够觉、吃好饭，比什么补品都实在。",
+bad:"盘面偏滞，更要把身体当回事；该休息就休息、该检查就检查，别硬扛。"}
+};
+var lastQimenText = "";
+
+function qmPalaceName(num){ return QM_PALACES[num].name + QM_NUM_CN[num] + "宫"; }
+function qmBranchPalace(branch){
+for (var n = 1; n <= 9; n++){
+if (QM_PALACES[n].branches.indexOf(branch) >= 0) return n;
+}
+return 5;
+}
+function qmRelText(pal, dayPal){
+if (pal.num === dayPal.num) return "与日干同宫，事情与你贴得很近，感受最直接";
+if (pal.el === dayPal.el) return "与日干宫比和（同属" + pal.el + "），气场相近，沟通成本低";
+if (GENERATES[pal.el] === dayPal.el) return "用神宫（" + pal.el + "）生扶日干宫（" + dayPal.el + "），有助力、有收获之象";
+if (GENERATES[dayPal.el] === pal.el) return "日干宫（" + dayPal.el + "）生用神宫（" + pal.el + "），你在为这件事付出，先掂量值不值得";
+if (CONTROLS[pal.el] === dayPal.el) return "用神宫（" + pal.el + "）克日干宫（" + dayPal.el + "），压力与阻碍偏大，宜缓不宜硬闯";
+return "日干宫（" + dayPal.el + "）克用神宫（" + pal.el + "），主动权偏在你手里，但要花力气";
+}
+function qmScore(pal, dayPal){
+var score = (QM_GATE_NATURE[pal.gate] || 0) + (QM_GOD_NATURE[pal.god] || 0);
+if (pal.kong) score -= 1;
+if (pal.num !== dayPal.num){
+if (GENERATES[pal.el] === dayPal.el) score += 1;
+else if (CONTROLS[pal.el] === dayPal.el) score -= 1;
+else if (GENERATES[dayPal.el] === pal.el) score -= 1;
+else if (CONTROLS[dayPal.el] === pal.el) score += 1;
+}
+return score;
+}
+function qmDesc(label, pal){
+return label + "落<b>" + qmPalaceName(pal.num) + "</b>（" + pal.el + "），临" + pal.god + "、" +
+pal.star + "、" + pal.gate + (pal.kong? "，逢<b>空亡</b>": "") + (pal.ma? "，临马星": "");
+}
+
+function castQimen(instant, topic, question){
+var y = instant.getFullYear(), mo = instant.getMonth() + 1, d = instant.getDate();
+var hh = instant.getHours(), mm = instant.getMinutes();
+var p = pillarsAt(instant, {y:y, m:mo, d:d, hour:hh});
+if (hh >= 23){ /* 晚子时按次日日柱 */
+var nd = new Date(y, mo - 1, d + 1);
+var dIdx = dayPillarIndex(nd.getFullYear(), nd.getMonth() + 1, nd.getDate());
+p.day = {stem:mod(dIdx, 10), branch:mod(dIdx, 12), idx:dIdx};
+p.hour = {stem:hourStemIndex(p.day.stem, 0), branch:0};
+}
+
+/* 节气与元别（拆补法） */
+var jieqi = QM_JIEQI[Math.floor(mod(sunLongitude(instant) - 270, 360) / 15)];
+var fuBranch = mod(p.day.idx - (p.day.stem % 5), 12); /* 符头：最近的甲/己日 */
+var yuanIdx = [0, 6, 3, 9].indexOf(fuBranch) >= 0? 0:
+([2, 8, 5, 11].indexOf(fuBranch) >= 0? 1: 2);
+var yuanName = ["上元", "中元", "下元"][yuanIdx];
+var ju = jieqi.ju[yuanIdx];
+var yang = jieqi.yang;
+var dunName = (yang? "阳遁": "阴遁") + QM_NUM_CN[ju] + "局";
+
+/* 地盘：戊起局数宫，戊己庚辛壬癸丁丙乙，阳顺阴逆 */
+var earth = {}, earthByStem = {};
+var earthOrder = [4, 5, 6, 7, 8, 9, 3, 2, 1];
+var pos = ju;
+earthOrder.forEach(function(stem){
+earth[pos] = stem;
+earthByStem[stem] = pos;
+pos = yang? pos % 9 + 1: mod(pos - 2, 9) + 1;
+});
+
+/* 旬首遁甲、空亡、马星 */
+var hourIdx = 0;
+for (var i = 0; i < 60; i++){
+if (i % 10 === p.hour.stem && i % 12 === p.hour.branch) hourIdx = i;
+}
+var xunStart = hourIdx - (hourIdx % 10);
+var xunYiStem = [4, 5, 6, 7, 8, 9][xunStart / 10];
+var kongBranches = [mod(xunStart + 10, 12), mod(xunStart + 11, 12)];
+var maBranch = [8, 0, 4].indexOf(p.hour.branch) >= 0? 2:
+([2, 6, 10].indexOf(p.hour.branch) >= 0? 8:
+([5, 9, 1].indexOf(p.hour.branch) >= 0? 11: 5));
+
+var xunPalace = earthByStem[xunYiStem];
+var zhifuStar = xunPalace === 5? "天禽": QM_STAR_HOME[xunPalace];
+var zhishiGate = QM_GATE_HOME[xunPalace];
+
+/* 值符随时干（时干甲用旬首仪宫，落中五寄坤二） */
+var zhifuPalace = p.hour.stem === 0? xunPalace: earthByStem[p.hour.stem];
+if (zhifuPalace === 5) zhifuPalace = 2;
+
+/* 九星转盘：外八宫顺时针环排，星携本位宫地盘干为天盘干 */
+var ring = [1, 8, 3, 4, 9, 2, 7, 6];
+var homeSlot = xunPalace === 5? 2: xunPalace;
+var starOffset = ring.indexOf(zhifuPalace) - ring.indexOf(homeSlot);
+var stars = {}, skyStems = {};
+ring.forEach(function(pal, i){
+var home = ring[mod(i - starOffset, 8)];
+stars[pal] = QM_STAR_HOME[home];
+skyStems[pal] = [earth[home]];
+if (home === 2) skyStems[pal].push(earth[5]); /* 芮携坤二干，禽携中五干 */
+});
+
+/* 值使随时宫：自旬首宫按时辰序数，阳顺阴逆，落中五寄坤二；八门顺时针环排 */
+var zhishiPalace = xunPalace;
+for (var s = 0; s < hourIdx % 10; s++){
+zhishiPalace = yang? zhishiPalace % 9 + 1: mod(zhishiPalace - 2, 9) + 1;
+}
+if (zhishiPalace === 5) zhishiPalace = 2;
+var gateOrder = ["休门", "生门", "伤门", "杜门", "景门", "死门", "惊门", "开门"];
+var gateOffset = ring.indexOf(zhishiPalace) - gateOrder.indexOf(zhishiGate);
+var gates = {};
+ring.forEach(function(pal, i){ gates[pal] = gateOrder[mod(i - gateOffset, 8)];});
+
+/* 八神：值符临值符星落宫，阳顺阴逆 */
+var godOrder = ["值符", "腾蛇", "太阴", "六合", "白虎", "玄武", "九地", "九天"];
+var gods = {};
+var zhifuRingIdx = ring.indexOf(zhifuPalace);
+godOrder.forEach(function(god, k){
+gods[ring[mod(zhifuRingIdx + (yang? k: -k), 8)]] = god;
+});
+
+/* 组装九宫 */
+function skyPalaceOf(stem){
+if (stem === 0) return zhifuPalace; /* 甲遁于旬首仪，随值符 */
+for (var n = 1; n <= 9; n++){
+if (skyStems[n] && skyStems[n].indexOf(stem) >= 0) return n;
+}
+return zhifuPalace;
+}
+var dayPalaceNum = skyPalaceOf(p.day.stem);
+var hourPalaceNum = skyPalaceOf(p.hour.stem);
+var palaces = {};
+for (var n = 1; n <= 9; n++){
+palaces[n] = {
+num:n, name:QM_PALACES[n].name, el:QM_PALACES[n].el,
+earthStem:earth[n],
+skyStems:skyStems[n] || [],
+star:stars[n] || "", gate:gates[n] || "", god:gods[n] || "",
+kong:QM_PALACES[n].branches.some(function(b){ return kongBranches.indexOf(b) >= 0;}),
+ma:QM_PALACES[n].branches.indexOf(maBranch) >= 0,
+isDay:dayPalaceNum === n, isHour:hourPalaceNum === n
+};
+}
+function palaceByGate(gate){ for (var k = 1; k <= 9; k++) if (palaces[k].gate === gate) return palaces[k]; return palaces[zhifuPalace];}
+function palaceByGod(god){ for (var k = 1; k <= 9; k++) if (palaces[k].god === god) return palaces[k]; return palaces[zhifuPalace];}
+function palaceByStar(star){ for (var k = 1; k <= 9; k++) if (palaces[k].star.indexOf(star) >= 0) return palaces[k]; return palaces[zhifuPalace];}
+function palaceBySkyStem(stem){ return palaces[skyPalaceOf(stem)];}
+var dayPal = palaces[dayPalaceNum];
+
+/* 渲染九宫盘（洛书方位） */
+var gridOrder = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+document.getElementById("qimenGrid").innerHTML = gridOrder.map(function(num){
+var pal = palaces[num];
+if (num === 5){
+return '<div class="qm-cell center">' +
+'<div class="qm-cell-top"><span class="qm-god">寄坤二宫</span>' +
+'<span class="qm-palace">中五宫 · 土</span></div>' +
+'<div class="qm-star serif">天禽寄坤二</div>' +
+'<div class="qm-stems"><span>天 <b>—</b></span><span>地 <b class="el-' + STEM_EL[pal.earthStem] + '">' +
+STEMS[pal.earthStem] + "</b></span></div>" +
+'<p class="qm-center-note">中五无星无门<br>与天芮同宫</p></div>';
+}
+var tags = "";
+if (num === zhishiPalace) tags += '<span class="tag-mark dong">值使</span>';
+if (pal.kong) tags += '<span class="tag-mark kong">空</span>';
+if (pal.ma) tags += '<span class="tag-mark">马</span>';
+if (pal.isDay) tags += '<span class="tag-mark">日</span>';
+if (pal.isHour) tags += '<span class="tag-mark">时</span>';
+var gateNature = QM_GATE_NATURE[pal.gate];
+var gateCls = "qm-gate " + (gateNature > 0? "good": gateNature < 0? "bad": "mid") +
+(num === zhishiPalace? " zhishi": "");
+return '<div class="qm-cell' + (num === zhifuPalace? " zhifu": "") + '">' +
+'<div class="qm-cell-top"><span class="qm-god">' + pal.god + "</span>" +
+'<span class="qm-palace">' + qmPalaceName(num) + " · " + pal.el + "</span></div>" +
+'<div class="qm-star serif">' + pal.star + "</div>" +
+'<div class="qm-stems"><span>天 ' + pal.skyStems.map(function(st){
+return '<b class="el-' + STEM_EL[st] + '">' + STEMS[st] + "</b>";
+}).join("") + '</span><span>地 <b class="el-' + STEM_EL[pal.earthStem] + '">' +
+STEMS[pal.earthStem] + "</b></span></div>" +
+'<div class="qm-cell-foot"><span class="' + gateCls + '">' + pal.gate + "</span>" + tags + "</div></div>";
+}).join("");
+
+var topicLabel = QM_TOPIC_LABELS[topic] || "综合";
+var dateText = y + "年" + mo + "月" + d + "日 " +
+String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+document.getElementById("qimenTitle").textContent = dunName + " · 值符" + zhifuStar;
+document.getElementById("qimenMeta").textContent =
+"问" + topicLabel + (question? "：" + question: "") + " · " + dateText + " 起局";
+var summaryText =
+"四柱 " + gz(p.year) + "年 " + gz(p.month) + "月 " + gz(p.day) + "日 " + gz(p.hour) + "时 · " +
+jieqi.name + yuanName + " · " + dunName + " · " + gzName(xunStart) + "旬（甲遁于" + STEMS[xunYiStem] + "） · " +
+"值符" + zhifuStar + "落" + qmPalaceName(zhifuPalace) + " · 值使" + zhishiGate + "落" + qmPalaceName(zhishiPalace) +
+" · 空亡" + kongBranches.map(function(b){ return BRANCHES[b];}).join("") +
+" · 马星" + BRANCHES[maBranch] + "（" + qmPalaceName(qmBranchPalace(maBranch)) + "）";
+var summaryParts = summaryText.split(" · ");
+document.getElementById("qimenSummary").innerHTML =
+"<b>" + dunName + "</b> · " + summaryParts[1] + " · " + summaryParts.slice(3).join(" · ") +
+"<br>四柱：" + gz(p.year) + "年 " + gz(p.month) + "月 " + gz(p.day) + "日 " + gz(p.hour) + "时" +
+(hh >= 23? "（晚子时按次日）": "");
+
+/* 解读：按所问之事取用神 */
+var paras = [];
+paras.push("<p><span class=\"kw\">" + dunName + "</span>，值符" + zhifuStar + "与值使" + zhishiGate +
+(zhifuPalace === zhishiPalace?
+"同落<b>" + qmPalaceName(zhifuPalace) + "</b>，星门同宫，事情的焦点集中在一处":
+"分落<b>" + qmPalaceName(zhifuPalace) + "</b>与<b>" + qmPalaceName(zhishiPalace) + "</b>，主导与执行不在一处，要两边兼顾") +
+"。日干" + STEMS[p.day.stem] + "（代表你）" +
+(p.day.stem === 0? "为甲，遁于旬首仪，随值符": "在天盘") + "落<b>" + qmPalaceName(dayPalaceNum) +
+"</b>，时干" + STEMS[p.hour.stem] + "（代表所问之事）落<b>" + qmPalaceName(hourPalaceNum) + "</b>。</p>");
+
+var yongList = [], primary = null;
+if (topic === "yinyuan"){
+yongList = [
+{label:"乙奇（女方）", pal:palaceBySkyStem(1)},
+{label:"庚（男方）", pal:palaceBySkyStem(6)},
+{label:"六合（感情）", pal:palaceByGod("六合")}
+];
+primary = yongList[2].pal;
+} else if (topic === "shiye"){
+yongList = [
+{label:"开门（事业）", pal:palaceByGate("开门")},
+{label:"值符（主导与贵人）", pal:palaces[zhifuPalace]}
+];
+primary = yongList[0].pal;
+} else if (topic === "caiyun"){
+yongList = [
+{label:"生门（财源）", pal:palaceByGate("生门")},
+{label:"戊（资本）", pal:palaceBySkyStem(4)}
+];
+primary = yongList[0].pal;
+} else if (topic === "xueye"){
+yongList = [
+{label:"天辅（学业）", pal:palaceByStar("天辅")},
+{label:"景门（文书考试）", pal:palaceByGate("景门")}
+];
+primary = yongList[0].pal;
+} else if (topic === "jiankang"){
+yongList = [
+{label:"天芮（病星）", pal:palaceByStar("天芮")},
+{label:"死门", pal:palaceByGate("死门")}
+];
+primary = yongList[0].pal;
+} else {
+yongList = [
+{label:"值符", pal:palaces[zhifuPalace]},
+{label:"值使" + zhishiGate, pal:palaces[zhishiPalace]}
+];
+primary = yongList[0].pal;
+}
+var yongText = yongList.map(function(item){ return qmDesc(item.label, item.pal);}).join("；");
+var extra = "";
+if (topic === "yinyuan"){
+var yiPal = yongList[0].pal, gengPal = yongList[1].pal;
+var opposite = {1:9, 9:1, 8:2, 2:8, 3:7, 7:3, 4:6, 6:4};
+if (yiPal.num === gengPal.num) extra = "乙庚同宫，两边离得近、纠缠也深，话要说清、边界要立住。";
+else if (opposite[yiPal.num] === gengPal.num) extra = "乙庚对冲，两边节奏对不上，一方想推进、另一方在收着，硬碰容易变成争执。";
+else if (GENERATES[yiPal.el] === gengPal.el) extra = "乙宫生庚宫，女方对这段关系有滋养之意。";
+else if (GENERATES[gengPal.el] === yiPal.el) extra = "庚宫生乙宫，男方付出偏多，注意别变成单方面。";
+else if (CONTROLS[yiPal.el] === gengPal.el || CONTROLS[gengPal.el] === yiPal.el) extra = "乙庚相克，两边容易互相消耗，先把沟通方式调顺。";
+else extra = "乙庚比和，两边气场相近，顺其自然相处即可。";
+if (primary.kong) extra += "六合逢空亡，感情这条线目前落空，强行捅破容易尴尬，先等填实冲开的时机。";
+}
+paras.push("<p><b>所问 · " + topicLabel + "：</b>" + yongText + "。" + qmRelText(primary, dayPal) + "。" + extra + "</p>");
+
+var score = qmScore(primary, dayPal);
+var level = score >= 1? "good": score <= -1? "bad": "mid";
+var levelText = level === "good"? "偏顺": level === "bad"? "偏滞": "平稳待时";
+paras.push("<p><b>倾向：</b>综合用神落宫的门、神、空亡与日干宫生克，这一局对所问之事<b>" + levelText +
+"</b>。" + QM_ADVICE[topic][level] + "</p>");
+if (topic === "jiankang"){
+paras.push("<p>卦象不能替代检查与诊断；身体不适请及时就医、按时体检，作息与饮食调顺比什么都实在。</p>");
+}
+if (topic === "caiyun"){
+paras.push("<p>卦象不作任何投资依据；守住预算、不借贷投机，是任何卦象下都成立的稳妥做法。</p>");
+}
+paras.push("<p style=\"color:var(--ink3);font-size:13.5px\">以上为拆补法时家奇门转盘的传统文化娱乐解读，所有内容纯属虚构，不作任何现实决策依据。</p>");
+document.getElementById("qimenVerdict").innerHTML = paras.join("");
+
+var plateText = gridOrder.map(function(num){
+var pal = palaces[num];
+if (num === 5) return "中五宫 地盘" + STEMS[pal.earthStem] + "（天禽寄坤二，与天芮同宫）";
+return qmPalaceName(num) + " " + pal.god + " " + pal.star +
+" 天盘" + pal.skyStems.map(function(st){ return STEMS[st];}).join("") +
+" 地盘" + STEMS[pal.earthStem] + " " + pal.gate +
+(num === zhifuPalace? " 值符宫": "") + (num === zhishiPalace? " 值使": "") +
+(pal.kong? " 空亡": "") + (pal.ma? " 马星": "") +
+(pal.isDay? " 日干": "") + (pal.isHour? " 时干": "");
+}).join("\n");
+lastQimenText = "\n" +
+"所问 · " + topicLabel + (question? "：" + question: "") + "\n" +
+dateText + " 起局 · " + summaryText + "\n" +
+plateText + "\n" +
+paras.map(function(t){ return t.replace(/<[^>]+>/g, "");}).join("\n") +
+"\n（文化娱乐，所有内容纯属虚构）";
+
+document.getElementById("qimenResult").classList.add("show");
+}
+
+function qmSetNow(){
+var now = new Date();
+document.getElementById("qimenDate").value =
+now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" +
+String(now.getDate()).padStart(2, "0");
+document.getElementById("qimenTime").value =
+String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+}
+function castQimenFromForm(){
+var err = document.getElementById("qimenError");
+err.classList.remove("show");
+var dateVal = document.getElementById("qimenDate").value;
+var timeVal = document.getElementById("qimenTime").value;
+var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateVal || "");
+var tm = /^(\d{2}):(\d{2})$/.exec(timeVal || "");
+if (!dm || !tm){
+err.textContent = "请填完整的起局日期与时间。";
+err.classList.add("show");
+return;
+}
+var y = parseInt(dm[1], 10), mo = parseInt(dm[2], 10), d = parseInt(dm[3], 10);
+var hh = parseInt(tm[1], 10), mm = parseInt(tm[2], 10);
+var instant = new Date(y, mo - 1, d, hh, mm);
+if (y < 1900 || y > 2100 || instant.getFullYear() !== y ||
+instant.getMonth() !== mo - 1 || instant.getDate() !== d){
+err.textContent = "日期不对，请填 1900–2100 年之间的真实日期。";
+err.classList.add("show");
+return;
+}
+var topicEl = document.querySelector('input[name="qimenTopic"]:checked');
+var topic = topicEl? topicEl.value: "zonghe";
+castQimen(instant, topic, document.getElementById("qimenQuestion").value.trim());
+}
+window.castQimenFromForm = castQimenFromForm;
+document.getElementById("qimenForm").addEventListener("submit", function(ev){
+ev.preventDefault();
+castQimenFromForm();
+});
+document.getElementById("qimenNowBtn").addEventListener("click", function(){
+qmSetNow();
+castQimenFromForm();
+});
+qmSetNow();
+castQimenFromForm();
+
 /* ================= 复制 ================= */
 function bindCopy(btnId, getText){
 var btn = document.getElementById(btnId);
@@ -3318,6 +3803,7 @@ document.body.removeChild(ta);
 bindCopy("copyBazi", function(){ return lastBaziText + (askHistory.length ? "\n\n问事记录：\n" + askHistory.join("\n\n") : "");});
 bindCopy("copyMeihua", function(){ return lastMeihuaText;});
 bindCopy("copyLiuyao", function(){ return lastLiuyaoText;});
+bindCopy("copyQimen", function(){ return lastQimenText;});
 
 /* 保存为图片：本地 canvas 绘制结果卡，不上传 */
 function saveResultImage(title, text, filename, btn){
@@ -3408,6 +3894,7 @@ return lastBaziText + (askHistory.length ? "\n\n问事记录：\n" + askHistory.
 }, "miyu-bazi.png");
 bindSaveImage("saveMeihuaImg", "梅花起卦结果", function(){ return lastMeihuaText; }, "miyu-meihua.png");
 bindSaveImage("saveLiuyaoImg", "六爻装卦结果", function(){ return lastLiuyaoText; }, "miyu-liuyao.png");
+bindSaveImage("saveQimenImg", "奇门遁甲排盘结果", function(){ return lastQimenText; }, "miyu-qimen.png");
 </script>
 
 <script>
@@ -3990,11 +4477,14 @@ document.documentElement.style.setProperty("--veil-opacity", String(s.veil / 100
 /* 首次打开用创作者默认所问；用户排过盘后，八字表单记住他上次的选择，不被默认覆盖 */
 var hasFormMemory = false;
 try { hasFormMemory = !!window.localStorage.getItem("miyu-bazi-form-v1"); } catch (e) {}
-["baziTopic", "meihuaTopic", "liuyaoTopic"].forEach(function(name){
+["baziTopic", "meihuaTopic", "liuyaoTopic", "qimenTopic"].forEach(function(name){
 if (isInitial && hasFormMemory && name === "baziTopic") return;
 var radio = document.querySelector('input[name="' + name + '"][value="' + s.topic + '"]');
 if (radio) radio.checked = true;
 });
+if (isInitial && window.castQimenFromForm) {
+try { window.castQimenFromForm(); } catch (e) {}
+}
 }
 function fillForm(s){
 titleInput.value = s.title;

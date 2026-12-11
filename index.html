@@ -1010,6 +1010,79 @@ section{--card:color-mix(in srgb,var(--tint) 72%,#17120d);--card2:color-mix(in s
 .fun-card:nth-child(4){--c:#f0b84e}.fun-card:nth-child(5){--c:#c8a6ff}.fun-card:nth-child(6){--c:#6fd2e8}
 .pillar.day,.gua-box.main,.qm-cell.zhifu,.zw-cell.ming,.dayun-cell.now{background:color-mix(in srgb,var(--t) 20%,#17120d)}
 }
+
+/* ===== v6 Windows Chrome/Edge 桌面网页版（仅样式，不改算法；手机断点不变） ===== */
+html{scrollbar-gutter:stable}
+body{text-rendering:optimizeLegibility}
+img,svg{max-width:100%}
+::selection{background:#2f4fa3;color:#fff}
+@media (min-width:641px){
+ body{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+ .serif{font-family:"Songti SC","STSong",SimSun,"Noto Serif CJK SC",serif}
+ .nav-links{overflow:visible;scrollbar-width:auto}
+ section{scroll-margin-top:84px}
+ /* Windows 可见滚动条（Chrome/Edge） */
+ ::-webkit-scrollbar{width:12px;height:12px}
+ ::-webkit-scrollbar-track{background:color-mix(in srgb,var(--bg) 82%,#fff)}
+ ::-webkit-scrollbar-thumb{background:#8a6a2f;border:3px solid transparent;border-radius:999px;background-clip:padding-box}
+ ::-webkit-scrollbar-thumb:hover{background:#6f500e;border:3px solid transparent;background-clip:padding-box}
+}
+/* 125%/150% 缩放或窄窗口：导航完整换行，不横向藏起 */
+@media (min-width:641px) and (max-width:1199px){
+ .nav-in{flex-wrap:wrap;gap:2px 14px;padding-top:6px;padding-bottom:8px}
+ .nav-links{order:3;flex:1 1 100%;margin-left:0;flex-wrap:wrap;justify-content:center;gap:2px}
+ .nav-links a{padding:7px 10px;min-height:36px}
+ section{scroll-margin-top:132px}
+}
+@media (min-width:900px){
+ .wrap,.nav-in,.foot-in{max-width:1280px;padding-left:32px;padding-right:32px}
+ .hero-in{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:52px;padding:64px 32px 56px}
+ .bagua{width:340px}
+ .bagua-box{align-self:start;padding-top:36px}
+ .card{padding:30px}
+ section{padding:36px 30px 34px}
+ .form-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 18px}
+ .field input,.field select,.ask-form input,.book-search{min-height:46px}
+ .pillars{gap:16px}.pillar{padding:20px 14px}
+ .two-col{gap:24px}
+ .manual-grid{gap:16px}
+ .liuyao-gua-row{max-width:760px;gap:18px}
+ table.zhuanggua{font-size:15.5px}
+ table.zhuanggua th,table.zhuanggua td{padding:10px 12px}
+ .qm-grid{max-width:1020px;margin-left:auto;margin-right:auto;gap:14px}
+ .qm-cell{padding:16px;min-height:150px}
+ .zw-grid{gap:12px}
+ .zw-cell{padding:14px;min-height:168px;min-width:0;overflow-wrap:anywhere}
+ .fun-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .points-grid{gap:16px}
+ .reader{max-width:920px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:1200px){
+ .nav-in{flex-wrap:nowrap;gap:14px}
+ .nav-links{flex-wrap:nowrap;gap:2px}
+ .nav-links a{font-size:15px;padding:9px 10px;white-space:nowrap}
+ .book-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dayun-track{gap:10px}
+}
+@media (min-width:1200px) and (max-width:1399px){.free-tag{display:none}}
+@media (min-width:1400px){
+ .wrap,.nav-in,.foot-in{max-width:1440px}
+ .hero-in{gap:72px}
+ .bagua{width:380px}
+ section{padding:40px 38px 38px}
+ .zw-cell{min-height:182px}
+}
+/* 鼠标与键盘：悬停有反馈，Tab 焦点清楚可见 */
+@media (min-width:641px){
+ a,button,select,input[type="radio"],input[type="checkbox"],.liuyao-history-item{cursor:pointer}
+ .btn,.tool-entry,.book,.fun-card,.tab,.ask-chip,.book-cat,.copy-btn{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease,filter .15s ease}
+ .btn:hover,.tool-entry:hover,.book:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(60,42,18,.18)}
+ .fun-card:hover{box-shadow:0 12px 28px rgba(60,42,18,.16)}
+ .nav-links a:hover{text-decoration:underline;text-underline-offset:4px}
+ table.zhuanggua tbody tr:hover td{filter:brightness(.97)}
+ :focus-visible{outline:3px solid #17599f!important;outline-offset:3px}
+}
+@media (prefers-reduced-motion:reduce){.btn:hover,.tool-entry:hover,.book:hover{transform:none}}
 </style>
 <script>
 (function(){

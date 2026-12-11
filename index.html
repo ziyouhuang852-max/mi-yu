@@ -1891,7 +1891,7 @@ document.getElementById("siteTouchIcon").href=m[1];
 <div class="sec-head"><h2 class="serif"><span class="no">其十</span><span id="aiTitleText">AI 深度分析</span></h2><p id="aiIntroText"></p></div>
 <div class="card" id="aiChoices">
 <div class="field"><label for="aiArt" id="aiArtLabel"></label><select id="aiArt"></select></div>
-<p class="ai-status" id="aiStatus" aria-live="polite"></p>
+<div class="field"><label for="aiQuestion" id="aiQuestionLabel"></label><input id="aiQuestion" type="text" maxlength="300"></div><p class="ai-status" id="aiStatus" aria-live="polite"></p>
 <div class="ai-head"><h3 class="serif" id="aiOutputsLabel"></h3><button type="button" class="copy-btn" id="aiAllOutputs"></button></div>
 <div class="ai-grid" id="aiOutputs"></div>
 <div class="ai-head"><h3 class="serif" id="aiItemsLabel"></h3><button type="button" class="copy-btn" id="aiAllItems"></button></div>
@@ -1901,7 +1901,7 @@ document.getElementById("siteTouchIcon").href=m[1];
 <h3 class="serif" id="aiPreviewLabel"></h3>
 <textarea class="ai-preview" id="aiPreview" readonly></textarea>
 </div>
-<div class="ai-actions">
+<p class="ai-status" id="aiPrivacy"></p><div class="ai-actions">
 <button type="button" class="btn btn-primary" id="aiCopyPrompt"></button>
 <button type="button" class="btn btn-ghost" id="aiCopyRaw"></button>
 <button type="button" class="btn btn-ghost" id="aiEdit"></button>
@@ -2381,6 +2381,7 @@ yinyuan:"问姻缘时，重点看体用是相生还是相克：相生多为互�
 xueye:"问学业时，卦象提示的是状态而非分数：把方法、节奏和心态调顺，比临时抱佛脚更管用。",
 caiyun:"问财运时，卦象只作提醒，不作投资依据；守住预算、不借贷投机，是任何卦象下都成立的稳妥做法。"
 };
+function tiedTop(obj){var ks=Object.keys(obj),m=Math.max.apply(null,ks.map(function(k){return obj[k]})),t=ks.filter(function(k){return obj[k]===m});return t.join("、")+(t.length>1?"（并列）":"");}
 function buildTopicReading(ctx){
 var godCounts = {};
 ctx.cols.forEach(function(c){
@@ -2411,7 +2412,7 @@ var healthMap = {
 "水":["肾、泌尿与精力储备","保暖、补水、睡够觉，别长期透支"]
 };
 var hm = healthMap[ctx.strongest];
-paras.push("按传统五行与身体的对应看，你命盘明字中<b>" + ctx.strongest + "最旺</b>（" + ctx.counts[ctx.strongest] +
+paras.push("按传统五行与身体的对应看，你命盘明字中<b>" + tiedTop(ctx.counts) + "最旺</b>（" + ctx.counts[ctx.strongest] +
 " 个），日常更值得留意<b>" + hm[0] + "</b>这一块：" + hm[1] + "。");
 paras.push((ctx.missing.length
 ? "明字中缺<b>" + ctx.missing.join("、") + "</b>，传统上讲究靠生活习惯把这一行补回来——规律作息、均衡饮食、适度运动，比任何补品都实在。"
@@ -2478,10 +2479,10 @@ paras.push("财星共 <b>" + cai + " 处</b>" +
 (shishang >= 2 ? "食伤生财，才华与手艺是你变现的通道。" : ""));
 paras.push("财运提醒：先记账、先储蓄再消费，不借贷、不投机；以上为文化参考，不构成任何投资建议。");
 } else {
-paras.push("日主<b>" + STEMS[ctx.dayStem] + STEM_EL[ctx.dayStem] + "</b>，明字中<b>" + ctx.strongest + "最旺</b>（" +
+paras.push("日主<b>" + STEMS[ctx.dayStem] + STEM_EL[ctx.dayStem] + "</b>，明字中<b>" + tiedTop(ctx.counts) + "最旺</b>（" +
 ctx.counts[ctx.strongest] + " 个）" +
 (ctx.missing.length ? "，缺" + ctx.missing.join("、") : "，五行俱全") +
-"；十神里<b>" + dominant[0] + "</b>最显（" + dominant[1] + " 处），是你人生舞台上戏份最重的一组力量。");
+"；十神里<b>" + tiedTop(Object.fromEntries(groups)) + "</b>最显（" + dominant[1] + " 处），是你人生舞台上戏份最重的一组力量。");
 paras.push("想细看某一块，可以回到上面改选健康、事业、姻缘、学业或财运，重新排一次。");
 }
 if (ctx.currentDayun){
@@ -2521,16 +2522,16 @@ var patternText = "月令<b>" + BRANCHES[monthBranch] + "</b>本气为" + mainSt
 (touGan ? "，且" + mainGod + "透在天干，格局信号外显" : "，" + mainGod + "未透干、藏于月支，格局偏内敛、靠大运流年引动") +
 "。人生舞台上" + patternGroup + "这组力量戏份最重：" + (GROUP_TRAIT[patternGroup] || "") + "。";
 
-/* 身强弱：天干计 1，藏干本气 1 / 中气 0.5 / 余气 0.3，印比为生扶，其余为克泄耗 */
+/* 身强弱简化评分：天干计 1，藏干本气 1 / 中气 0.5 / 余气 0.3；月支藏干×3（月令）、日支藏干×1.5（坐下），印比生扶，其余克泄耗。未计合冲刑害、透干通根强弱与从格，故只作参考。 */
 var support = 0, drain = 0;
-o.cols.forEach(function(c){
+o.cols.forEach(function(c, ci){
 if (!c.known) return;
 if (!c.isDay){
 var g = tenGod(o.dayStem, c.p.stem);
 if (["比肩","劫财","正印","偏印"].indexOf(g) >= 0) support += 1; else drain += 1;
 }
 HIDDEN[c.p.branch].forEach(function(hs, i){
-var w = i === 0 ? 1 : i === 1 ? 0.5 : 0.3;
+var w = (i === 0 ? 1 : i === 1 ? 0.5 : 0.3) * (ci === 1 ? 3 : ci === 2 ? 1.5 : 1);
 var hg = tenGod(o.dayStem, STEMS.indexOf(hs));
 if (["比肩","劫财","正印","偏印"].indexOf(hg) >= 0) support += w; else drain += w;
 });
@@ -2543,17 +2544,18 @@ return c.known && HIDDEN[c.p.branch].some(function(hs){ return STEM_EL[STEMS.ind
 });
 var yinEl = elGeneratingMe(dayEl), guanEl = elControllingMe(dayEl);
 var caiEl = CONTROLS[dayEl], shiEl = GENERATES[dayEl];
-var xi, ji;
-if (strength === "偏弱"){ xi = [yinEl, dayEl]; ji = [guanEl, caiEl, shiEl]; }
-else if (strength === "偏旺"){ xi = [shiEl, caiEl, guanEl]; ji = [yinEl, dayEl]; }
-else { xi = [shiEl, caiEl]; ji = []; }
 var tiaohou = null;
 if ([11,0,1].indexOf(monthBranch) >= 0) tiaohou = {el:"火", text:"生于冬月，寒湿偏重，调候上喜火暖局"};
 else if ([5,6,7].indexOf(monthBranch) >= 0) tiaohou = {el:"水", text:"生于夏月，燥热偏重，调候上喜水润局"};
+var xi, ji;
+if (strength === "偏弱"){ xi = [yinEl, dayEl]; ji = [guanEl, caiEl, shiEl];}
+else if (strength === "偏旺"){ xi = [shiEl, caiEl, guanEl]; ji = [yinEl, dayEl];}
+else { xi = tiaohou? [tiaohou.el]: []; ji = [];}
 var xiText = "日主" + STEMS[o.dayStem] + dayEl + "，生扶（印星＋比劫）约占 " + Math.round(share * 100) +
 "%，" + (deLing ? "得月令生扶" : "月令不生扶") + "、" + (deDi ? "地支有根" : "地支根气弱") +
-"，整体<b>" + strength + "</b>。扶抑参考：喜<b>" + xi.join("、") + "</b>" +
-(ji.length ? "，忌<b>" + ji.join("、") + "</b>过旺" : "以流通为主，无明显忌神") + "。";
+"，简化评分<b>" + strength + "</b>（月支藏干×3、日支×1.5；未计合冲刑害、透干通根与从格，须复核）。" +
+(xi.length? (strength === "中和"? "中和盘不硬定扶抑喜忌，先看调候：喜<b>": "扶抑参考：喜<b>") + xi.join("、") + "</b>": "中和盘不硬定扶抑喜忌，以流通与格局为主") +
+(ji.length? "，忌<b>" + ji.join("、") + "</b>过旺": "，无明显忌神") + "。";
 if (tiaohou){
 xiText += tiaohou.text + "（盘中明字" + tiaohou.el + "有 " + o.counts[tiaohou.el] + " 个）" +
 (ji.indexOf(tiaohou.el) >= 0
@@ -2601,9 +2603,9 @@ var plainGroups = groupCounts({godCounts: plainGodCounts});
 var plainDominant = Object.keys(plainGroups).sort(function(a,b){ return plainGroups[b]-plainGroups[a]; })[0];
 var tenGodText = ["比肩","劫财","食神","伤官","正财","偏财","正官","七杀","正印","偏印"].map(function(n){
 return n + " " + (plainGodCounts[n] || 0) + " 处";
-}).join("、") + "；五组里<b>" + plainDominant + "</b>最显（" + plainGroups[plainDominant] + " 处）。次数含天干与藏干，只看信号多少，不等于力量大小。";
+}).join("、") + "；五组里<b>" + tiedTop(plainGroups) + "</b>最显（" + plainGroups[plainDominant] + " 处）。次数含天干与藏干，只看信号多少，不等于力量大小。";
 var cards = [
-["十神分布", tenGodText, "", "十神是把盘里其他字，按它和你的关系分类：印星像学习与支持，食伤像表达与想法，财星像钱和现实目标，官杀像规则与压力，比劫像同辈与竞争。你这里" + plainDominant + "最显，通常表示" + GROUP_TRAIT[plainDominant] + "；它能帮你看自己做事时最常靠什么、也最容易被什么牵动。"],
+["十神分布", tenGodText, "", "十神是把盘里其他字，按它和你的关系分类：印星像学习与支持，食伤像表达与想法，财星像钱和现实目标，官杀像规则与压力，比劫像同辈与竞争。你这里" + tiedTop(plainGroups) + "最显，通常表示" + GROUP_TRAIT[plainDominant] + "；它能帮你看自己做事时最常靠什么、也最容易被什么牵动。"],
 ["格局（月令取格）", patternText, "", "格局不是给人分高低，而是先抓这张盘最主要的做事方式。你是" + patternName + "，可以先理解为：" + (GROUP_TRAIT[patternGroup] || "") + "。这是本站按月令本气做的简化取格，别的老师可能取法不同。"],
 ["喜用神 / 忌神（扶抑＋调候）", xiText, "", "喜用是传统上认为较能帮盘面顺起来的五行，忌神是过量时容易添堵的五行；不是看见喜就一定好、看见忌就一定坏，更不用买东西改运。对你有用的读法，是安排学习、工作和休息时别长期只往一个方向透支。强弱为本站简化评分，不是权威定论。"],
 ["空亡", kongText, "", "空亡可以理解成某块信号暂时像没接上电，传统上认为显现较慢；它不等于没有、不好或会出事。看它主要是提醒：相关事情别只凭一时没动静就下结论。"],
@@ -2752,8 +2754,8 @@ var currentMeaning = current
 var unknown = ctx.hourKnown ? "" : "时辰未知：时柱、部分十神和五行数量缺了一块，下面的话只能看大概。";
 var overviewItems = [
 ["日主" + stem + dayEl + " · " + o.strength + "（简化评分）", "日主代表你自己。你大概长在" + PLAIN_STEM[stem][0] + "；容易卡在" + PLAIN_STEM[stem][1] + "。" + plainStrengthText(o.strength)],
-["格局" + o.patternName + " · 十神" + dom[0] + "最显（" + dom[1] + " 处）", "格局是主要做事方式，十神是你和学习、工作、钱、规则、同辈的关系分类。你" + GROUP_TRAIT[dom[0]] + "。"],
-["五行" + ctx.strongest + "最多（明字 " + ctx.counts[ctx.strongest] + " 个） · " + (ctx.missing.length ? "缺" + ctx.missing.join("、") : weak + "较少（" + ctx.counts[weak] + " 个）"), ctx.strongest + "代表" + PLAIN_EL[ctx.strongest] + "，这方面信号较容易被看见；" + (ctx.missing.length ? "缺" + ctx.missing.join("、") + "不等于不好，只是明字没直接出现，藏干和大运还可能有。" : weak + "较少也不等于短板注定，只是可能要靠习惯有意识补上。")],
+["格局" + o.patternName + " · 十神" + tiedTop(groupCounts(ctx)) + "最显（" + dom[1] + " 处）", "格局是主要做事方式，十神是你和学习、工作、钱、规则、同辈的关系分类。你" + GROUP_TRAIT[dom[0]] + "。"],
+["五行" + tiedTop(ctx.counts) + "最多（明字 " + ctx.counts[ctx.strongest] + " 个） · " + (ctx.missing.length ? "缺" + ctx.missing.join("、") : weak + "较少（" + ctx.counts[weak] + " 个）"), ctx.strongest + "代表" + PLAIN_EL[ctx.strongest] + "，这方面信号较容易被看见；" + (ctx.missing.length ? "缺" + ctx.missing.join("、") + "不等于不好，只是明字没直接出现，藏干和大运还可能有。" : weak + "较少也不等于短板注定，只是可能要靠习惯有意识补上。")],
 ["当前大运：" + currentTerm, currentMeaning],
 ["所问 · " + o.topicLabel, plainTopicText(ctx, o.topic)]
 ];
@@ -2789,7 +2791,7 @@ plain:"试验品：" + BAZI_EXPERIMENTAL + "\n先看总览（专业术语 → �
 function askPlainIntro(ctx, cat){
 var dom = dominantGroup(ctx);
 var topic = {jiankang:"jiankang",shiye:"shiye",yinyuan:"yinyuan",xueye:"xueye",caiyun:"caiyun"}[cat] || "zonghe";
-return ["<b>专业依据：</b>日主" + STEMS[ctx.dayStem] + STEM_EL[ctx.dayStem] + "、十神" + dom[0] + "最显（" + dom[1] + " 处）" +
+return ["<b>专业依据：</b>日主" + STEMS[ctx.dayStem] + STEM_EL[ctx.dayStem] + "、十神" + tiedTop(groupCounts(ctx)) + "最显（" + dom[1] + " 处）" +
 (ctx.currentDayun ? "、当前" + ctx.currentDayun.gz + "大运（" + ctx.currentDayun.god + "）" : "、当前不在已排大运范围") +
 "、今年" + ctx.liunian.gz + "流年（" + ctx.liunian.god + "）。",
 "<b>意思：</b>" + plainTopicText(ctx, topic) + "下面是按问题展开的细节，术语看不懂时先抓这一段。"];
@@ -3069,7 +3071,7 @@ a:function(ctx){
 var dom = dominantGroup(ctx), weak = weakestEl(ctx);
 return [
 "十神里<b>" + dom[0] + "</b>最显（" + dom[1] + " 处）：你" + GROUP_TRAIT[dom[0]] + "。选工作时顺着这个性子来，事半功倍。",
-"五行里" + ctx.strongest + "最旺、" + weak + "最弱。传统分类上，" + EL_FIELD[ctx.strongest] + "与你的气场较合；" + EL_FIELD[weak] + "则更像需要后天补课的方向。",
+"五行里" + tiedTop(ctx.counts) + "最旺、" + weak + "最弱。传统分类上，" + EL_FIELD[ctx.strongest] + "与你的气场较合；" + EL_FIELD[weak] + "则更像需要后天补课的方向。",
 nowContextText(ctx) + "把行业选择放在这个阶段背景下看：大运主题顺的方向，推进感通常更强。",
 "行业只是大方向，真正决定收入的是你把一门本事练到什么程度。先选能长期积累、越老越吃香的，别只看起薪。"
 ];
@@ -3148,7 +3150,7 @@ return [
 a:function(ctx){
 var dom = dominantGroup(ctx);
 return [
-"十神里" + dom[0] + "最显，你" + GROUP_TRAIT[dom[0]] + "。五行" + ctx.strongest + "最旺，传统对应方向：" + EL_STUDY[ctx.strongest] + "。",
+"十神里" + tiedTop(groupCounts(ctx)) + "最显，你" + GROUP_TRAIT[dom[0]] + "。五行" + tiedTop(ctx.counts) + "最旺，传统对应方向：" + EL_STUDY[ctx.strongest] + "。",
 "选专业先看三样：学得下去（兴趣）、学得出来（能力）、出来有用（就业）。命盘只能帮你看性子与哪类学问合拍，替不了你试听一节课、找学长聊一次。",
 nowContextText(ctx),
 "若在两个方向间纠结，选那个越学越有积累、能考证书或做作品的方向。"
@@ -3178,7 +3180,7 @@ return [
 {id:"jk-how", cat:"jiankang", q:"健康上哪里要注意？", keys:["健康","身体","生病","养生","体检"],
 a:function(ctx){
 return [
-"按传统五行与身体的对应，你明字中<b>" + ctx.strongest + "最旺</b>（" + ctx.counts[ctx.strongest] + " 个），日常更值得留意<b>" + EL_BODY[ctx.strongest] + "</b>这一块。",
+"按传统五行与身体的对应，你明字中<b>" + tiedTop(ctx.counts) + "最旺</b>（" + ctx.counts[ctx.strongest] + " 个），日常更值得留意<b>" + EL_BODY[ctx.strongest] + "</b>这一块。",
 (ctx.missing.length
 ? "明字缺" + ctx.missing.join("、") + "，传统上靠生活习惯把这一行补回来：" + ctx.missing.map(function(el){ return EL_LIFE[el]; }).join("；") + "。"
 : "五行俱全，底子相对均衡，重点在别让某一行长期过劳。") +
@@ -3258,7 +3260,7 @@ return [
 a:function(ctx){
 var weak = weakestEl(ctx);
 return [
-"五行里" + ctx.strongest + "最旺、" + weak + "最弱" + (ctx.missing.length ? "（缺" + ctx.missing.join("、") + "）" : "") + "。传统上补弱行对应" + EL_DIR[weak] + "、颜色" + EL_COLOR[weak] + "，日常可多亲近：" + EL_LIFE[weak] + "。",
+"五行里" + tiedTop(ctx.counts) + "最旺、" + weak + "最弱" + (ctx.missing.length ? "（缺" + ctx.missing.join("、") + "）" : "") + "。传统上补弱行对应" + EL_DIR[weak] + "、颜色" + EL_COLOR[weak] + "，日常可多亲近：" + EL_LIFE[weak] + "。",
 "这是文化层面的气场参考，不是改运处方。选城市与方向，先看学校、工作、家人与成本，再把这一条当加分项。"
 ];
 }},
@@ -3623,7 +3625,7 @@ return '<div class="wuxing-row"><span class="wname el-' + el + '">' + el + '</sp
 var missing = EL_ORDER.filter(function(el){ return counts[el] === 0;});
 var strongest = EL_ORDER.slice().sort(function(a,b){ return counts[b]-counts[a];})[0];
 document.getElementById("wuxingNote").textContent =
-"明字中最旺的是" + strongest + "（" + counts[strongest] + " 个）" +
+"明字中最多的是" + tiedTop(counts) + "（" + counts[strongest] + " 个）" +
 (missing.length? "，缺" + missing.join("、") + "。缺不等于不好，要结合藏干与大运一起看。": "，五行俱全。") +
 "藏干未计入此表。";
 
@@ -3712,14 +3714,16 @@ y + "年" + m + "月" + d + "日" + (hourKnown? " " + timeVal: "（时辰未知�
 (lunar? " · " + lunar.text: "") + " · 出生地" + place.name + solarText + " · 属" + ZODIAC[p.year.branch] +
 " · 问" + topicReading.label;
 
-lastBaziText = "\n" +
-"出生：" + y + "-" + m + "-" + d + (hourKnown? " " + timeVal: "（时辰未知）") + " · 出生地：" + place.name + solarText + "\n" +
-"四柱：" + gz(p.year) + " " + gz(p.month) + " " + gz(p.day) + " " + (hourKnown? gz(p.hour): "？？") + "\n" +
-"日主：" + STEMS[dayStem] + STEM_EL[dayStem] + "\n" + baziPlain.plain + "\n" +
-"所问 · " + topicReading.label + "：\n" + topicPlain + "\n" +
-"命盘要点：\n" + chartPoints.plain + "\n" +
-"大运（约" + startAge.toFixed(1) + "岁起运）：" + dayunText.join(" → ") + "\n" +
-"（文化娱乐，仅供参考）";
+var baziFactCols = cols.map(function(c){ return c.known? c.lab + gz(c.p) + "（天干" + (c.isDay?"日主":tenGod(dayStem,c.p.stem)) + "；藏干" + HIDDEN[c.p.branch].map(function(hs){return hs+"·"+tenGod(dayStem,STEMS.indexOf(hs))}).join("、") + "）": c.lab + "未知（未提供）";}).join("\n");
+lastBaziText = "\n排盘事实（唯一事实来源）\n" +
+"性别：" + (gender === "male"? "男": "女") + "\n出生：" + y + "-" + m + "-" + d + (hourKnown? " " + timeVal: "（时辰未知）") + " · 出生地：" + place.name + solarText + "\n" +
+"四柱：" + gz(p.year) + " " + gz(p.month) + " " + gz(p.day) + " " + (hourKnown? gz(p.hour): "？？") + "\n" + baziFactCols + "\n" +
+"日主：" + STEMS[dayStem] + STEM_EL[dayStem] + " · 月令：" + BRANCHES[p.month.branch] + "\n" +
+"五行明字计数：" + EL_ORDER.map(function(el){return el+" "+counts[el]}).join("、") + "；最多：" + tiedTop(counts) + "（各 " + counts[strongest] + " 个，藏干未计入此计数）\n" +
+"十神五组计数（含天干藏干）：印星、食伤、财星、官杀、比劫见各柱藏干标注；最多组：" + tiedTop(groupCounts({godCounts:godCountsFor(cols,dayStem)})) + "\n" +
+"大运（" + (forward?"顺排":"逆排") + "，约" + startAge.toFixed(1) + "岁起运）：" + dayunText.join(" → ") + "\n" +
+"当前流年：" + liunianNow.year + "年" + liunianNow.gz + "（" + liunianNow.god + "）\n所问方向：" + topicReading.label + "\n\n" +
+"本站简化解读（仅供参考，须复核旺衰喜用；与排盘事实冲突时以事实为准）\n" + baziPlain.plain + "\n所问 · " + topicReading.label + "：\n" + topicPlain + "\n命盘要点：\n" + chartPoints.plain + "\n（文化娱乐，仅供参考）";
 
 var nowDate = new Date();
 var liunianP = pillarsAt(nowDate, {y: nowDate.getFullYear(), m: nowDate.getMonth()+1, d: nowDate.getDate(), hour: nowDate.getHours()}).year;
@@ -3944,13 +3948,7 @@ document.getElementById("verdict").innerHTML =
 "<p><b>所问 · " + meihuaTopicLabel + "：</b>" + TOPIC_GUA_TEXT[meihuaTopic] + "</p>" +
 "<p style=\"color:var(--ink3);font-size:13.5px\">卦象为传统文化参考，提醒你换个角度看问题；真正的决定，请结合现实情况自己拿主意。</p>";
 
-lastMeihuaText = "\n" +
-"所问 · " + meihuaTopicLabel + (question? "：" + question: "") + "\n" + metaText + "\n" +
-"本卦：" + ben.name + "（" + lineNames[moving-1] + "动）— " + ben.text + "\n" +
-"互卦：" + hu.name + " — " + hu.text + "\n" +
-"变卦：" + bian.name + " — " + bian.text + "\n" +
-"体用：" + relation + "，" + relationText + "\n" +
-"所问 · " + meihuaTopicLabel + "：" + TOPIC_GUA_TEXT[meihuaTopic] + "\n（文化娱乐，仅供参考）";
+lastMeihuaText = "\n排盘事实（唯一事实来源）\n所问 · " + meihuaTopicLabel + (question? "：" + question: "") + "\n" + metaText + "\n本卦：" + ben.name + "（" + lineNames[moving-1] + "动）\n互卦：" + hu.name + "\n变卦：" + bian.name + "\n体卦：" + ti.name + "（" + ti.el + "）· 用卦：" + yong.name + "（" + yong.el + "）· 体用：" + relation + "\n\n本站简化解读（仅供参考，须复核旺衰喜用；与排盘事实冲突时以事实为准）\n本卦：" + ben.text + "\n互卦：" + hu.text + "\n变卦：" + bian.text + "\n" + relationText + "\n所问 · " + meihuaTopicLabel + "：" + TOPIC_GUA_TEXT[meihuaTopic] + "\n（文化娱乐，仅供参考）";
 
 document.getElementById("meihuaResult").classList.add("show");
 });
@@ -4346,13 +4344,13 @@ return YAO_NAMES[l.pos-1] + " " + l.god + " " + l.qin + " " + najiaText(l) +
 (l.isShi? " 世": "") + (l.isYing? " 应": "") + (l.moving? " 动": "") +
 (l.kong? " 空": "") + (l.moving? " → 变 " + l.bian.qin + " " + najiaText(l.bian): "");
 }).join("\n");
-lastLiuyaoText = "\n" +
+lastLiuyaoText = "\n排盘事实（唯一事实来源）\n" +
 "所问 · " + topicLabel + (question? "：" + question: "") + "\n" +
 "本卦：" + ben.name + (movingPos.length? " 之 " + bian.name: "（静卦）") +
 " · " + TRIGRAMS[palace.palaceIdx].name + "宫" + palace.pattern +
 " · 月建" + BRANCHES[monthBranch] + " · 日辰" + gz(p.day) +
 " · 旬空" + kongBranches.map(function(b){ return BRANCHES[b];}).join("") + "\n" +
-tableText + "\n" +
+tableText + "\n\n本站简化解读（仅供参考，须复核旺衰喜用；与排盘事实冲突时以事实为准）\n" +
 paras.map(function(t){ return t.replace(/<[^>]+>/g, "");}).join("\n") +
 "\n（文化娱乐，所有内容纯属虚构）";
 
@@ -5306,10 +5304,10 @@ return qmPalaceName(num) + " " + pal.god + " " + pal.star +
 (pal.kong? " 空亡": "") + (pal.ma? " 马星": "") +
 (pal.isDay? " 日干": "") + (pal.isHour? " 时干": "");
 }).join("\n");
-lastQimenText = "\n" +
+lastQimenText = "\n排盘事实（唯一事实来源）\n" +
 "所问 · " + topicLabel + (question? "：" + question: "") + "\n" +
 dateText + " 起局 · " + summaryText + "\n" +
-plateText + "\n" +
+plateText + "\n\n本站简化解读（仅供参考，须复核旺衰喜用；与排盘事实冲突时以事实为准）\n" +
 paras.map(function(t){ return t.replace(/<[^>]+>/g, "");}).join("\n") +
 "\n（文化娱乐，所有内容纯属虚构）";
 
@@ -5897,7 +5895,10 @@ STEMS[palaceStem(b)] + BRANCHES[b] + " · " +
 " · " + changshengOf[b] + " · 大限" + daxianOf[b][0] + "-" + daxianOf[b][1] +
 " · 小限" + (xiaoxianOf[b] || []).join(",");
 });
-lastZiweiText = "\n" +
+var zwParasPlain = paras.map(function(t){ return t.replace(/<[^>]+>/g, "");});
+var zwFlow = zwParasPlain.filter(function(t){ return /流年：|流月（|流日（/.test(t);});
+var zwInterp = zwParasPlain.filter(function(t){ return zwFlow.indexOf(t) < 0;});
+lastZiweiText = "\n排盘事实（唯一事实来源）\n" +
 "所问 · " + ZW_TOPIC_LABELS[topic] + "\n" +
 "阳历 " + y + "年" + m + "月" + d + "日 " +
 String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0") +
@@ -5909,8 +5910,7 @@ String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0") +
 " · 身宫 " + STEMS[palaceStem(shenBranch)] + BRANCHES[shenBranch] +
 "（" + palaceNameOf[shenBranch] + "） · 生年四化 " + sihuaText +
 "（通行本）\n" +
-plateLines.join("\n") + "\n" +
-paras.map(function(t){ return t.replace(/<[^>]+>/g, ""); }).join("\n") +
+plateLines.join("\n") + "\n" + zwFlow.join("\n") + "\n\n本站简化解读（仅供参考，须复核旺衰喜用；与排盘事实冲突时以事实为准）\n" + zwInterp.join("\n") +
 "\n（文化娱乐，所有内容纯属虚构）";
 document.getElementById("ziweiResult").classList.add("show");
 });
@@ -6921,7 +6921,7 @@ obs.observe(document.documentElement,{subtree:true,childList:true,characterData:
 })();
 </script>
 <script>
-/* 密语 v10：本地 AI 深度分析提示词生成器 + mailto 反馈。无 API、无服务器，不改五术算法。 */
+/* 密语 v11：本地 AI 深度分析提示词生成器 + mailto 反馈。无 API、无服务器，不改五术算法。 */
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -6932,36 +6932,36 @@ var OUT=[
 ["专业深度报告","Professional in-depth report"],["通俗易懂解读","Plain-language reading"],["逻辑推导过程","Reasoning process"],["重点结论总结","Key conclusions"],["逐项详细分析","Detailed item-by-item analysis"],["表格对照分析","Comparative tables"],["时间阶段分析","Time-period analysis"],["优点与风险分析","Strengths and risks"],["多流派对比","Comparison of schools"],["初学者教学模式","Beginner teaching mode"]];
 var ARTS={
 bazi:{zh:"八字",en:"BaZi",get:function(){return typeof lastBaziText!=="undefined"?lastBaziText+(typeof askHistory!=="undefined"&&askHistory.length?"\n\n问事记录：\n"+askHistory.join("\n\n"):""):""},
-rule:"密语 v10；交节表定年月，真太阳时可关；格局为月令本气简化取格，旺衰为本站简化评分。",
+rule:"密语 v11；交节表定年月，真太阳时可关；格局为月令本气简化取格，旺衰为本站简化评分。",
 missing:"完整逐年流年表未实现；只使用排盘文本实际列出的当前流年或专题信号。时辰未知时，时柱及相关字段为未提供。",
 items:[["四柱结构","Four Pillars"],["日主","Day Master"],["五行旺衰","Element strength"],["十神","Ten Gods"],["藏干","Hidden stems"],["格局","Pattern"],["喜用神","Favorable elements"],["大运","Luck Pillars"],["流年","Annual pillars"],["专题问题","Selected topic"]]},
 ziwei:{zh:"紫微斗数",en:"Zi Wei Dou Shu",get:function(){return typeof lastZiweiText!=="undefined"?lastZiweiText:""},
-rule:"密语 v10；通行安星＋通行本生年四化，年界以春节为准，子时按当日，杂曜与运限为通行三合口径。",
+rule:"密语 v11；通行安星＋通行本生年四化，年界以春节为准，子时按当日，杂曜与运限为通行三合口径。",
 missing:"流时、岁前十二神、将前十二神未实现；流月流日只按今日农历日期列出。",
 items:[["命宫身宫","Life and Body Palaces"],["十二宫","Twelve Palaces"],["十四主星","Fourteen major stars"],["辅星煞星","Auxiliary and challenging stars"],["杂曜","Miscellaneous stars"],["四化","Four Transformations"],["三方四正","Three Harmonies and Opposite Palace"],["大限","Major limits"],["流年","Annual limit"],["流月流日","Monthly and daily limits"]]},
 liuyao:{zh:"六爻",en:"Liu Yao",get:function(){return typeof lastLiuyaoText!=="undefined"?lastLiuyaoText:""},
-rule:"密语 v10；纳甲装卦为通行规则，旺衰为本站简化评分。",
+rule:"密语 v11；纳甲装卦为通行规则，旺衰为本站简化评分。",
 missing:"三合、六冲六合全体系、进退神、旺相休囚全体系未实现；伏神只在用神不上卦时列出，否则视为不适用或未提供。",
 items:[["本卦","Original hexagram"],["变卦","Changed hexagram"],["六爻逐爻","Line by line"],["世应","Self and Other lines"],["用神","Useful God"],["六亲","Six Relatives"],["六神","Six Spirits"],["动变","Moving and changed lines"],["伏神","Hidden Spirit"],["月建日辰","Month and day"],["旬空月破","Void and month break"],["专题问卦","Selected question"]]},
 qimen:{zh:"奇门遁甲",en:"Qi Men Dun Jia",get:function(){return typeof lastQimenText!=="undefined"?lastQimenText:""},
-rule:"密语 v10；时家奇门拆补转盘，中五寄坤二，倾向评分为本站简化评分。",
+rule:"密语 v11；时家奇门拆补转盘，中五寄坤二，倾向评分为本站简化评分。",
 missing:"特殊格局清单未实现，不得把外部 AI 自行识别的格局冒充本站排盘结果；如推导，必须标注为 AI 推导并说明盘面依据。",
 items:[["起局","Chart setup"],["值符值使","Chief and Envoy"],["九宫","Nine Palaces"],["八门","Eight Gates"],["九星","Nine Stars"],["八神","Eight Deities"],["天地盘","Heaven and Earth Plates"],["用神","Useful God"],["宫位生克","Palace interactions"],["特殊格局","Special patterns"],["专题问题","Selected topic"]]},
 meihua:{zh:"梅花易数",en:"Mei Hua Yi Shu",get:function(){return typeof lastMeihuaText!=="undefined"?lastMeihuaText:""},
-rule:"密语 v10；时间或数字起卦，本卦、互卦、变卦与体用生克。",
+rule:"密语 v11；时间或数字起卦，本卦、互卦、变卦与体用生克。",
 missing:"外应与精细应期未实现；未在排盘文本出现的内容为未提供。",
 items:[["起卦方式","Casting method"],["本卦","Original hexagram"],["互卦","Nuclear hexagram"],["变卦","Changed hexagram"],["动爻","Moving line"],["体卦","Body trigram"],["用卦","Use trigram"],["体用生克","Body-Use interaction"],["五行关系","Element relations"],["专题问题","Selected topic"]]}
 };
 
 var ENMETA={
-bazi:["Mi Yu v10; solar-term table for year and month, optional true solar time; simplified month-command pattern and site strength score.","A complete year-by-year annual table is not implemented; use only the current annual pillar or topic signals actually listed. If the birth hour is unknown, the hour pillar and related fields are not provided."],
-ziwei:["Mi Yu v10; common star placement and common birth-year Four Transformations, Lunar New Year boundary, Zi hour kept on the same day, common San He miscellaneous stars and limits.","Hourly limits, Sui Qian twelve spirits and Jiang Qian twelve spirits are not implemented; monthly and daily limits are only for today."],
-liuyao:["Mi Yu v10; common Najia charting with the site's simplified strength score.","Full Three Harmonies, Six Clashes/Harmonies, advancing/retreating spirits and full seasonal-strength systems are not implemented; a Hidden Spirit is listed only when the Useful God is absent, otherwise it is not applicable or not provided."],
-qimen:["Mi Yu v10; hour-based Chai Bu rotating plate, center palace lodged in Kun 2, simplified site tendency score.","A special-pattern list is not implemented. Do not present patterns identified by an external AI as Mi Yu chart results; label any such inference and give chart evidence."],
-meihua:["Mi Yu v10; time or number casting, original, nuclear and changed hexagrams, Body-Use interaction.","External omens and fine timing are not implemented; anything absent from the chart text is not provided."]};
+bazi:["Mi Yu v11; solar-term table for year and month, optional true solar time; simplified month-command pattern and site strength score.","A complete year-by-year annual table is not implemented; use only the current annual pillar or topic signals actually listed. If the birth hour is unknown, the hour pillar and related fields are not provided."],
+ziwei:["Mi Yu v11; common star placement and common birth-year Four Transformations, Lunar New Year boundary, Zi hour kept on the same day, common San He miscellaneous stars and limits.","Hourly limits, Sui Qian twelve spirits and Jiang Qian twelve spirits are not implemented; monthly and daily limits are only for today."],
+liuyao:["Mi Yu v11; common Najia charting with the site's simplified strength score.","Full Three Harmonies, Six Clashes/Harmonies, advancing/retreating spirits and full seasonal-strength systems are not implemented; a Hidden Spirit is listed only when the Useful God is absent, otherwise it is not applicable or not provided."],
+qimen:["Mi Yu v11; hour-based Chai Bu rotating plate, center palace lodged in Kun 2, simplified site tendency score.","A special-pattern list is not implemented. Do not present patterns identified by an external AI as Mi Yu chart results; label any such inference and give chart evidence."],
+meihua:["Mi Yu v11; time or number casting, original, nuclear and changed hexagrams, Body-Use interaction.","External omens and fine timing are not implemented; anything absent from the chart text is not provided."]};
 var T={
-"zh-CN":{navAI:"AI分析",navFB:"反馈",aiTitle:"AI 深度分析",aiIntro:"只在本地生成提示词，不接入 AI API 或服务器。先完成对应排盘，再选择输出类型和分析项目，复制到外部 AI 使用。",art:"术数",outputs:"通用输出类型（多选）",items:"专属分析项目（多选）",all:"全部选择",gen:"生成提示词",preview:"提示词预览",copyP:"一键复制完整提示词",copyR:"复制原始排盘数据",edit:"重新编辑选择",clear:"清空选择",no:"当前没有可用排盘，请先完成",need:"请至少选择一种输出类型和一个分析项目。",copied:"已复制。",fail:"复制失败，请手动复制预览内容。",ready:"已读取当前排盘。",fbTitle:"反馈",fbIntro:"这里只生成预填邮件并打开你的邮件应用；本站没有后台直发，你检查并确认发送后才真正寄出。请不要填写密码、钥匙、证件号等敏感信息。",type:"反馈类型",bug:"问题",idea:"建议",other:"其他",msg:"反馈内容",ph:"请描述问题或建议，不要填写敏感信息。",mail:"打开邮件应用发送",copyF:"复制反馈备用",needF:"请先填写反馈内容。",opened:"已打开邮件应用，请检查并确认发送。"},
-en:{navAI:"AI Analysis",navFB:"Feedback",aiTitle:"AI Deep Analysis",aiIntro:"Generates a prompt locally only, with no AI API or server. Cast a chart first, choose outputs and topics, then copy it to an external AI.",art:"Method",outputs:"Output types (multiple)",items:"Method-specific topics (multiple)",all:"Select all",gen:"Generate prompt",preview:"Prompt preview",copyP:"Copy full prompt",copyR:"Copy raw chart data",edit:"Edit selections",clear:"Clear selections",no:"No chart is available yet. Please cast ",need:"Select at least one output type and one topic.",copied:"Copied.",fail:"Copy failed. Please copy the preview manually.",ready:"Current chart loaded.",fbTitle:"Feedback",fbIntro:"This only prepares an email and opens your mail app. There is no server sending it for you; it is sent only after you review and confirm. Do not enter passwords, keys, ID numbers, or other sensitive information.",type:"Feedback type",bug:"Problem",idea:"Suggestion",other:"Other",msg:"Feedback",ph:"Describe the problem or suggestion. Do not include sensitive information.",mail:"Open mail app",copyF:"Copy feedback instead",needF:"Please enter feedback first.",opened:"Mail app opened. Please review and confirm sending."}};
+"zh-CN":{navAI:"AI分析",navFB:"反馈",aiTitle:"AI 深度分析",aiIntro:"只在本地生成提示词，不接入 AI API 或服务器。先完成对应排盘，再选择输出类型和分析项目，复制到外部 AI 使用。",art:"术数",outputs:"通用输出类型（多选）",items:"专属分析项目（多选）",all:"全部选择",gen:"生成提示词",preview:"提示词预览",copyP:"一键复制完整提示词",copyR:"复制原始排盘数据",edit:"重新编辑选择",clear:"清空选择",no:"当前没有可用排盘，请先完成",need:"请至少选择一种输出类型和一个分析项目。",copied:"已复制。",fail:"复制失败，请手动复制预览内容。",ready:"已读取当前排盘。",question:"具体专题问题（可选）",qph:"例如：我适合什么专业？不填则只按排盘所问方向。",privacy:"隐私提醒：提示词可能含完整出生时间、地点或你填写的问题。复制到外部 AI 前请检查，必要时先删去不想分享的内容。",fbTitle:"反馈",fbIntro:"这里只生成预填邮件并打开你的邮件应用；本站没有后台直发，你检查并确认发送后才真正寄出。请不要填写密码、钥匙、证件号等敏感信息。",type:"反馈类型",bug:"问题",idea:"建议",other:"其他",msg:"反馈内容",ph:"请描述问题或建议，不要填写敏感信息。",mail:"打开邮件应用发送",copyF:"复制反馈备用",needF:"请先填写反馈内容。",opened:"已打开邮件应用，请检查并确认发送。"},
+en:{navAI:"AI Analysis",navFB:"Feedback",aiTitle:"AI Deep Analysis",aiIntro:"Generates a prompt locally only, with no AI API or server. Cast a chart first, choose outputs and topics, then copy it to an external AI.",art:"Method",outputs:"Output types (multiple)",items:"Method-specific topics (multiple)",all:"Select all",gen:"Generate prompt",preview:"Prompt preview",copyP:"Copy full prompt",copyR:"Copy raw chart data",edit:"Edit selections",clear:"Clear selections",no:"No chart is available yet. Please cast ",need:"Select at least one output type and one topic.",copied:"Copied.",fail:"Copy failed. Please copy the preview manually.",ready:"Current chart loaded.",question:"Specific question (optional)",qph:"For example: What should I study? Leave blank to use only the chart topic.",privacy:"Privacy: the prompt may contain your full birth time, birthplace, or question. Review it before pasting into an external AI and remove anything you do not want to share.",fbTitle:"Feedback",fbIntro:"This only prepares an email and opens your mail app. There is no server sending it for you; it is sent only after you review and confirm. Do not enter passwords, keys, ID numbers, or other sensitive information.",type:"Feedback type",bug:"Problem",idea:"Suggestion",other:"Other",msg:"Feedback",ph:"Describe the problem or suggestion. Do not include sensitive information.",mail:"Open mail app",copyF:"Copy feedback instead",needF:"Please enter feedback first.",opened:"Mail app opened. Please review and confirm sending."}};
 function tx(){if(lang()==="en")return T.en;if(lang()==="zh-Hant"){var o={};Object.keys(T["zh-CN"]).forEach(function(k){o[k]=hant(T["zh-CN"][k])});return o}return T["zh-CN"]}
 function loc(pair){return lang()==="en"?pair[1]:lang()==="zh-Hant"?hant(pair[0]):pair[0]}
 function artName(k){return lang()==="en"?ARTS[k].en:lang()==="zh-Hant"?hant(ARTS[k].zh):ARTS[k].zh}
@@ -6975,7 +6975,7 @@ function render(){
  $("aiNavLink").textContent=t.navAI;$("fbNavLink").textContent=t.navFB;
  $("aiTitleText").textContent=t.aiTitle;$("aiIntroText").textContent=t.aiIntro;$("aiArtLabel").textContent=t.art;
  $("aiOutputsLabel").textContent=t.outputs;$("aiItemsLabel").textContent=t.items;$("aiAllOutputs").textContent=t.all;$("aiAllItems").textContent=t.all;
- $("aiGenerate").textContent=t.gen;$("aiPreviewLabel").textContent=t.preview;$("aiCopyPrompt").textContent=t.copyP;$("aiCopyRaw").textContent=t.copyR;$("aiEdit").textContent=t.edit;$("aiClear").textContent=t.clear;
+ $("aiQuestionLabel").textContent=t.question;$("aiQuestion").placeholder=t.qph;$("aiPrivacy").textContent=t.privacy;$("aiGenerate").textContent=t.gen;$("aiPreviewLabel").textContent=t.preview;$("aiCopyPrompt").textContent=t.copyP;$("aiCopyRaw").textContent=t.copyR;$("aiEdit").textContent=t.edit;$("aiClear").textContent=t.clear;
  $("aiArt").innerHTML=Object.keys(ARTS).map(function(k){return '<option value="'+k+'"'+(k===state.art?" selected":"")+'>'+esc(artName(k))+'</option>'}).join("");
  checks($("aiOutputs"),OUT,state.outputs,"outputs");checks($("aiItems"),ARTS[state.art].items,state.items[state.art],"items");
  $("fbTitleText").textContent=t.fbTitle;$("fbIntroText").textContent=t.fbIntro;$("fbTypeLabel").textContent=t.type;$("fbMsgLabel").textContent=t.msg;$("fbMessage").placeholder=t.ph;$("fbMail").textContent=t.mail;$("fbCopy").textContent=t.copyF;
@@ -6989,11 +6989,11 @@ function build(){
  if(!d){status();return false}
  if(!state.outputs.length||!state.items[state.art].length){$("aiStatus").textContent=t.need;return false}
  var a=ARTS[state.art],outs=state.outputs.map(function(i){return loc(OUT[i])}),items=state.items[state.art].map(function(i){return loc(a.items[i])});
- var raw=localizedData(d);state.raw=raw;
+ var raw=localizedData(d);state.raw=raw;var q=$("aiQuestion").value.trim();
  if(lang()==="en"){
-  state.prompt="You are an analyst of traditional Chinese divination culture. Reply in English.\n\nMethod: "+artName(state.art)+"\nRule version and school: "+ENMETA[state.art][0]+"\nNot provided / not implemented / not applicable: "+ENMETA[state.art][1]+"\n\nActual chart data from Mi Yu (the only factual chart source):\n"+raw+"\n\nRequested output types: "+outs.join("; ")+"\nTopics to analyze: "+items.join("; ")+"\n\nRequirements:\n1. Use only the actual fields above. Do not recast, change the chart, or invent fields. If information is missing, say it cannot be determined.\n2. Merge all requested output types into one coherent report without repetition.\n3. Give chart evidence and reasoning for every important conclusion.\n4. A comparison of schools requires explicit rule bases; never mix schools. If a reliable comparison cannot be made from the supplied data, say so.\n5. Do not invent classical quotations, sources, or calculation results.\n6. Traditional divination inference is not scientific proof or established fact, and is not medical, investment, legal, or psychological advice.\n7. Clearly label anything not provided, not implemented, or not applicable.";
+  state.prompt="You are an analyst of traditional Chinese divination culture. Reply in English.\n\nMethod: "+artName(state.art)+"\nRule version and school: "+ENMETA[state.art][0]+"\nNot provided / not implemented / not applicable: "+ENMETA[state.art][1]+"\n\nSpecific question: "+(q||"Not provided; use only the topic in the chart.")+"\n\nMi Yu data in two layers. [Chart facts] is the only factual source and must not be changed. [Site simplified interpretation] is reference only: independently recheck strength/favorable elements and other judgments, and explicitly point out any conflict with the facts.\n"+raw+"\n\nRequested output types: "+outs.join("; ")+"\nTopics to analyze: "+items.join("; ")+"\n\nRequirements:\n1. Use only the actual fields above. Do not recast, change chart facts, or invent fields; you may and should challenge the simplified interpretation with chart evidence. If information is missing, say it cannot be determined.\n2. Merge all requested output types into one coherent report without repetition.\n3. Give chart evidence and reasoning for every important conclusion.\n4. A comparison of schools requires explicit rule bases; never mix schools. If a reliable comparison cannot be made from the supplied data, say so.\n5. Do not invent classical quotations, sources, or calculation results.\n6. Traditional divination inference is not scientific proof or established fact, and is not medical, investment, legal, or psychological advice.\n7. Clearly label anything not provided, not implemented, or not applicable.";
  }else{
-  var s="你是一名传统术数文化分析者，请用"+(lang()==="zh-Hant"?"繁體中文":"简体中文")+"回答。\n\n术数："+a.zh+"\n规则版本与流派："+a.rule+"\n未提供／未实现／不适用："+a.missing+"\n\n密语实际排盘数据（唯一排盘事实来源）：\n"+raw+"\n\n要求的输出类型："+state.outputs.map(function(i){return OUT[i][0]}).join("；")+"\n专属分析项目："+state.items[state.art].map(function(i){return a.items[i][0]}).join("；")+"\n\n分析要求与限制：\n1. 只使用上面实际存在的字段，不得擅自修改排盘、重新排盘或编造字段；资料不足时明确说无法判断。\n2. 多种输出类型合并成一份连贯报告，避免内容重复。\n3. 所有重要结论必须说明排盘依据和推导过程。\n4. 多流派对比必须有对应规则依据，不得混合流派；凭所给数据无法可靠对比时要明说。\n5. 不得编造古籍原文、出处或计算结果。\n6. 不得将传统术数推断描述为科学证明或确定事实，也不构成医疗、投资、法律或心理建议。\n7. 明确标注未提供、未实现及不适用的内容。";
+  var s="你是一名传统术数文化分析者，请用"+(lang()==="zh-Hant"?"繁體中文":"简体中文")+"回答。\n\n术数："+a.zh+"\n规则版本与流派："+a.rule+"\n未提供／未实现／不适用："+a.missing+"\n\n具体专题问题："+(q||"未提供具体问题，只按排盘所问方向分析。")+"\n\n密语数据分两层：排盘事实层是唯一事实来源，不得修改；本站简化解读层仅供参考，必须独立复核旺衰喜用及其他判断，如与事实冲突要明确指出，不得照抄为定论。\n"+raw+"\n\n要求的输出类型："+state.outputs.map(function(i){return OUT[i][0]}).join("；")+"\n专属分析项目："+state.items[state.art].map(function(i){return a.items[i][0]}).join("；")+"\n\n分析要求与限制：\n1. 只使用上面实际存在的字段，不得修改排盘事实、重新排盘或编造字段；但可以且应当用盘面依据指出本站简化解读的冲突或错误；资料不足时明确说无法判断。\n2. 多种输出类型合并成一份连贯报告，避免内容重复。\n3. 所有重要结论必须说明排盘依据和推导过程。\n4. 多流派对比必须有对应规则依据，不得混合流派；凭所给数据无法可靠对比时要明说。\n5. 不得编造古籍原文、出处或计算结果。\n6. 不得将传统术数推断描述为科学证明或确定事实，也不构成医疗、投资、法律或心理建议。\n7. 明确标注未提供、未实现及不适用的内容。";
   state.prompt=lang()==="zh-Hant"?hant(s):s;
  }
  $("aiPreview").value=state.prompt;$("aiResult").hidden=false;$("aiStatus").textContent=t.ready;return true;
@@ -7015,7 +7015,7 @@ $("aiCopyPrompt").onclick=function(){if(!state.prompt&&!build())return;copyText(
 $("aiCopyRaw").onclick=function(){var d=dataText();if(!d){status();return}copyText(localizedData(d),$("aiStatus"))};
 $("aiEdit").onclick=function(){$("aiChoices").scrollIntoView({behavior:"smooth",block:"start"});$("aiArt").focus()};
 $("aiClear").onclick=function(){state.outputs=[];state.items[state.art]=[];state.prompt="";state.raw="";$("aiPreview").value="";$("aiResult").hidden=true;render()};
-function feedbackText(){var t=tx(),type=$("fbType").selectedOptions[0].textContent;return {subject:"[Mi Yu v10] "+type,body:$("fbMessage").value.trim()+"\n\n---\nMi Yu v10"}};
+function feedbackText(){var t=tx(),type=$("fbType").selectedOptions[0].textContent;return {subject:"[Mi Yu v11] "+type,body:$("fbMessage").value.trim()+"\n\n---\nMi Yu v11"}};
 $("fbMail").onclick=function(){var t=tx();if(!$("fbMessage").value.trim()){$("fbStatus").textContent=t.needF;return}
  var f=feedbackText(),addr=["ziyou","huang852","@","gmail",".","com"].join("");
  location.href="mailto:"+addr+"?subject="+encodeURIComponent(f.subject)+"&body="+encodeURIComponent(f.body);

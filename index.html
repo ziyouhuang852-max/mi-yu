@@ -1134,6 +1134,18 @@ section.miyu-accordion.is-open{padding-bottom:28px}
 .bagua-label{font-size:16px;font-weight:800;fill:var(--ink2);letter-spacing:.02em}
 html[lang="en"] .bagua-label{font-size:14px;letter-spacing:0}
 @media(max-width:640px){.bagua{width:min(330px,92vw)}}
+
+#aiPrompt{--t:#3556a8;--tdeep:#29457f;--t2:#8f2f5c;--tint:#dbe5ff}
+#feedback{--t:#146647;--tdeep:#0e5439;--t2:#8f5200;--tint:#d3ecdd}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:10px 0 18px}
+.ai-check{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--line);border-radius:13px;background:var(--field);cursor:pointer;min-width:0}
+.ai-check input{width:19px;height:19px;flex:0 0 auto;accent-color:var(--tdeep)}.ai-check span{overflow-wrap:anywhere}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ai-preview{width:100%;min-height:340px;box-sizing:border-box;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.ai-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.ai-status{min-height:1.5em;font-weight:700;color:var(--tdeep)}
+#fbMessage{width:100%;min-height:150px;box-sizing:border-box;padding:13px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:inherit;resize:vertical}
+@media(max-width:640px){.ai-grid{grid-template-columns:1fr 1fr}.ai-check{padding:10px 9px;font-size:14px}.ai-preview{min-height:300px}}
+@media(max-width:380px){.ai-grid{grid-template-columns:1fr}}
 </style>
 <script>
 (function(){
@@ -1168,6 +1180,8 @@ document.getElementById("siteTouchIcon").href=m[1];
 <a href="#shufang">书房</a>
 <a href="#fun">拾趣阁</a>
 <a href="#intro" class="nav-intro">国学入门</a>
+<a href="#aiPrompt" id="aiNavLink" data-no-i18n>AI分析</a>
+<a href="#feedback" id="fbNavLink" data-no-i18n>反馈</a>
 <button type="button" class="edit-btn edit-open" aria-label="打开创作者更改设置">更改</button>
 </div>
 </div>
@@ -1873,6 +1887,36 @@ document.getElementById("siteTouchIcon").href=m[1];
 </div>
 </section>
 
+<section id="aiPrompt" data-no-i18n>
+<div class="sec-head"><h2 class="serif"><span class="no">其十</span><span id="aiTitleText">AI 深度分析</span></h2><p id="aiIntroText"></p></div>
+<div class="card" id="aiChoices">
+<div class="field"><label for="aiArt" id="aiArtLabel"></label><select id="aiArt"></select></div>
+<p class="ai-status" id="aiStatus" aria-live="polite"></p>
+<div class="ai-head"><h3 class="serif" id="aiOutputsLabel"></h3><button type="button" class="copy-btn" id="aiAllOutputs"></button></div>
+<div class="ai-grid" id="aiOutputs"></div>
+<div class="ai-head"><h3 class="serif" id="aiItemsLabel"></h3><button type="button" class="copy-btn" id="aiAllItems"></button></div>
+<div class="ai-grid" id="aiItems"></div>
+<button type="button" class="btn btn-primary" id="aiGenerate"></button>
+<div id="aiResult" hidden>
+<h3 class="serif" id="aiPreviewLabel"></h3>
+<textarea class="ai-preview" id="aiPreview" readonly></textarea>
+</div>
+<div class="ai-actions">
+<button type="button" class="btn btn-primary" id="aiCopyPrompt"></button>
+<button type="button" class="btn btn-ghost" id="aiCopyRaw"></button>
+<button type="button" class="btn btn-ghost" id="aiEdit"></button>
+<button type="button" class="btn btn-ghost" id="aiClear"></button>
+</div></div></section>
+
+<section id="feedback" data-no-i18n>
+<div class="sec-head"><h2 class="serif"><span class="no">其十一</span><span id="fbTitleText">反馈</span></h2><p id="fbIntroText"></p></div>
+<div class="card">
+<div class="field"><label for="fbType" id="fbTypeLabel"></label><select id="fbType"></select></div>
+<div class="field"><label for="fbMessage" id="fbMsgLabel"></label><textarea id="fbMessage" maxlength="1500"></textarea></div>
+<p class="ai-status" id="fbStatus" aria-live="polite"></p>
+<div class="ai-actions"><button type="button" class="btn btn-primary" id="fbMail"></button><button type="button" class="btn btn-ghost" id="fbCopy"></button></div>
+</div></section>
+
 </main>
 
 <footer>
@@ -1951,7 +1995,7 @@ document.getElementById("siteTouchIcon").href=m[1];
 /* 密语 v9 收缩式手风琴：只移动原 DOM 节点，不重建表单/结果，不改算法与本地数据。 */
 (function(){
 "use strict";
-var IDS=["bazi","meihua","liuyao","qimen","ziwei","shufang","fun","intro"], items={};
+var IDS=["bazi","meihua","liuyao","qimen","ziwei","shufang","fun","intro","aiPrompt","feedback"], items={};
 function setOpen(id,open){
  var it=items[id]; if(!it)return;
  it.section.classList.toggle("is-open",open);
@@ -5886,7 +5930,7 @@ links[entry.target.id].classList.add("active");
 }
 });
 }, { rootMargin: "-30% 0px -60% 0px" });
-["today","bazi","meihua","liuyao","qimen","ziwei","shufang","fun","intro"].forEach(function(id){
+["today","bazi","meihua","liuyao","qimen","ziwei","shufang","fun","intro","aiPrompt","feedback"].forEach(function(id){
 var el = document.getElementById(id);
 if (el) spy.observe(el);
 });
@@ -6876,5 +6920,111 @@ apply();
 obs.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
 })();
 </script>
+<script>
+/* 密语 v10：本地 AI 深度分析提示词生成器 + mailto 反馈。无 API、无服务器，不改五术算法。 */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function lang(){return window.miyuLang?miyuLang():"zh-CN"}
+var HANT={"语":"語","际":"際","综":"綜","观":"觀","风":"風","农":"農","历":"曆","实":"實","现":"現","这":"這","个":"個","为":"為","与":"與","时":"時","间":"間","数":"數","据":"據","请":"請","选":"選","择":"擇","术":"術","数":"數","选":"選","择":"擇","输":"輸","类":"類","专":"專","属":"屬","项":"項","盘":"盤","数":"數","据":"據","现":"現","时":"時","间":"間","阶":"階","段":"段","优":"優","点":"點","风":"風","险":"險","对":"對","学":"學","习":"習","教":"教","逻":"邏","辑":"輯","导":"導","过":"過","结":"結","论":"論","总":"總","逐":"逐","详":"詳","细":"細","表":"表","格":"格","照":"照","通":"通","懂":"懂","读":"讀","专":"專","业":"業","报":"報","告":"告","生":"生","成":"成","预":"預","览":"覽","复":"複","制":"制","完":"完","整":"整","原":"原","始":"始","新":"新","编":"編","清":"清","空":"空","请":"請","先":"先","完":"完","当":"當","前":"前","没":"沒","有":"有","可":"可","用":"用","这":"這","里":"裡","只":"只","负":"負","责":"責","提":"提","示":"示","词":"詞","不":"不","接":"接","入":"入","线":"線","服":"服","务":"務","器":"器","将":"將","复":"複","到":"到","外":"外","部":"部","使":"使","全":"全","默":"默","认":"認","自":"自","由":"由","勾":"勾","取":"取","消":"消","至":"至","少":"少","一":"一","种":"種","和":"和","个":"個","分":"分","析":"析","已":"已","失":"失","败":"敗","手":"手","动":"動","馈":"饋","邮":"郵","件":"件","应":"應","确":"確","发":"發","送":"送","站":"站","会":"會","后":"後","台":"台","直":"直","内":"內","容":"容","类":"類","型":"型","问":"問","题":"題","建":"建","议":"議","其":"其","他":"他","请":"請","描":"描","述":"述","要":"要","写":"寫","密":"密","码":"碼","钥":"鑰","匙":"匙","证":"證","件":"件","号":"號","敏":"敏","感":"感","信":"信","息":"息","打":"打","开":"開","备":"備","份":"份","主":"主","题":"題","正":"正","文":"文","填":"填","好":"好","你":"你","在":"在","里":"裡","检":"檢","查":"查","并":"並","才":"才","真":"真","寄":"寄","出":"出","版":"版","本":"本","规":"規","则":"則","流":"流","派":"派","限":"限","未":"未","提":"提","供":"供","实":"實","适":"適","必":"必","须":"須","以":"以","下":"下","为":"為","唯":"唯","事":"事","得":"得","擅":"擅","改":"改","重":"重","算":"算","补":"補","造":"造","字":"字","段":"段","重":"重","要":"要","明":"明","依":"依","推":"推","多":"多","合":"合","份":"份","避":"避","免":"免","比":"比","较":"較","混":"混","古":"古","籍":"籍","处":"處","结":"結","果":"果","传":"傳","统":"統","断":"斷","科":"科","证":"證","定":"定","医":"醫","疗":"療","投":"投","资":"資","法":"法","律":"律","心":"心","理":"理","决":"決","策":"策","如":"如","缺":"缺","少":"少","说":"說","无":"無","法":"法","判":"判","猜":"猜","测":"測","选":"選","定":"定","求":"求","与":"與","关":"關","宫":"宮","门":"門","星":"星","神":"神","爻":"爻","亲":"親","变":"變","伏":"伏","月":"月","日":"日","辰":"辰","旬":"旬","破":"破","专":"專","题":"題","卦":"卦","局":"局","值":"值","符":"符","使":"使","九":"九","八":"八","天":"天","地":"地","生":"生","克":"克","特":"特","殊":"殊","方":"方","式":"式","互":"互","体":"體","五":"五","行":"行","系":"系","柱":"柱","构":"構","旺":"旺","衰":"衰","十":"十","藏":"藏","干":"干","喜":"喜","运":"運","年":"年","命":"命","身":"身","二":"二","四":"四","辅":"輔","煞":"煞","杂":"雜","曜":"曜","化":"化","三":"三","正":"正","限":"限","月":"月","简":"簡","评":"評","分":"分","交":"交","节":"節","真":"真","太":"太","阳":"陽","可":"可","关":"關","月":"月","令":"令","气":"氣","取":"取","通":"通","安":"安","本":"本","春":"春","子":"子","当":"當","闰":"閏","纳":"納","甲":"甲","拆":"拆","补":"補","转":"轉","中":"中","寄":"寄","坤":"坤","邵":"邵","雍":"雍","字":"字","起":"起","仅":"僅","今":"今","岁":"歲","将":"將","冲":"沖","进":"進","退":"退","相":"相","休":"休","囚":"囚","体":"體","系":"系","外":"外","应":"應","期":"期","逐":"逐","表":"表","当":"當","前":"前","所":"所","列":"列","信":"信","号":"號","上":"上","才":"才","显":"顯","否":"否","则":"則","视":"視","推":"推","导":"導","须":"須","标":"標","注":"注","来":"來","源":"源","层":"層","级":"級","节":"節","奏":"奏","参":"參","考":"考","试":"試","验":"驗","品":"品","娱":"娛","乐":"樂","仅":"僅","供":"供","化":"化","探":"探","讨":"討","确":"確","准":"準","率":"率","保":"保","证":"證","请":"請","用":"用","简":"簡","体":"體","回":"回","答":"答","繁":"繁","英":"英","语":"語","语":"語","门":"門","开":"開","关":"關","闭":"閉","选":"選","项":"項","点":"點","击":"擊","标":"標","题":"題","展":"展","开":"開","收":"收"};
+function hant(s){return String(s).replace(/[\u4e00-\u9fff]/g,function(c){return HANT[c]||c})}
+var OUT=[
+["专业深度报告","Professional in-depth report"],["通俗易懂解读","Plain-language reading"],["逻辑推导过程","Reasoning process"],["重点结论总结","Key conclusions"],["逐项详细分析","Detailed item-by-item analysis"],["表格对照分析","Comparative tables"],["时间阶段分析","Time-period analysis"],["优点与风险分析","Strengths and risks"],["多流派对比","Comparison of schools"],["初学者教学模式","Beginner teaching mode"]];
+var ARTS={
+bazi:{zh:"八字",en:"BaZi",get:function(){return typeof lastBaziText!=="undefined"?lastBaziText+(typeof askHistory!=="undefined"&&askHistory.length?"\n\n问事记录：\n"+askHistory.join("\n\n"):""):""},
+rule:"密语 v10；交节表定年月，真太阳时可关；格局为月令本气简化取格，旺衰为本站简化评分。",
+missing:"完整逐年流年表未实现；只使用排盘文本实际列出的当前流年或专题信号。时辰未知时，时柱及相关字段为未提供。",
+items:[["四柱结构","Four Pillars"],["日主","Day Master"],["五行旺衰","Element strength"],["十神","Ten Gods"],["藏干","Hidden stems"],["格局","Pattern"],["喜用神","Favorable elements"],["大运","Luck Pillars"],["流年","Annual pillars"],["专题问题","Selected topic"]]},
+ziwei:{zh:"紫微斗数",en:"Zi Wei Dou Shu",get:function(){return typeof lastZiweiText!=="undefined"?lastZiweiText:""},
+rule:"密语 v10；通行安星＋通行本生年四化，年界以春节为准，子时按当日，杂曜与运限为通行三合口径。",
+missing:"流时、岁前十二神、将前十二神未实现；流月流日只按今日农历日期列出。",
+items:[["命宫身宫","Life and Body Palaces"],["十二宫","Twelve Palaces"],["十四主星","Fourteen major stars"],["辅星煞星","Auxiliary and challenging stars"],["杂曜","Miscellaneous stars"],["四化","Four Transformations"],["三方四正","Three Harmonies and Opposite Palace"],["大限","Major limits"],["流年","Annual limit"],["流月流日","Monthly and daily limits"]]},
+liuyao:{zh:"六爻",en:"Liu Yao",get:function(){return typeof lastLiuyaoText!=="undefined"?lastLiuyaoText:""},
+rule:"密语 v10；纳甲装卦为通行规则，旺衰为本站简化评分。",
+missing:"三合、六冲六合全体系、进退神、旺相休囚全体系未实现；伏神只在用神不上卦时列出，否则视为不适用或未提供。",
+items:[["本卦","Original hexagram"],["变卦","Changed hexagram"],["六爻逐爻","Line by line"],["世应","Self and Other lines"],["用神","Useful God"],["六亲","Six Relatives"],["六神","Six Spirits"],["动变","Moving and changed lines"],["伏神","Hidden Spirit"],["月建日辰","Month and day"],["旬空月破","Void and month break"],["专题问卦","Selected question"]]},
+qimen:{zh:"奇门遁甲",en:"Qi Men Dun Jia",get:function(){return typeof lastQimenText!=="undefined"?lastQimenText:""},
+rule:"密语 v10；时家奇门拆补转盘，中五寄坤二，倾向评分为本站简化评分。",
+missing:"特殊格局清单未实现，不得把外部 AI 自行识别的格局冒充本站排盘结果；如推导，必须标注为 AI 推导并说明盘面依据。",
+items:[["起局","Chart setup"],["值符值使","Chief and Envoy"],["九宫","Nine Palaces"],["八门","Eight Gates"],["九星","Nine Stars"],["八神","Eight Deities"],["天地盘","Heaven and Earth Plates"],["用神","Useful God"],["宫位生克","Palace interactions"],["特殊格局","Special patterns"],["专题问题","Selected topic"]]},
+meihua:{zh:"梅花易数",en:"Mei Hua Yi Shu",get:function(){return typeof lastMeihuaText!=="undefined"?lastMeihuaText:""},
+rule:"密语 v10；时间或数字起卦，本卦、互卦、变卦与体用生克。",
+missing:"外应与精细应期未实现；未在排盘文本出现的内容为未提供。",
+items:[["起卦方式","Casting method"],["本卦","Original hexagram"],["互卦","Nuclear hexagram"],["变卦","Changed hexagram"],["动爻","Moving line"],["体卦","Body trigram"],["用卦","Use trigram"],["体用生克","Body-Use interaction"],["五行关系","Element relations"],["专题问题","Selected topic"]]}
+};
+
+var ENMETA={
+bazi:["Mi Yu v10; solar-term table for year and month, optional true solar time; simplified month-command pattern and site strength score.","A complete year-by-year annual table is not implemented; use only the current annual pillar or topic signals actually listed. If the birth hour is unknown, the hour pillar and related fields are not provided."],
+ziwei:["Mi Yu v10; common star placement and common birth-year Four Transformations, Lunar New Year boundary, Zi hour kept on the same day, common San He miscellaneous stars and limits.","Hourly limits, Sui Qian twelve spirits and Jiang Qian twelve spirits are not implemented; monthly and daily limits are only for today."],
+liuyao:["Mi Yu v10; common Najia charting with the site's simplified strength score.","Full Three Harmonies, Six Clashes/Harmonies, advancing/retreating spirits and full seasonal-strength systems are not implemented; a Hidden Spirit is listed only when the Useful God is absent, otherwise it is not applicable or not provided."],
+qimen:["Mi Yu v10; hour-based Chai Bu rotating plate, center palace lodged in Kun 2, simplified site tendency score.","A special-pattern list is not implemented. Do not present patterns identified by an external AI as Mi Yu chart results; label any such inference and give chart evidence."],
+meihua:["Mi Yu v10; time or number casting, original, nuclear and changed hexagrams, Body-Use interaction.","External omens and fine timing are not implemented; anything absent from the chart text is not provided."]};
+var T={
+"zh-CN":{navAI:"AI分析",navFB:"反馈",aiTitle:"AI 深度分析",aiIntro:"只在本地生成提示词，不接入 AI API 或服务器。先完成对应排盘，再选择输出类型和分析项目，复制到外部 AI 使用。",art:"术数",outputs:"通用输出类型（多选）",items:"专属分析项目（多选）",all:"全部选择",gen:"生成提示词",preview:"提示词预览",copyP:"一键复制完整提示词",copyR:"复制原始排盘数据",edit:"重新编辑选择",clear:"清空选择",no:"当前没有可用排盘，请先完成",need:"请至少选择一种输出类型和一个分析项目。",copied:"已复制。",fail:"复制失败，请手动复制预览内容。",ready:"已读取当前排盘。",fbTitle:"反馈",fbIntro:"这里只生成预填邮件并打开你的邮件应用；本站没有后台直发，你检查并确认发送后才真正寄出。请不要填写密码、钥匙、证件号等敏感信息。",type:"反馈类型",bug:"问题",idea:"建议",other:"其他",msg:"反馈内容",ph:"请描述问题或建议，不要填写敏感信息。",mail:"打开邮件应用发送",copyF:"复制反馈备用",needF:"请先填写反馈内容。",opened:"已打开邮件应用，请检查并确认发送。"},
+en:{navAI:"AI Analysis",navFB:"Feedback",aiTitle:"AI Deep Analysis",aiIntro:"Generates a prompt locally only, with no AI API or server. Cast a chart first, choose outputs and topics, then copy it to an external AI.",art:"Method",outputs:"Output types (multiple)",items:"Method-specific topics (multiple)",all:"Select all",gen:"Generate prompt",preview:"Prompt preview",copyP:"Copy full prompt",copyR:"Copy raw chart data",edit:"Edit selections",clear:"Clear selections",no:"No chart is available yet. Please cast ",need:"Select at least one output type and one topic.",copied:"Copied.",fail:"Copy failed. Please copy the preview manually.",ready:"Current chart loaded.",fbTitle:"Feedback",fbIntro:"This only prepares an email and opens your mail app. There is no server sending it for you; it is sent only after you review and confirm. Do not enter passwords, keys, ID numbers, or other sensitive information.",type:"Feedback type",bug:"Problem",idea:"Suggestion",other:"Other",msg:"Feedback",ph:"Describe the problem or suggestion. Do not include sensitive information.",mail:"Open mail app",copyF:"Copy feedback instead",needF:"Please enter feedback first.",opened:"Mail app opened. Please review and confirm sending."}};
+function tx(){if(lang()==="en")return T.en;if(lang()==="zh-Hant"){var o={};Object.keys(T["zh-CN"]).forEach(function(k){o[k]=hant(T["zh-CN"][k])});return o}return T["zh-CN"]}
+function loc(pair){return lang()==="en"?pair[1]:lang()==="zh-Hant"?hant(pair[0]):pair[0]}
+function artName(k){return lang()==="en"?ARTS[k].en:lang()==="zh-Hant"?hant(ARTS[k].zh):ARTS[k].zh}
+var state={art:"bazi",outputs:[0,1,2,3],items:{},raw:"",prompt:""};
+Object.keys(ARTS).forEach(function(k){state.items[k]=ARTS[k].items.map(function(_,i){return i})});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function checks(el,list,selected,kind){el.innerHTML=list.map(function(x,i){return '<label class="ai-check"><input type="checkbox" data-kind="'+kind+'" value="'+i+'"'+(selected.indexOf(i)>=0?" checked":"")+'><span>'+esc(loc(x))+'</span></label>'}).join("")}
+function dataText(){var d=(ARTS[state.art].get()||"").trim();return d}
+function render(){
+ var t=tx();
+ $("aiNavLink").textContent=t.navAI;$("fbNavLink").textContent=t.navFB;
+ $("aiTitleText").textContent=t.aiTitle;$("aiIntroText").textContent=t.aiIntro;$("aiArtLabel").textContent=t.art;
+ $("aiOutputsLabel").textContent=t.outputs;$("aiItemsLabel").textContent=t.items;$("aiAllOutputs").textContent=t.all;$("aiAllItems").textContent=t.all;
+ $("aiGenerate").textContent=t.gen;$("aiPreviewLabel").textContent=t.preview;$("aiCopyPrompt").textContent=t.copyP;$("aiCopyRaw").textContent=t.copyR;$("aiEdit").textContent=t.edit;$("aiClear").textContent=t.clear;
+ $("aiArt").innerHTML=Object.keys(ARTS).map(function(k){return '<option value="'+k+'"'+(k===state.art?" selected":"")+'>'+esc(artName(k))+'</option>'}).join("");
+ checks($("aiOutputs"),OUT,state.outputs,"outputs");checks($("aiItems"),ARTS[state.art].items,state.items[state.art],"items");
+ $("fbTitleText").textContent=t.fbTitle;$("fbIntroText").textContent=t.fbIntro;$("fbTypeLabel").textContent=t.type;$("fbMsgLabel").textContent=t.msg;$("fbMessage").placeholder=t.ph;$("fbMail").textContent=t.mail;$("fbCopy").textContent=t.copyF;
+ var cur=$("fbType").value||"bug";$("fbType").innerHTML='<option value="bug">'+esc(t.bug)+'</option><option value="idea">'+esc(t.idea)+'</option><option value="other">'+esc(t.other)+'</option>';$("fbType").value=cur;
+ status();
+}
+function status(){var t=tx(),d=dataText();$("aiStatus").textContent=d?t.ready:(lang()==="en"?t.no+artName(state.art)+" first.":t.no+artName(state.art)+"排盘。")}
+function localizedData(d){return window.miyuT?miyuT(d):d}
+function build(){
+ var t=tx(),d=dataText();
+ if(!d){status();return false}
+ if(!state.outputs.length||!state.items[state.art].length){$("aiStatus").textContent=t.need;return false}
+ var a=ARTS[state.art],outs=state.outputs.map(function(i){return loc(OUT[i])}),items=state.items[state.art].map(function(i){return loc(a.items[i])});
+ var raw=localizedData(d);state.raw=raw;
+ if(lang()==="en"){
+  state.prompt="You are an analyst of traditional Chinese divination culture. Reply in English.\n\nMethod: "+artName(state.art)+"\nRule version and school: "+ENMETA[state.art][0]+"\nNot provided / not implemented / not applicable: "+ENMETA[state.art][1]+"\n\nActual chart data from Mi Yu (the only factual chart source):\n"+raw+"\n\nRequested output types: "+outs.join("; ")+"\nTopics to analyze: "+items.join("; ")+"\n\nRequirements:\n1. Use only the actual fields above. Do not recast, change the chart, or invent fields. If information is missing, say it cannot be determined.\n2. Merge all requested output types into one coherent report without repetition.\n3. Give chart evidence and reasoning for every important conclusion.\n4. A comparison of schools requires explicit rule bases; never mix schools. If a reliable comparison cannot be made from the supplied data, say so.\n5. Do not invent classical quotations, sources, or calculation results.\n6. Traditional divination inference is not scientific proof or established fact, and is not medical, investment, legal, or psychological advice.\n7. Clearly label anything not provided, not implemented, or not applicable.";
+ }else{
+  var s="你是一名传统术数文化分析者，请用"+(lang()==="zh-Hant"?"繁體中文":"简体中文")+"回答。\n\n术数："+a.zh+"\n规则版本与流派："+a.rule+"\n未提供／未实现／不适用："+a.missing+"\n\n密语实际排盘数据（唯一排盘事实来源）：\n"+raw+"\n\n要求的输出类型："+state.outputs.map(function(i){return OUT[i][0]}).join("；")+"\n专属分析项目："+state.items[state.art].map(function(i){return a.items[i][0]}).join("；")+"\n\n分析要求与限制：\n1. 只使用上面实际存在的字段，不得擅自修改排盘、重新排盘或编造字段；资料不足时明确说无法判断。\n2. 多种输出类型合并成一份连贯报告，避免内容重复。\n3. 所有重要结论必须说明排盘依据和推导过程。\n4. 多流派对比必须有对应规则依据，不得混合流派；凭所给数据无法可靠对比时要明说。\n5. 不得编造古籍原文、出处或计算结果。\n6. 不得将传统术数推断描述为科学证明或确定事实，也不构成医疗、投资、法律或心理建议。\n7. 明确标注未提供、未实现及不适用的内容。";
+  state.prompt=lang()==="zh-Hant"?hant(s):s;
+ }
+ $("aiPreview").value=state.prompt;$("aiResult").hidden=false;$("aiStatus").textContent=t.ready;return true;
+}
+function copyText(s,el){var t=tx();if(!s){status();return}
+ function ok(){el.textContent=t.copied}function bad(){el.textContent=t.fail}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,bad);
+ else{var a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?ok():bad()}catch(e){bad()}a.remove()}
+}
+document.addEventListener("change",function(e){
+ if(e.target.id==="miyuLang"){setTimeout(function(){render();if(state.prompt)build()},0);return}
+ if(e.target.id==="aiArt"){state.art=e.target.value;state.prompt="";state.raw="";$("aiPreview").value="";$("aiResult").hidden=true;render();return}
+ if(e.target.dataset&&e.target.dataset.kind){var k=e.target.dataset.kind,v=+e.target.value,arr=k==="outputs"?state.outputs:state.items[state.art],i=arr.indexOf(v);if(e.target.checked&&i<0)arr.push(v);if(!e.target.checked&&i>=0)arr.splice(i,1);arr.sort(function(a,b){return a-b})}
+});
+$("aiAllOutputs").onclick=function(){state.outputs=OUT.map(function(_,i){return i});render()};
+$("aiAllItems").onclick=function(){state.items[state.art]=ARTS[state.art].items.map(function(_,i){return i});render()};
+$("aiGenerate").onclick=build;
+$("aiCopyPrompt").onclick=function(){if(!state.prompt&&!build())return;copyText(state.prompt,$("aiStatus"))};
+$("aiCopyRaw").onclick=function(){var d=dataText();if(!d){status();return}copyText(localizedData(d),$("aiStatus"))};
+$("aiEdit").onclick=function(){$("aiChoices").scrollIntoView({behavior:"smooth",block:"start"});$("aiArt").focus()};
+$("aiClear").onclick=function(){state.outputs=[];state.items[state.art]=[];state.prompt="";state.raw="";$("aiPreview").value="";$("aiResult").hidden=true;render()};
+function feedbackText(){var t=tx(),type=$("fbType").selectedOptions[0].textContent;return {subject:"[Mi Yu v10] "+type,body:$("fbMessage").value.trim()+"\n\n---\nMi Yu v10"}};
+$("fbMail").onclick=function(){var t=tx();if(!$("fbMessage").value.trim()){$("fbStatus").textContent=t.needF;return}
+ var f=feedbackText(),addr=["ziyou","huang852","@","gmail",".","com"].join("");
+ location.href="mailto:"+addr+"?subject="+encodeURIComponent(f.subject)+"&body="+encodeURIComponent(f.body);
+ $("fbStatus").textContent=t.opened;};
+$("fbCopy").onclick=function(){var t=tx();if(!$("fbMessage").value.trim()){$("fbStatus").textContent=t.needF;return}var f=feedbackText();copyText(f.subject+"\n\n"+f.body,$("fbStatus"))};
+render();
+window.miyuPromptState=state;
+})();
+</script>
+
 </body>
 </html>

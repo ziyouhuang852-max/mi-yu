@@ -258,6 +258,17 @@ border:1px solid var(--line2);border-radius:12px;padding:10px 2px;text-align:cen
 @media (max-width:760px){.dayun-track{grid-template-columns:repeat(4,1fr)}}
 
 
+/* 八字：专业术语后紧跟白话意思 */
+.bazi-experimental{margin:12px 0 0;border:1px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:10px 14px;color:var(--ink2);font-size:14px;line-height:1.65}
+.bazi-experimental b{color:var(--gold)}
+.bazi-overview{margin:16px 0 18px;border:1px solid var(--gold);border-radius:14px;padding:16px 18px;background:var(--card2)}
+.bazi-overview h4{margin-top:0}
+.plain-meaning{margin-top:10px;border-left:3px solid var(--gold);padding:2px 0 2px 12px;color:var(--ink2);font-size:14.5px;line-height:1.75;overflow-wrap:anywhere}
+.plain-meaning p{margin:0 0 7px}.plain-meaning p:last-child{margin-bottom:0}
+.plain-meaning b{color:var(--ink)}
+.bazi-overview .plain-meaning{margin-top:0}
+@media (max-width:640px){.bazi-overview{padding:14px}.plain-meaning{font-size:14px}}
+
 /* 就盘问事 */
 .ask-panel{margin-top:24px;border-top:1px solid var(--line2);padding-top:20px}
 .ask-panel .ask-lede{margin:0 0 14px;color:var(--ink2);font-size:15px}
@@ -1003,6 +1014,7 @@ document.getElementById("siteTouchIcon").href=m[1];
 <div class="sec-head">
 <h2 class="serif"><span class="no">其二</span>八字排盘</h2>
 <p>填出生年月日与出生地，先排盘；排完不用重填，就在结果下方就着这张盘连着问一系列事——正缘何时来、适合什么行业、财运何时顺、今年要注意什么，都按你的四柱、十神、大运与流年逐条回答。月柱按节气交界划分，时柱可按出生地经度校正为真太阳时。</p>
+<p class="bazi-experimental"><b>试验品：</b>目前为试验品，排盘与白话解读可能不太准确，仅供文化学习与娱乐参考，不要据此做重要决定。</p>
 </div>
 <div class="card">
 <form id="baziForm" novalidate>
@@ -1126,21 +1138,26 @@ document.getElementById("siteTouchIcon").href=m[1];
 <button type="button" class="copy-btn" id="saveBaziImg" aria-label="把八字排盘结果保存为图片">保存为图片</button>
 </div>
 </div>
+<div class="bazi-overview" id="baziOverview"></div>
 <div class="pillars" id="pillars"></div>
+<div class="plain-meaning" id="pillarsPlain"></div>
 <div class="two-col">
 <div>
 <h4 class="sub-title"><span class="dot">◆</span>五行分布</h4>
 <div id="wuxing"></div>
 <p class="form-hint" id="wuxingNote" style="margin-top:10px"></p>
+<div class="plain-meaning" id="wuxingPlain"></div>
 </div>
 <div class="reading">
 <h4 class="sub-title"><span class="dot">◆</span>日主小像</h4>
 <div id="dayMasterText"></div>
+<div class="plain-meaning" id="dayMasterPlain"></div>
 </div>
 </div>
 <div class="topic-reading">
 <h4 class="sub-title"><span class="dot">◆</span><span id="topicTitle">所问 · 综合</span></h4>
 <div id="topicText"></div>
+<div class="plain-meaning" id="topicPlain"></div>
 </div>
 <div class="points">
 <h4 class="sub-title"><span class="dot">◆</span>命盘要点</h4>
@@ -1150,6 +1167,7 @@ document.getElementById("siteTouchIcon").href=m[1];
 <h4 class="sub-title"><span class="dot">◆</span><span id="dayunTitle">大运</span></h4>
 <div class="dayun-track" id="dayunTrack"></div>
 <p class="form-hint" style="margin-top:10px">大运十年一步，起运岁数按出生到相邻节气的天数折算（3 天折 1 年），为约数。高亮为当前所在大运。</p>
+<div class="plain-meaning" id="dayunPlain"></div>
 </div>
 <div class="ask-panel" id="askPanel">
 <h4 class="sub-title"><span class="dot">◆</span>就着这张盘，问一系列事</h4>
@@ -2248,18 +2266,25 @@ nowText = "尚未起运或已过八步大运范围，今年<b>" + o.liunian.year
 "）</b>流年为" + o.liunian.god + "（" + GOD_THEME[o.liunian.god] + "），先看流年与原局的关系。";
 }
 
+var plainGodCounts = godCountsFor(o.cols, o.dayStem);
+var plainGroups = groupCounts({godCounts: plainGodCounts});
+var plainDominant = Object.keys(plainGroups).sort(function(a,b){ return plainGroups[b]-plainGroups[a]; })[0];
+var tenGodText = ["比肩","劫财","食神","伤官","正财","偏财","正官","七杀","正印","偏印"].map(function(n){
+return n + " " + (plainGodCounts[n] || 0) + " 处";
+}).join("、") + "；五组里<b>" + plainDominant + "</b>最显（" + plainGroups[plainDominant] + " 处）。次数含天干与藏干，只看信号多少，不等于力量大小。";
 var cards = [
-["格局（月令取格）", patternText, ""],
-["喜用神 / 忌神（扶抑＋调候）", xiText, ""],
-["空亡", kongText, ""],
-["起运与交运", qiyunText, ""],
-["当前大运 · 今年流年", nowText, " wide"]
+["十神分布", tenGodText, "", "十神是把盘里其他字，按它和你的关系分类：印星像学习与支持，食伤像表达与想法，财星像钱和现实目标，官杀像规则与压力，比劫像同辈与竞争。你这里" + plainDominant + "最显，通常表示" + GROUP_TRAIT[plainDominant] + "；它能帮你看自己做事时最常靠什么、也最容易被什么牵动。"],
+["格局（月令取格）", patternText, "", "格局不是给人分高低，而是先抓这张盘最主要的做事方式。你是" + patternName + "，可以先理解为：" + (GROUP_TRAIT[patternGroup] || "") + "。这是本站按月令本气做的简化取格，别的老师可能取法不同。"],
+["喜用神 / 忌神（扶抑＋调候）", xiText, "", "喜用是传统上认为较能帮盘面顺起来的五行，忌神是过量时容易添堵的五行；不是看见喜就一定好、看见忌就一定坏，更不用买东西改运。对你有用的读法，是安排学习、工作和休息时别长期只往一个方向透支。强弱为本站简化评分，不是权威定论。"],
+["空亡", kongText, "", "空亡可以理解成某块信号暂时像没接上电，传统上认为显现较慢；它不等于没有、不好或会出事。看它主要是提醒：相关事情别只凭一时没动静就下结论。"],
+["起运与交运", qiyunText, "", "起运是第一段约十年阶段大约从几岁开始，交运是换到下一段。岁数和年份都是约数，现实变化通常慢慢发生，不会在某一天突然变成另一个人。"],
+["当前大运 · 今年流年", nowText, " wide", "大运像约十年的大背景，流年像今年这一年的小天气。两者一起看，是为了分清哪些是长期阶段、哪些只是今年较明显的提醒；重要决定仍要看现实条件。"]
 ];
 var html = cards.map(function(c){
-return '<div class="point' + c[2] + '"><h5>' + c[0] + "</h5><p>" + c[1] + "</p></div>";
+return '<div class="point' + c[2] + '"><h5>' + c[0] + "</h5><p>" + c[1] + '</p><div class="plain-meaning"><p><b>意思：</b>' + c[3] + "</p></div></div>";
 }).join("");
 var plain = cards.map(function(c){
-return c[0] + "：" + c[1].replace(/<[^>]+>/g, "");
+return c[0] + "：" + c[1].replace(/<[^>]+>/g, "") + "\n意思：" + c[3];
 }).join("\n");
 return {html:html, plain:plain, patternName:patternName, strength:strength};
 }
@@ -2345,6 +2370,99 @@ function dominantGroup(ctx){
 var g = groupCounts(ctx);
 return Object.keys(g).sort(function(a, b){ return g[b] - g[a]; })
 .map(function(k){ return [k, g[k]]; })[0];
+}
+/* 八字白话层：只读已算出的盘面；专业术语/结果在前，意思在后 */
+var BAZI_EXPERIMENTAL = "目前为试验品，排盘与白话解读可能不太准确，仅供文化学习与娱乐参考，不要据此做重要决定。";
+var PLAIN_STEM = {
+"甲":["有方向、肯担当","太直或不愿转弯"],"乙":["柔韧、细腻、会适应","想太多或太看环境"],
+"丙":["热情、行动快、有感染力","耐心不足或热度来得快去得快"],"丁":["专注、细腻、看得深","内耗或说得比想得少"],
+"戊":["稳重可靠、能扛事","启动慢或什么都自己扛"],"己":["包容务实、会整合资源","操心多或边界不清"],
+"庚":["果断、行动力强","嘴快或容易冲动"],"辛":["重品质、细致、有审美","自尊心强或容易被话刺到"],
+"壬":["聪明灵活、视野开","三心二意或情绪起伏"],"癸":["细腻灵动、直觉和学习力好","多虑或行动跟不上想法"]};
+var PLAIN_EL = {
+"木":"生长、计划和向上推进","火":"表达、热情和行动","土":"稳定、承接和把事落地",
+"金":"规则、取舍和把事做利落","水":"思考、学习和灵活变通"};
+function plainStrengthText(strength){
+if (strength === "偏旺") return "你自己的主意和能量信号较强，适合有出口去做事；卡住时常不是没力气，而是太想自己决定或不愿转弯。";
+if (strength === "偏弱") return "外界要求和环境对你的影响信号较强，你更需要支持、节奏和休息；这不是能力弱，而是别长期硬扛。";
+return "自己和外界的力量相对接近，重点不是补某一边，而是让学习、工作、关系和休息能轮流运转。";
+}
+function plainTopicText(ctx, topic){
+var groups = groupCounts(ctx), dom = dominantGroup(ctx);
+var out;
+if (topic === "jiankang"){
+out = "这不是说你有病，只是传统对应里" + ctx.strongest + "信号较明显，日常可多留意" + EL_BODY[ctx.strongest] + "和作息压力。可执行提醒：睡够、规律吃饭和活动；不舒服就就医，别用盘面代替检查。";
+} else if (topic === "shiye"){
+out = "工作上先顺着你最明显的做事方式选环境：你" + GROUP_TRAIT[dom[0]] + "。可执行提醒：先把一门能证明自己的本事练扎实，再比较平台和头衔。";
+} else if (topic === "yinyuan"){
+var n = ctxGod(ctx, spouseNames(ctx));
+out = n ? "感情信号在盘里找得到，但信号不等于某个人一定合适；相处时仍要看对方是否稳定、尊重你、愿意沟通。可执行提醒：别单方面迁就，先看行动是否长期一致。"
+: "原局感情信号不明显，传统上多读成显现较慢，不等于没有感情。可执行提醒：先扩大正常圈子和生活，不要因为着急就降低边界。";
+} else if (topic === "xueye"){
+out = groups["印星"] >= groups["食伤"]
+? "你较适合先理解、整理，再稳定输出。可执行提醒：每学一段就做题或讲一遍，别只看不练。"
+: "你想法和应用信号较活，适合边做边学。可执行提醒：给练习和检查留固定时间，别只靠灵感。";
+} else if (topic === "caiyun"){
+out = groups["财星"] === 0
+? "盘里钱的直接信号不明显，传统上更像先练本事、以后再慢慢变现，不等于没钱。可执行提醒：记账、先留储蓄，不借贷投机；这不是投资建议。"
+: "你对现实目标和钱有一定信号，关键是本事和自律能不能接住机会。可执行提醒：记账、先留储蓄，合伙和借钱先说清；这不是投资建议。";
+} else {
+out = "整张盘最先看的不是吉凶，而是你最常怎样做事：你" + GROUP_TRAIT[dom[0]] + "。可执行提醒：顺着长处安排目标，同时给容易透支的地方留休息和余地。";
+}
+return out;
+}
+function buildBaziPlain(o){
+var ctx = o.ctx, stem = STEMS[ctx.dayStem], dayEl = STEM_EL[ctx.dayStem];
+var dom = dominantGroup(ctx), weak = weakestEl(ctx);
+var current = ctx.currentDayun;
+var currentTerm = current ? current.gz + "大运（" + current.god + "，" + dayunYears(ctx, current) + "）" : "尚未起运或已过八步大运范围";
+var currentMeaning = current
+? "大运是约十年的阶段。这段较容易把注意力放在" + GOD_THEME[current.god] + "上；顺着这个主题安排力气，通常比什么都同时抓更清楚。"
+: "大运是约十年的阶段；你现在不在已排八步范围内，所以先看原局和今年，不硬套一个十年主题。";
+var unknown = ctx.hourKnown ? "" : "时辰未知：时柱、部分十神和五行数量缺了一块，下面的话只能看大概。";
+var overviewItems = [
+["日主" + stem + dayEl + " · " + o.strength + "（简化评分）", "日主代表你自己。你大概长在" + PLAIN_STEM[stem][0] + "；容易卡在" + PLAIN_STEM[stem][1] + "。" + plainStrengthText(o.strength)],
+["格局" + o.patternName + " · 十神" + dom[0] + "最显（" + dom[1] + " 处）", "格局是主要做事方式，十神是你和学习、工作、钱、规则、同辈的关系分类。你" + GROUP_TRAIT[dom[0]] + "。"],
+["五行" + ctx.strongest + "最多（明字 " + ctx.counts[ctx.strongest] + " 个） · " + (ctx.missing.length ? "缺" + ctx.missing.join("、") : weak + "较少（" + ctx.counts[weak] + " 个）"), ctx.strongest + "代表" + PLAIN_EL[ctx.strongest] + "，这方面信号较容易被看见；" + (ctx.missing.length ? "缺" + ctx.missing.join("、") + "不等于不好，只是明字没直接出现，藏干和大运还可能有。" : weak + "较少也不等于短板注定，只是可能要靠习惯有意识补上。")],
+["当前大运：" + currentTerm, currentMeaning],
+["所问 · " + o.topicLabel, plainTopicText(ctx, o.topic)]
+];
+if (unknown) overviewItems.push(["时柱未知", unknown]);
+function itemsHtml(items){ return items.map(function(x){ return "<p><b>" + x[0] + "</b><br>意思：" + x[1] + "</p>"; }).join(""); }
+function itemsPlain(items){ return items.map(function(x){ return x[0] + "\n意思：" + x[1]; }).join("\n"); }
+var pillarUse = {"年柱":"传统上先看家庭背景、长辈和早年环境","月柱":"传统上先看成长环境、父母手足和做事底色，也是取格局最重要的一柱","日柱":"日干代表你自己，日支也常用来看亲密关系里的相处底色","时柱":"传统上先看后来发展、想法落点和子女缘分"};
+var pillarItems = ctx.cols.map(function(c){
+if (!c.known) return [c.lab + "未知", pillarUse[c.lab] + "；现在缺这一块，所以不能把后来发展说满。"];
+var god = c.isDay ? "日主" : tenGod(ctx.dayStem, c.p.stem);
+return [c.lab + gz(c.p) + " · " + god + " · 藏干" + HIDDEN[c.p.branch].join("、"),
+pillarUse[c.lab] + "。天干像表面较容易看见的信号，地支藏干像藏在里面的成分；一柱不能单独决定一件事。"];
+});
+var wuxingItems = [["五行明字：木 " + ctx.counts["木"] + "、火 " + ctx.counts["火"] + "、土 " + ctx.counts["土"] + "、金 " + ctx.counts["金"] + "、水 " + ctx.counts["水"],
+"这里只数表面八个字（时辰未知时六个），没把藏干全算进去。" + ctx.strongest + "多，表示" + PLAIN_EL[ctx.strongest] + "较显；" + (ctx.missing.length ? "缺" + ctx.missing.join("、") + "只是明字没有，不等于人生缺了什么。" : weak + "较少，表示" + PLAIN_EL[weak] + "可能要靠习惯主动安排。") + "数量多不自动等于好，少也不自动等于坏。"]];
+var dayItems = [["日主" + stem + dayEl + " · 月令" + BRANCHES[ctx.p.month.branch] + " · " + o.strength,
+"日主就是代表你自己的那个字，月令像你出生时的季节背景。长处偏向" + PLAIN_STEM[stem][0] + "；要注意" + PLAIN_STEM[stem][1] + "。" + plainStrengthText(o.strength) + "强弱是本站简化评分。"]];
+var topicItems = [["所问 · " + o.topicLabel + "（上面的专业解读）", plainTopicText(ctx, o.topic)]];
+var dayunItems = [
+["当前大运：" + currentTerm, currentMeaning],
+["今年流年：" + ctx.liunian.year + "年" + ctx.liunian.gz + " · " + ctx.liunian.god, "流年只看今年这一年，主题偏向" + GOD_THEME[ctx.liunian.god] + "。它适合用来提醒今年把力气放哪，不适合单独断成败。"]
+];
+return {
+overviewHtml:'<h4 class="sub-title"><span class="dot">◆</span>先看总览（专业术语 → 意思）</h4><p class="bazi-experimental"><b>试验品：</b>' + BAZI_EXPERIMENTAL + '</p><div class="plain-meaning">' + itemsHtml(overviewItems) + "</div>",
+pillarsHtml:itemsHtml(pillarItems), wuxingHtml:itemsHtml(wuxingItems),
+dayHtml:itemsHtml(dayItems), topicHtml:itemsHtml(topicItems), dayunHtml:itemsHtml(dayunItems),
+plain:"试验品：" + BAZI_EXPERIMENTAL + "\n先看总览（专业术语 → 意思）：\n" + itemsPlain(overviewItems) +
+"\n四柱意思：\n" + itemsPlain(pillarItems) + "\n五行意思：\n" + itemsPlain(wuxingItems) +
+"\n日主与强弱意思：\n" + itemsPlain(dayItems) + "\n所问方向意思：\n" + itemsPlain(topicItems) +
+"\n大运与流年意思：\n" + itemsPlain(dayunItems)
+};
+}
+function askPlainIntro(ctx, cat){
+var dom = dominantGroup(ctx);
+var topic = {jiankang:"jiankang",shiye:"shiye",yinyuan:"yinyuan",xueye:"xueye",caiyun:"caiyun"}[cat] || "zonghe";
+return ["<b>专业依据：</b>日主" + STEMS[ctx.dayStem] + STEM_EL[ctx.dayStem] + "、十神" + dom[0] + "最显（" + dom[1] + " 处）" +
+(ctx.currentDayun ? "、当前" + ctx.currentDayun.gz + "大运（" + ctx.currentDayun.god + "）" : "、当前不在已排大运范围") +
+"、今年" + ctx.liunian.gz + "流年（" + ctx.liunian.god + "）。",
+"<b>意思：</b>" + plainTopicText(ctx, topic) + "下面是按问题展开的细节，术语看不懂时先抓这一段。"];
 }
 function weakestEl(ctx){
 return EL_ORDER.slice().sort(function(a, b){ return ctx.counts[a] - ctx.counts[b]; })[0];
@@ -2883,7 +3001,8 @@ return [
 function askQuestion(q, def){
 if (!lastBaziCtx) return;
 var thread = document.getElementById("askThread");
-var paras = def ? def.a(lastBaziCtx) : answerFreeText(lastBaziCtx, q);
+var askCatName = def ? def.cat : (/健康|身体|病|睡|体检/.test(q) ? "jiankang" : /钱|财|收入|投资|生意/.test(q) ? "caiyun" : /学|考试|学校|读书|专业/.test(q) ? "xueye" : /感情|姻缘|喜欢|对象|结婚|正缘/.test(q) ? "yinyuan" : /工作|事业|行业|职业/.test(q) ? "shiye" : "rensheng");
+var paras = askPlainIntro(lastBaziCtx, askCatName).concat(def ? def.a(lastBaziCtx) : answerFreeText(lastBaziCtx, q));
 thread.insertAdjacentHTML("beforeend",
 '<div class="ask-msg user">' + escapeHtml(q) + "</div>" +
 '<div class="ask-msg bot"><span class="who">密语 · 按你的盘</span>' +
@@ -3182,6 +3301,17 @@ currentDayun: currentDayun, dayuns: dayunList, startAge: startAge, forward: forw
 birthYear: y, age: Math.floor(nowAge), liunian: liunianNow
 });
 document.getElementById("baziPoints").innerHTML = chartPoints.html;
+var baziPlainCtx = {p:p, cols:cols, dayStem:dayStem, gender:gender, hourKnown:hourKnown,
+counts:counts, missing:missing, strongest:strongest, godCounts:godCountsFor(cols, dayStem),
+currentDayun:currentDayun, dayuns:dayunList, birthYear:y, liunian:liunianNow};
+var baziPlain = buildBaziPlain({ctx:baziPlainCtx, topic:topic, topicLabel:topicReading.label,
+patternName:chartPoints.patternName, strength:chartPoints.strength});
+document.getElementById("baziOverview").innerHTML = baziPlain.overviewHtml;
+document.getElementById("pillarsPlain").innerHTML = baziPlain.pillarsHtml;
+document.getElementById("wuxingPlain").innerHTML = baziPlain.wuxingHtml;
+document.getElementById("dayMasterPlain").innerHTML = baziPlain.dayHtml;
+document.getElementById("topicPlain").innerHTML = baziPlain.topicHtml;
+document.getElementById("dayunPlain").innerHTML = baziPlain.dayunHtml;
 
 var lunar = lunarInfo(new Date(y, m-1, d));
 document.getElementById("baziTitle").textContent =
@@ -3194,7 +3324,7 @@ y + "年" + m + "月" + d + "日" + (hourKnown? " " + timeVal: "（时辰未知�
 lastBaziText = "\n" +
 "出生：" + y + "-" + m + "-" + d + (hourKnown? " " + timeVal: "（时辰未知）") + " · 出生地：" + place.name + solarText + "\n" +
 "四柱：" + gz(p.year) + " " + gz(p.month) + " " + gz(p.day) + " " + (hourKnown? gz(p.hour): "？？") + "\n" +
-"日主：" + STEMS[dayStem] + STEM_EL[dayStem] + "\n" +
+"日主：" + STEMS[dayStem] + STEM_EL[dayStem] + "\n" + baziPlain.plain + "\n" +
 "所问 · " + topicReading.label + "：\n" + topicPlain + "\n" +
 "命盘要点：\n" + chartPoints.plain + "\n" +
 "大运（约" + startAge.toFixed(1) + "岁起运）：" + dayunText.join(" → ") + "\n" +

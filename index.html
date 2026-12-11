@@ -1597,7 +1597,7 @@ document.getElementById("siteTouchIcon").href=m[1];
 <label class="topic-option"><input type="radio" name="ziweiTopic" value="xueye"><span>学业</span></label>
 <label class="topic-option"><input type="radio" name="ziweiTopic" value="jiankang"><span>健康</span></label>
 </div>
-<p class="topic-hint">选一个方向，排盘后会重点看对应宫位：感情看夫妻宫、事业与学业看官禄宫、财运看财帛宫、健康看疾厄宫。</p>
+<p class="topic-hint">选一个方向，解读会先看对应宫位、三方四正与四化：感情看夫妻宫，事业看官禄宫，财运看财帛宫，学业看官禄、命宫与父母宫，健康看疾厄宫。排盘后切换方向，解读会自动更新。</p>
 </fieldset>
 <div class="field">
 <label for="zwYear">出生年份（阳历，可自由填写）</label>
@@ -2813,26 +2813,80 @@ s += "，尚未起运（约" + ctx.dayuns[0].startYear + "年起走" + ctx.dayun
 return s + "。";
 }
 
+
+/* 正缘窗口（本站确定性简化评分）：逐年合计流年配偶星透干/藏支、桃花、配偶宫六合冲同支与大运引动。
+   正星权重高于偏星；只比较信号集中程度，不把某一年说成必遇、必婚。未满18岁年份不列入窗口。 */
+function spouseYearSignals(ctx){
+var names = spouseNames(ctx), main = names[0], other = names[1];
+var peach = peachBranchOf(ctx.p.day.branch), palace = ctx.p.day.branch;
+var he = {0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
+var first = Math.max(ctx.liunian.year, ctx.birthYear + 18), out = [];
+for (var y = first; y < first + 18; y++){
+var idx = mod(y - 4, 60), stem = mod(idx, 10), branch = mod(idx, 12);
+var god = tenGod(ctx.dayStem, stem), score = 0, reasons = [];
+if (god === main){ score += 4; reasons.push(main + "透干"); }
+else if (god === other){ score += 3; reasons.push(other + "透干"); }
+var hidden = HIDDEN[branch].map(function(hs){ return tenGod(ctx.dayStem, STEMS.indexOf(hs)); });
+if (hidden.indexOf(main) >= 0){ score += 2; reasons.push("流年支藏" + main); }
+else if (hidden.indexOf(other) >= 0){ score += 1; reasons.push("流年支藏" + other); }
+if (branch === peach){ score += 2; reasons.push("逢桃花" + BRANCHES[peach]); }
+if (he[branch] === palace){ score += 2; reasons.push("流年支与配偶宫" + BRANCHES[palace] + "六合"); }
+else if (branch === palace){ score += 1; reasons.push("流年支同配偶宫" + BRANCHES[palace] + "，关系议题被引动"); }
+else if (mod(branch - palace, 12) === 6){ score += 1; reasons.push("流年支冲配偶宫" + BRANCHES[palace] + "，有变动也易摩擦"); }
+var dy = ctx.dayuns.filter(function(d){ return y >= d.startYear && y < d.endYear; })[0] || null;
+if (dy){
+var dyHidden = HIDDEN[dy.branch].map(function(hs){ return tenGod(ctx.dayStem, STEMS.indexOf(hs)); });
+if (dy.god === main){ score += 3; reasons.push("正走" + dy.gz + "大运（" + main + "透干）"); }
+else if (dy.god === other){ score += 2; reasons.push("正走" + dy.gz + "大运（" + other + "透干）"); }
+else if (dyHidden.indexOf(main) >= 0 || dyHidden.indexOf(other) >= 0){
+score += 1; reasons.push(dy.gz + "大运地支藏配偶星");
+}
+if (dy.branch === peach){ score += 1; reasons.push("运支逢桃花"); }
+}
+out.push({year:y, gz:gzName(idx), age:y - ctx.birthYear, score:score, reasons:reasons, dayun:dy});
+}
+return out;
+}
+function spouseWindow(ctx){
+var years = spouseYearSignals(ctx);
+var top = years.slice().sort(function(a,b){ return b.score - a.score || a.year - b.year; })[0];
+var i = years.indexOf(top), lo = i, hi = i;
+/* 只把紧邻且仍有明显信号的年份并成窗口，最多三年，避免为了凑区间稀释依据。 */
+while (lo > 0 && hi - lo < 2 && years[lo-1].score >= Math.max(5, top.score - 3)) lo--;
+while (hi < years.length - 1 && hi - lo < 2 && years[hi+1].score >= Math.max(5, top.score - 3)) hi++;
+var win = years.slice(lo, hi + 1);
+var others = years.filter(function(x){ return win.indexOf(x) < 0 && x.score >= 5; })
+.sort(function(a,b){ return b.score - a.score || a.year - b.year; }).slice(0, 3)
+.sort(function(a,b){ return a.year - b.year; });
+return {years:years, top:top, win:win, others:others,
+strength: top.score >= 9 ? "强" : top.score >= 6 ? "中等" : "不集中"};
+}
+function spouseYearLine(x){
+return "<b>" + x.year + "年（" + x.gz + "，约" + x.age + "岁，信号" + x.score + "分）</b>：" +
+(x.reasons.length ? x.reasons.join("、") : "未见上述引动");
+}
+
 var ASK_QUESTIONS = [
-{id:"zy-when", cat:"yinyuan", q:"正缘什么时候容易出现？", keys:["正缘","什么时候结婚","何时结婚","结婚时间","对象什么时候","另一半什么时候"],
+{id:"zy-when", cat:"yinyuan", q:"我大概什么时候才能遇见正缘呢？", keys:["正缘","遇见正缘","遇到正缘","正缘什么时候","正缘何时","哪年遇见","哪年遇到","几岁遇见","几岁遇到","什么时候脱单","何时脱单","什么时候结婚","何时结婚","结婚时间","对象什么时候","另一半什么时候","伴侣什么时候","姻缘什么时候","合适的人什么时候","什么时候有对象","多久能遇见","多久能遇到"],
 a:function(ctx){
-var names = spouseNames(ctx);
-var bd = spouseBreakdown(ctx);
-var years = upcomingGodYears(ctx, names, 14);
-var peachYears = upcomingBranchYears(ctx, peachBranchOf(ctx.p.day.branch), 12);
+var bd = spouseBreakdown(ctx), w = spouseWindow(ctx);
+var a = w.win[0], b = w.win[w.win.length - 1];
+var range = a.year === b.year ? a.year + "年前后" : a.year + "–" + b.year + "年";
+var ages = a.age === b.age ? "约" + a.age + "岁" : "约" + a.age + "–" + b.age + "岁";
+var peachYears = upcomingBranchYears(ctx, peachBranchOf(ctx.p.day.branch), 14);
 return [
-"先分清正偏：你的配偶星共 <b>" + bd.occ.length + " 处</b>——" + bd.text + "。" +
-(ctx.gender === "male"
-? "正财多而偏财少，传统上更偏向稳定型关系；偏财显而正财弱，则相遇机会多、更要辨别谁是能长久的人。"
-: "正官多而七杀少，传统上更偏向稳定型关系；七杀显而正官弱，则相遇带火花、更要看相处是否舒服。"),
+"<b>先说结论：按这张盘的信号集中程度，较值得留意的正缘窗口是 " + range + "（" + ages + "），信号" + w.strength + "；其中 " + w.top.year + "年（" + w.top.gz + "）最集中。</b>这是未来十八年逐年比较出的相对窗口，不是预约时间，也不保证那一年必遇或必婚。",
+"<b>窗口逐年依据：</b>" + w.win.map(spouseYearLine).join("；") + "。评分口径公开写明：正配偶星透干高于偏星，再加流年支藏配偶星、桃花、配偶宫六合/同支/冲和大运引动；分数只用来比较这张盘内部的年份，不能和别人比高低。",
+(w.others.length ? "<b>其他信号较明显的年份：</b>" + w.others.map(spouseYearLine).join("；") + "。窗口外不是不能遇见，只是叠加项较少。" :
+"<b>其他年份：</b>未来十八年里没有再达到明显叠加的年份，所以更要把窗口当节奏提醒，不要为了等某一年停下正常生活。"),
+"<b>原局依据：</b>" + (ctx.gender === "male" ? "男命以正财为正配偶星、偏财为偏星" : "女命以正官为正配偶星、七杀为偏星") + "；你的配偶星共 <b>" + bd.occ.length + " 处</b>——" + bd.text + "。配偶宫是日支<b>" + BRANCHES[ctx.p.day.branch] + "</b>，上面已把流年对它的六合、同支与冲算进去。",
 dayunSpouseText(ctx),
-"再看流年：配偶星透干的年份有：" + fmtYears(years) + "。流年信号落在上面配偶星大运之内的年份，通常比单独一年的透干更值得认真对待。",
 "桃花年（流年支逢你的桃花" + BRANCHES[peachBranchOf(ctx.p.day.branch)] + "）有：" + fmtYears(peachYears, 3) +
-"。注意：<b>桃花年只是人缘与被注意到的信号，不等于正缘</b>——它代表机会与热闹，适不适合长久，要看对方人品与相处，更要看那一年是否同时有配偶星透干或正走配偶星大运。",
-"这是信号强弱，不是预约时间。真到了信号叠加的阶段，多打开圈子、认真相处，比等缘分自己敲门管用；信号弱的阶段也不必焦虑，先把自己站稳。"
+"。注意：<b>桃花只是人缘与被注意到的信号，不等于正缘</b>；只有和配偶星、大运等叠加时，才在上面的评分里一起计。",
+"<b>现实信号比年份重要：</b>对方持续主动、记得你的小事、愿意单独见面，并且投入稳定、尊重边界，才算关系真的在往前走。窗口到了也别单方面用力；先把学业/工作、圈子和自己的生活站稳，遇到合适的人再认真相处。"
 ];
 }},
-{id:"zy-who", cat:"yinyuan", q:"正缘是什么样的人？", keys:["正缘什么样","对方什么样","另一半什么样","配偶什么样","喜欢什么样","对象长什么样"],
+{id:"zy-who", cat:"yinyuan", q:"正缘是什么样的人？", keys:["正缘是什么样","正缘什么样","另一半是什么样","对象是什么样","对方什么样","另一半什么样","配偶什么样","喜欢什么样","对象长什么样"],
 a:function(ctx){
 var el = spouseEl(ctx);
 var palace = HIDDEN[ctx.p.day.branch].map(function(hs){
@@ -3175,6 +3229,13 @@ renderAskCats();
 renderAskChips();
 }
 function answerFreeText(ctx, q){
+/* 正缘时间问法优先路由：关系词 + 时间/相遇词，避免被「今年」「什么样」等泛词抢走。 */
+var relationWord = /正缘|另一半|伴侣|对象|姻缘|脱单|结婚|合适的人|对的人/.test(q);
+var timingWord = /什么时候|何时|哪一年|哪年|几岁|多久|大概.*(?:遇见|遇到|出现|来)|(?:遇见|遇到|碰到|出现).*(?:吗|呢|？|\?|$)|能(?:遇见|遇到|脱单|结婚)/.test(q);
+if (relationWord && timingWord && !/什么样|长什么样|性格/.test(q)){
+var zyWhen = ASK_QUESTIONS.filter(function(def){ return def.id === "zy-when"; })[0];
+if (zyWhen) return zyWhen.a(ctx);
+}
 var best = null, bestScore = 0;
 ASK_QUESTIONS.forEach(function(def){
 var score = 0;
@@ -5303,6 +5364,14 @@ var ZW_LUNAR_DAY_NAMES = ["初一","初二","初三","初四","初五","初六",
 "十一","十二","十三","十四","十五","十六","十七","十八","十九","二十",
 "廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
 
+/* 排盘后切换「想问的事」立即按同一生辰重算解读；盘面不变，方向解读不再停留在旧选项。 */
+document.querySelectorAll('input[name="ziweiTopic"]').forEach(function(radio){
+radio.addEventListener("change", function(){
+if (document.getElementById("ziweiResult").classList.contains("show")){
+document.getElementById("ziweiForm").requestSubmit();
+}
+});
+});
 document.getElementById("ziweiForm").addEventListener("submit", function(ev){
 ev.preventDefault();
 var err = document.getElementById("ziweiError");
@@ -5609,32 +5678,79 @@ if (sha.length) text += "；煞曜有" + sha.join("、") + "，这一块要多�
 return text;
 }
 var paras = [];
-paras.push("<p><b>命宫：</b>" + palaceBrief("命宫") + "。身宫落在<b>" + palaceNameOf[shenBranch] +
-"</b>，后天的人生重心与在意之处，多半绕着这一块转（" + (ZW_PALACE_FOCUS[palaceNameOf[shenBranch]] || "看这一宫的人生板块") + "）。</p>");
-if (topic === "zonghe"){
-paras.push("<p><b>综合：</b>财帛宫" + palaceBrief("财帛宫") + "；官禄宫" + palaceBrief("官禄宫") +
-"；夫妻宫" + palaceBrief("夫妻宫") + "。</p>");
-} else {
-var focusPalace = ZW_TOPIC_PALACE[topic];
-paras.push("<p><b>所问 · " + ZW_TOPIC_LABELS[topic] + "：</b>重点看" + focusPalace +
-"（" + ZW_PALACE_FOCUS[focusPalace] + "）——" + palaceBrief(focusPalace) + "。" +
-(topic === "xueye" ? "学业同时参看命宫的文昌、文曲与魁钺：命宫辅曜为" +
-(auxAt(mingBranch).length ? auxAt(mingBranch).map(starText).join("、") : "无") +
-"，有文昌文曲主读书考试顺遂，有天魁天钺主师长贵人提携。" : "") + "</p>");
+function palaceGz(pname){ var b = branchOfPalace[pname]; return STEMS[palaceStem(b)] + BRANCHES[b]; }
+function palaceStarNames(pname){
+var b = branchOfPalace[pname], mains = starsAt(b);
+if (mains.length) return mains.map(starText).join("、");
+var opp = mod(b + 6, 12), os = starsAt(opp);
+return "无主星（借" + palaceNameOf[opp] + (os.length ? os.map(starText).join("、") : "星曜") + "）";
 }
+function sanfangNames(pname){
+var b = branchOfPalace[pname];
+return {self:pname, trine:[palaceNameOf[mod(b+4,12)], palaceNameOf[mod(b+8,12)]], opp:palaceNameOf[mod(b+6,12)]};
+}
+function huaIn(stem, palaces){
+var hits = ZW_SIHUA[stem].map(function(star,i){ return {text:star + "化" + ZW_HUA_LABEL[i], palace:palaceOfStar(star)}; })
+.filter(function(x){ return palaces.indexOf(x.palace) >= 0; });
+return hits.length ? hits.map(function(x){ return x.text + "在" + x.palace; }).join("、") : "未直接落入这组宫位";
+}
+function starPlaces(names){ return names.map(function(n){ return n + "在" + palaceOfStar(n); }).join("、"); }
+var ZW_TOPIC_READING = {
+zonghe:{palace:"命宫", title:"人生主轴与命财官迁", extra:["身宫所在的" + palaceNameOf[shenBranch]],
+focus:"综合不只看一件事：先看命宫性情，再合看财帛、官禄、迁移三方四正和身宫后天重心。",
+advice:"实际用法是分清长期底色与当前大限主题，别拿一颗星给整个人生下结论。"},
+yinyuan:{palace:"夫妻宫", title:"感情与相处模式", stars:["红鸾","天喜","咸池"],
+focus:"感情先看夫妻宫的主星与四化，再看福德、迁移三合和对宫官禄怎样牵动相处、精神需求与现实安排。",
+advice:"现实里仍看对方是否持续投入、尊重边界、愿意沟通；盘面不能证明某个具体的人就是正缘。"},
+shiye:{palace:"官禄宫", title:"事业方向与做事方式", stars:["天魁","天钺","左辅","右弼"],
+focus:"事业以官禄宫为本宫，合看命宫、财帛宫与对宫夫妻宫，分清适合的做事方式、资源和合作关系。",
+advice:"实际选择先看技能、平台和可积累性；星曜只提示风格，不替代行业信息与试错。"},
+caiyun:{palace:"财帛宫", title:"赚钱方式与守财习惯", extra:["田宅宫"], stars:["禄存","天马"],
+focus:"财运以财帛宫看收入方式，合看命宫、官禄宫与对宫福德宫，另看田宅宫的储备与不动产倾向。",
+advice:"这不是投资建议：守住预算、先留储蓄、不借贷投机，任何盘面都成立。"},
+xueye:{palace:"官禄宫", title:"学习、考试与师长助力", extra:["命宫","父母宫"], stars:["文昌","文曲","天魁","天钺"],
+focus:"学业虽借官禄宫看成果与方向，但必须再合命宫的理解方式、父母宫的文书师长，以及文昌文曲魁钺实际落宫，不能照搬事业解读。",
+advice:"实际用法是把理解、练习和检查排进日程；有吉星也要靠刷题与反馈兑现。"},
+jiankang:{palace:"疾厄宫", title:"体质倾向与作息提醒", extra:["命宫","福德宫"], stars:["天梁","天月"],
+focus:"健康以疾厄宫为本宫，合看它的三方四正，再参命宫体力底色与福德宫的休息和情绪节奏。",
+advice:"盘面不能替代检查与诊断；身体不适请及时就医、按时体检。"}
+};
+var tr = ZW_TOPIC_READING[topic] || ZW_TOPIC_READING.zonghe;
+var sf = sanfangNames(tr.palace);
+var relevant = [sf.self].concat(sf.trine).concat([sf.opp]);
+(tr.extra || []).forEach(function(p){ if (ZW_PALACE_SEQ.indexOf(p) >= 0 && relevant.indexOf(p) < 0) relevant.push(p); });
+paras.push("<p><b>所问 · " + ZW_TOPIC_LABELS[topic] + "（" + tr.title + "）：</b>" + tr.focus + "</p>");
+paras.push("<p><b>本宫 " + tr.palace + "（" + palaceGz(tr.palace) + "）：</b>" + palaceBrief(tr.palace) + "。</p>");
+paras.push("<p><b>" + tr.palace + "三方四正：</b>本宫" + sf.self + "（" + palaceStarNames(sf.self) + "）；三合" +
+sf.trine.map(function(p){ return p + "（" + palaceStarNames(p) + "）"; }).join("、") +
+"；对宫" + sf.opp + "（" + palaceStarNames(sf.opp) + "）。</p>");
+var extraText = (tr.extra || []).map(function(p){
+return ZW_PALACE_SEQ.indexOf(p) >= 0 ? p + "（" + palaceGz(p) + "，" + palaceStarNames(p) + "）" : p;
+}).join("、");
+paras.push("<p><b>四化与方向星曜：</b>生年四化中，" + huaIn(yearStem, relevant) + "；" +
+gzName(lnIdx) + "流年四化中，" + huaIn(lnStem, relevant) + "。" +
+(tr.stars ? "这一方向另看：" + starPlaces(tr.stars) + "。" : "") +
+(extraText ? "参看宫位：" + extraText + "。" : "") + "</p>");
 if (nowDaxianBranch >= 0){
-paras.push("<p><b>当前大限：</b>虚岁" + nominalAge + "，正行<b>" + palaceNameOf[nowDaxianBranch] +
-"大限（" + daxianOf[nowDaxianBranch][0] + "–" + daxianOf[nowDaxianBranch][1] + "岁）</b>——" +
-palaceBrief(palaceNameOf[nowDaxianBranch]) + "。十年一宫，看的是这一阶段的主题与节奏。</p>");
+var dxName = palaceNameOf[nowDaxianBranch];
+var dxRel = dxName === tr.palace ? "正行本宫大限，这一方向在这十年会被推到台前"
+: relevant.indexOf(dxName) >= 0 ? "当前大限落在相关宫位，会间接牵动这一方向"
+: "当前大限不在这组宫位，这一方向更看原局底色与流年引动";
+paras.push("<p><b>当前大限对" + ZW_TOPIC_LABELS[topic] + "：</b>虚岁" + nominalAge + "，正行<b>" + dxName +
+"大限（" + daxianOf[nowDaxianBranch][0] + "–" + daxianOf[nowDaxianBranch][1] + "岁）</b>，" + dxRel + "——" +
+palaceBrief(dxName) + "。</p>");
 } else if (nominalAge < juNum){
-paras.push("<p><b>大限：</b>" + juNum + "岁起运，现虚岁" + nominalAge + "尚未起运，先以命宫本宫看底色。</p>");
+paras.push("<p><b>大限：</b>" + juNum + "岁起运，现虚岁" + nominalAge + "尚未起运，"+ZW_TOPIC_LABELS[topic]+"先以原局相关宫位看底色。</p>");
+}
+paras.push("<p><b>" + ZW_TOPIC_LABELS[topic] + "提醒：</b>" + tr.advice + "</p>");
+if (topic !== "zonghe"){
+paras.push("<p><b>命宫底色（背景）：</b>" + palaceBrief("命宫") + "。身宫落在<b>" + palaceNameOf[shenBranch] +
+"</b>；这段只是背景，上面的" + ZW_TOPIC_LABELS[topic] + "解读才是本次所问。</p>");
 }
 function palaceOfStar(name){
 for (var bb=0;bb<12;bb++){ if (starsAt(bb).indexOf(name)>=0 || auxAt(bb).indexOf(name)>=0) return palaceNameOf[bb]; }
 return "—";
 }
-paras.push("<p><b>命宫三方四正：</b>本宫命宫，三合财帛宫、官禄宫，对宫迁移宫。财帛" + palaceBrief("财帛宫") +
-"；官禄" + palaceBrief("官禄宫") + "；迁移" + palaceBrief("迁移宫") + "。四宫合看，才是命宫的完整格局。</p>");
 paras.push("<p><b>" + gzName(lnIdx) + "流年：</b>流年命宫落<b>" + palaceNameOf[lnBranch] + "（" + BRANCHES[lnBranch] + "）</b>；流年四化 " +
 ZW_SIHUA[lnStem].map(function(star,i){ return star + "化" + ZW_HUA_LABEL[i] + "在" + palaceOfStar(star); }).join("、") +
 "。盘中红字为流禄、流羊、流陀、流魁、流钺、流马、流鸾、流喜。</p>");
@@ -5642,12 +5758,6 @@ paras.push("<p><b>流月（"+lyGz+"月）：</b>流月命宫落<b>"+palaceNameOf
 ZW_SIHUA[lyStem].map(function(star,i){return star+"化"+ZW_HUA_LABEL[i]+"在"+palaceOfStar(star);}).join("、")+"；"+zwFlowStars(lyStem,mod(2+nowEffMonth-1,12),"月")+"。</p>");
 paras.push("<p><b>流日（"+gzName(lrIdx)+"日）：</b>流日命宫落<b>"+palaceNameOf[lrBranch]+"（"+BRANCHES[lrBranch]+"）</b>；流日四化 "+
 ZW_SIHUA[mod(lrIdx,10)].map(function(star,i){return star+"化"+ZW_HUA_LABEL[i]+"在"+palaceOfStar(star);}).join("、")+"；"+zwFlowStars(mod(lrIdx,10),mod(lrIdx,12),"日")+"。流月流日按今日农历日期排，层级越细越只宜作节奏参考。</p>");
-if (topic === "jiankang"){
-paras.push("<p>盘面不能替代检查与诊断；身体不适请及时就医、按时体检，作息与饮食调顺比什么都实在。</p>");
-}
-if (topic === "caiyun"){
-paras.push("<p>盘面不作任何投资依据；守住预算、不借贷投机，是任何盘面下都成立的稳妥做法。</p>");
-}
 paras.push('<p style="color:var(--ink3);font-size:13.5px">以上为通行安星与通行本生年四化的传统文化娱乐解读，所有内容纯属虚构，不作任何现实决策依据。</p>');
 document.getElementById("ziweiVerdict").innerHTML = paras.join("");
 /* 复制 / 存图文本 */

@@ -2044,9 +2044,9 @@ window.MIYU_SPONSORS = [
 <div class="frow">
 <span class="seal">密</span>
 <b class="serif" id="footBrand" style="letter-spacing:.08em">密语</b>
-<span>综合学习助手 · v23</span>
+<span>综合学习助手 · v24</span>
 <span>八字 · 梅花易数 · 六爻纳甲 · 奇门遁甲 · 紫微斗数 · 书房 · 国学文化分享</span>
-<button type="button" class="edit-btn" id="gateReview">注意事项</button><button type="button" class="edit-btn edit-open">更改设置</button>
+<span id="miyuViews" aria-live="polite"></span><button type="button" class="edit-btn" id="gateReview">注意事项</button><button type="button" class="edit-btn edit-open">更改设置</button>
 </div>
 <p class="creator-line"><span>创作者：<b>Ryan M</b></span><span class="creator-sep" aria-hidden="true">·</span><span>可通过分享链接在自己的 Muse 中打开使用</span></p>
 <p>本站为免费原型，只讲文化、不收费算命、不卖改运产品。排盘、起卦与提示词生成均在浏览器本地完成，生辰与排盘不随页面请求上传；表单与六爻历史只存这台设备，可清除。书房滚到附近时，浏览器会向 GitHub 请求公开书库目录，阅读或下载时请求对应文件；这些请求不带生辰或排盘，但 GitHub 会看到通常的网络请求信息。反馈只在你确认后由邮件应用发送；提示词只有你主动复制到外部服务时才会离开本页。</p>
@@ -2111,6 +2111,7 @@ window.MIYU_SPONSORS = [
 <button type="button" class="btn btn-ghost" id="sponsorsRestore">恢复公开名单</button>
 </div>
 </div>
+<div class="field" id="viewsPanel"><label>浏览量反馈</label><p class="sponsor-help" id="viewsDetail">正在读取…</p><div class="sponsor-actions"><button type="button" class="btn btn-ghost" id="viewsRefresh">刷新浏览量</button></div><p class="sponsor-help">口径：同设备每日计一次（设备-日），非精确访客数；清浏览器数据、换设备或无痕模式会重复计。计数键公开，理论上可被刷量，只作参考。</p></div>
 <p class="edit-status" id="settingsStatus" aria-live="polite"></p>
 <div class="edit-actions">
 <button type="button" class="btn btn-ghost" id="settingsReset">恢复默认</button>
@@ -2808,7 +2809,7 @@ var CITY_DATA=[
 var PLACES={};
 CITY_DATA.forEach(function(c){PLACES[c[0]]={name:c[1],nameEn:c[2],lat:c[3],lon:c[4],tz:c[5],group:c[6]};});
 var PLACE_GROUPS=["中国大陆","港澳台","加拿大","美国","欧洲","澳洲新西兰","亚洲其他"];
-/* v23 分级选城：省/地区→市→区/县（主要城市主要区县）；海外 国家→省/州→城市。
+/* v24 分级选城：省/地区→市→区/县（主要城市主要区县）；海外 国家→省/州→城市。
    可见层只显示搜索+常用+一级地区，不平铺 188 城；原 select 隐藏作值载体，
    旧 city key 与表单记忆不变，区/县以 city-district key 注册进 PLACES（区中心经度约数）。 */
 var PLACE_REGION={
@@ -4612,7 +4613,7 @@ var baziFacts = [
 function pillarExport(c){ return c.known? {stem:STEMS[c.p.stem], branch:BRANCHES[c.p.branch], ganzhi:gz(c.p),
 stemElement:STEM_EL[c.p.stem], branchElement:BRANCH_EL[c.p.branch], tenGod:c.isDay? "日主": tenGod(dayStem,c.p.stem),
 hiddenStems:HIDDEN[c.p.branch].map(function(hs){return {stem:hs, tenGod:tenGod(dayStem,STEMS.indexOf(hs))};})}: null; }
-lastBaziExport = {app:"密语", version:"v23", module:"bazi", createdAt:new Date().toISOString(),
+lastBaziExport = {app:"密语", version:"v24", module:"bazi", createdAt:new Date().toISOString(),
 input:{gender:gender, birthDate:y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"),
 birthTime:hourKnown? timeVal: null, hourKnown:hourKnown,
 place:{key:placeKey, name:place.name, longitude:place.lon, timeZone:place.tz || null, offsetMinutes:offsetMin, utcOffset:fmtUtcOffset(offsetMin), dstAmbiguous:!!(tzStatus&&tzStatus.ambiguous), dstOccurrence:(tzStatus&&tzStatus.ambiguous)?dstOccurrence:null},
@@ -4626,7 +4627,7 @@ currentAnnualPillar:liunianNow, topicLabel:topicReading.label},
 analysis:{facts:baziFacts,
 deductions:[baziPlain.plain, "所问 · " + topicReading.label + "：\n" + topicPlain, "命盘要点：\n" + chartPoints.plain],
 culturalReferences:["传统文化娱乐与自我参考，不是科学证明或确定事实。"]},
-rules:{version:"v23", description:"交节表定年月，真太阳时可关，晚子时按次日；格局为月令取格并标透藏，旺衰为多因素评分并给分级喜忌与争议点。",
+rules:{version:"v24", description:"交节表定年月，真太阳时可关，晚子时按次日；格局为月令取格并标透藏，旺衰为多因素评分并给分级喜忌与争议点。",
 unsupported:["星运自坐纳音全名小运整柱关系","胎元命宫流月流日","从格/专旺定论"]}};
 lastBaziText = miyuExportText(lastBaziExport);
 
@@ -5324,7 +5325,7 @@ var liuyaoFacts = [
 liuyaoRelations.length? liuyaoRelations.map(miyuRelationText): ["本次没有符合本站所列规则的关系标注。"]);
 function hexExport(h,nj){ return {name:h.name, number:h.num, upper:TRIGRAMS[h.upper].name, lower:TRIGRAMS[h.lower].name,
 lines:h.lines, branches:nj.map(function(x){return BRANCHES[x.branch];})}; }
-lastLiuyaoExport = {app:"密语", version:"v23", module:"liuyao", createdAt:now.toISOString(),
+lastLiuyaoExport = {app:"密语", version:"v24", module:"liuyao", createdAt:now.toISOString(),
 input:{values:values.slice(), topic:topic, topicLabel:topicLabel, question:question || null},
 result:{originalHexagram:hexExport(ben,najia), changedHexagram:movingPos.length? hexExport(bian,bianNajia): null,
 palace:TRIGRAMS[palace.palaceIdx].name, palaceElement:palaceEl, pattern:palace.pattern,
@@ -5338,7 +5339,7 @@ relations:liuyaoRelations},
 analysis:{facts:liuyaoFacts,
 deductions:paras.map(function(t){ return t.replace(/<[^>]+>/g, "");}),
 culturalReferences:["传统文化娱乐与自我参考，不是科学证明或确定事实。"]},
-rules:{version:"v23", description:"纳甲装卦为通行规则；关系标注只按纳甲地支与卦变作形式认定，不判吉凶；旺衰为本站简化评分。",
+rules:{version:"v24", description:"纳甲装卦为通行规则；关系标注只按纳甲地支与卦变作形式认定，不判吉凶；旺衰为本站简化评分。",
 unsupported:["三合","旺相休囚全体系","伏神全列（只在用神不上卦时列出）"]}};
 lastLiuyaoText = miyuExportText(lastLiuyaoExport);
 
@@ -8063,7 +8064,7 @@ document.addEventListener("change",function(e){if(e.target.id==="miyuLang")setTi
 </script>
 
 <script>
-/* 密语 v23：本地 AI 深度分析提示词生成器 + mailto 反馈。无 API、无服务器，不改五术算法。 */
+/* 密语 v24：本地 AI 深度分析提示词生成器 + mailto 反馈。无 API、无服务器，不改五术算法。 */
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -8074,33 +8075,33 @@ var OUT=[
 ["专业深度报告（含逐项与表格）","Professional in-depth report (item-by-item, with tables)"],["通俗解读（含初学者教学）","Plain-language reading (with beginner teaching)"],["逻辑推导过程","Reasoning process"],["重点结论总结","Key conclusions"],["时间阶段与风险","Time periods and risks"],["多流派对比（标明口径）","Comparison of schools (conventions labelled)"]];
 var ARTS={
 bazi:{zh:"八字",en:"BaZi",get:function(){return typeof lastBaziText!=="undefined"?lastBaziText+(typeof askHistory!=="undefined"&&askHistory.length?"\n\n问事记录：\n"+askHistory.join("\n\n"):""):""},
-rule:"密语 v23；交节表定年月，真太阳时可关；格局为月令取格并标透藏，旺衰为月令旺相休囚死、藏干权重、通根、合冲刑害保守修正、调候合并的多因素评分并给分级喜忌与争议点。",
+rule:"密语 v24；交节表定年月，真太阳时可关；格局为月令取格并标透藏，旺衰为月令旺相休囚死、藏干权重、通根、合冲刑害保守修正、调候合并的多因素评分并给分级喜忌与争议点。",
 missing:"星运、自坐、纳音全名、小运、整柱关系、胎元、命宫、流月流日未实现；流年只列今前后5年。格局、旺衰、旺相休囚死、调候、天干合绊与地支刑冲合害修正见规则推演层（本站项目口径，须复核；未列出的关系不得声称本站已算）。时辰未知时，时柱及相关字段为未提供。",
 items:[["四柱结构","Four Pillars"],["日主","Day Master"],["五行旺衰","Element strength"],["十神","Ten Gods"],["藏干","Hidden stems"],["格局","Pattern"],["喜用神","Favorable elements"],["大运","Luck Pillars"],["流年","Annual pillars"]]},
 ziwei:{zh:"紫微斗数",en:"Zi Wei Dou Shu",get:function(){return typeof lastZiweiText!=="undefined"?lastZiweiText:""},
-rule:"密语 v23；通行安星＋通行本生年四化，年界以春节为准，子时按当日，杂曜与运限为通行三合口径。",
+rule:"密语 v24；通行安星＋通行本生年四化，年界以春节为准，子时按当日，杂曜与运限为通行三合口径。",
 missing:"流时、岁前十二神、将前十二神未实现；流月流日只按今日农历日期列出。",
 items:[["命宫身宫与十二宫","Life/Body Palaces and the twelve palaces"],["十四主星","Fourteen major stars"],["辅星煞星","Auxiliary and challenging stars"],["杂曜","Miscellaneous stars"],["四化","Four Transformations"],["三方四正","Three Harmonies and Opposite Palace"],["大限","Major limits"],["流年","Annual limit"],["流月流日（仅今日）","Monthly and daily limits (today only)"]]},
 liuyao:{zh:"六爻",en:"Liu Yao",get:function(){return typeof lastLiuyaoText!=="undefined"?lastLiuyaoText:""},
-rule:"密语 v23；纳甲装卦为通行规则，旺衰为本站简化评分。",
+rule:"密语 v24；纳甲装卦为通行规则，旺衰为本站简化评分。",
 missing:"三合、旺相休囚全体系未实现；关系标注只是形式认定，不判吉凶；伏神只在用神不上卦时列出，否则视为不适用或未提供。",
 items:[["本卦","Original hexagram"],["变卦与动变","Changed hexagram and moving lines"],["六爻逐爻","Line by line"],["世应","Self and Other lines"],["用神","Useful God"],["六亲","Six Relatives"],["六神","Six Spirits"],["伏神（用神不上卦时）","Hidden Spirit (when Useful God is absent)"],["月建日辰","Month and day"],["旬空月破","Void and month break"]]},
 qimen:{zh:"奇门遁甲",en:"Qi Men Dun Jia",get:function(){return typeof lastQimenText!=="undefined"?lastQimenText:""},
-rule:"密语 v23；时家奇门拆补转盘，中五寄坤二，倾向评分为本站简化评分。",
+rule:"密语 v24；时家奇门拆补转盘，中五寄坤二，倾向评分为本站简化评分。",
 missing:"特殊格局清单未实现，不得把外部 AI 自行识别的格局冒充本站排盘结果；如推导，必须标注为 AI 推导并说明盘面依据。",
 items:[["起局","Chart setup"],["值符值使","Chief and Envoy"],["九宫","Nine Palaces"],["八门","Eight Gates"],["九星","Nine Stars"],["八神","Eight Deities"],["天地盘","Heaven and Earth Plates"],["用神","Useful God"],["宫位生克","Palace interactions"]]},
 meihua:{zh:"梅花易数",en:"Mei Hua Yi Shu",get:function(){return typeof lastMeihuaText!=="undefined"?lastMeihuaText:""},
-rule:"密语 v23；时间或数字起卦，本卦、互卦、变卦与体用生克。",
+rule:"密语 v24；时间或数字起卦，本卦、互卦、变卦与体用生克。",
 missing:"外应与精细应期未实现；未在排盘文本出现的内容为未提供。",
 items:[["起卦方式","Casting method"],["本卦","Original hexagram"],["互卦","Nuclear hexagram"],["变卦","Changed hexagram"],["动爻","Moving line"],["体用生克（含五行关系）","Body-Use interaction (incl. elements)"]]}
 };
 
 var ENMETA={
-bazi:["Mi Yu v23; solar-term table for year and month, optional true solar time; month-command pattern with stem exposure, and a multi-factor strength score (seasonal state, hidden-stem weights, roots, conservative combination/clash adjustments, climate) with graded conclusion, favorable/unfavorable elements and disputes.","Star-fortune stages, self-seating, full nayin names, minor luck, whole-pillar relations, fetal origin, life palace, and monthly/daily pillars are not implemented; annual pillars cover only five years before and after the current year. Pattern, strength, seasonal states, climate, and stem/branch adjustments are in the inference layer as site conventions to recheck. If the birth hour is unknown, the hour pillar is not provided."],
-ziwei:["Mi Yu v23; common star placement and common birth-year Four Transformations, Lunar New Year boundary, Zi hour kept on the same day, common San He miscellaneous stars and limits.","Hourly limits, Sui Qian twelve spirits and Jiang Qian twelve spirits are not implemented; monthly and daily limits are only for today."],
-liuyao:["Mi Yu v23; common Najia charting with the site's simplified strength score.","Three-Harmony branch sets are formally labelled without judging formation; the full seasonal-strength system is not implemented; relation labels are formal identifications only, not good-or-bad judgments; a Hidden Spirit is listed only when the Useful God is absent, otherwise it is not applicable or not provided."],
-qimen:["Mi Yu v23; hour-based Chai Bu rotating plate, center palace lodged in Kun 2, simplified site tendency score.","A special-pattern list is not implemented. Do not present patterns identified by an external AI as Mi Yu chart results; label any such inference and give chart evidence."],
-meihua:["Mi Yu v23; time or number casting, original, nuclear and changed hexagrams, Body-Use interaction.","External omens and fine timing are not implemented; anything absent from the chart text is not provided."]};
+bazi:["Mi Yu v24; solar-term table for year and month, optional true solar time; month-command pattern with stem exposure, and a multi-factor strength score (seasonal state, hidden-stem weights, roots, conservative combination/clash adjustments, climate) with graded conclusion, favorable/unfavorable elements and disputes.","Star-fortune stages, self-seating, full nayin names, minor luck, whole-pillar relations, fetal origin, life palace, and monthly/daily pillars are not implemented; annual pillars cover only five years before and after the current year. Pattern, strength, seasonal states, climate, and stem/branch adjustments are in the inference layer as site conventions to recheck. If the birth hour is unknown, the hour pillar is not provided."],
+ziwei:["Mi Yu v24; common star placement and common birth-year Four Transformations, Lunar New Year boundary, Zi hour kept on the same day, common San He miscellaneous stars and limits.","Hourly limits, Sui Qian twelve spirits and Jiang Qian twelve spirits are not implemented; monthly and daily limits are only for today."],
+liuyao:["Mi Yu v24; common Najia charting with the site's simplified strength score.","Three-Harmony branch sets are formally labelled without judging formation; the full seasonal-strength system is not implemented; relation labels are formal identifications only, not good-or-bad judgments; a Hidden Spirit is listed only when the Useful God is absent, otherwise it is not applicable or not provided."],
+qimen:["Mi Yu v24; hour-based Chai Bu rotating plate, center palace lodged in Kun 2, simplified site tendency score.","A special-pattern list is not implemented. Do not present patterns identified by an external AI as Mi Yu chart results; label any such inference and give chart evidence."],
+meihua:["Mi Yu v24; time or number casting, original, nuclear and changed hexagrams, Body-Use interaction.","External omens and fine timing are not implemented; anything absent from the chart text is not provided."]};
 
 Object.assign(HANT,{"国":"國","经":"經","术":"術","数":"數","现":"現","实":"實","称":"稱","运":"運","纳":"納","宫":"宮","选":"選","项":"項","盘":"盤","规":"規","则":"則","层":"層","仅":"僅","应":"應","当":"當","关":"關","时":"時","间":"間","范":"範","围":"圍","响":"響","证":"證","严":"嚴","夸":"誇","据":"據","业":"業","财":"財","婚":"婚","恋":"戀","亲":"親","健":"健","创业":"創業","创":"創","伙":"夥","单":"單","干":"幹","级":"級","别":"別","适":"適","龄":"齡","险":"險","缘":"緣","断":"斷","怀":"懷","产":"產","质":"質","诊":"診","预":"預","疾":"疾","术":"術","当前":"當前","前后":"前後","机会":"機會","会":"會","不足":"不足","说":"說","养":"養","风":"風","医":"醫","疗":"療","处":"處","户":"戶","朝":"朝","输出":"輸出","输":"輸","事项":"事項","核心":"核心","建议":"建議","议":"議","规避":"規避","尊重":"尊重","重复":"重複","复":"複","限制":"限制","对应":"對應","对":"對","给":"給","变量":"變量","变":"變","参":"參","考":"考","伪":"偽","页":"頁","码":"碼","结":"結","论":"論","套":"套","迎":"迎","确定":"確定","确":"確","矛盾":"矛盾","后续":"後續","续":"續","问题":"問題","问":"問","题":"題","自由":"自由","文本":"文本","补":"補","造":"造","旧":"舊","无":"無","为":"為","与":"與","这":"這","个":"個","们":"們","来":"來","进":"進","远":"遠","还":"還","过":"過","达":"達","边":"邊","连":"連","迟":"遲","迁":"遷","选":"選","逻":"邏","辑":"輯","导":"導","详":"詳","细":"細","总":"總","结":"結","阶":"階","段":"段","优":"優","点":"點","流派":"流派","学":"學","习":"習","专":"專","属":"屬","类":"類","别":"別","请":"請","简":"簡","繁":"繁","体":"體","语":"語","际":"際","综":"綜","观":"觀","农":"農","历":"曆","阳":"陽","阴":"陰","门":"門","开":"開","闭":"閉","宫":"宮","将":"將","岁":"歲","杂":"雜","辅":"輔","煞":"煞","限":"限","月建":"月建","旬":"旬","空":"空","破":"破","动":"動","变":"變","伏":"伏","隐":"隱","显":"顯","应期":"應期","细":"細","体用":"體用","互":"互","卦":"卦","爻":"爻","亲":"親","神":"神","灵":"靈","验":"驗","灵":"靈","长":"長","短":"短","强":"強","弱":"弱","势":"勢","趋":"趨","吉":"吉","凶":"凶","趋吉避凶":"趨吉避凶","医":"醫","药":"藥","证":"證","识":"識","记":"記","设":"設","计":"計","算":"算","数":"數","据":"據","来源":"來源","源":"源","层":"層","标":"標","注":"注","明确":"明確","确":"確","声":"聲","称":"稱","已":"已","列":"列","出":"出","资":"資","料":"料","时":"時","无法":"無法","法":"法","判":"判","须":"須","须":"須","独":"獨","冲":"衝","突":"突","错":"錯","误":"誤","合":"合","并":"並","份":"份","贯":"貫","报":"報","告":"告","避":"避","内":"內","容":"容","重":"重","要":"要","明":"明","推":"推","程":"程","对":"對","比":"比","须":"須","有":"有","应":"應","得":"得","混":"混","凭":"憑","靠":"靠","无":"無","法":"法","可":"可","时":"時","编":"編","古":"古","籍":"籍","原":"原","文":"文","处":"處","将":"將","传":"傳","统":"統","断":"斷","描":"描","述":"述","科":"科","证":"證","或":"或","定":"定","事":"事","构":"構","疗":"療","投":"投","资":"資","律":"律","心":"心","理":"理","议":"議"});
 var TPL={
@@ -8204,7 +8205,7 @@ $("aiGenerate").onclick=build;
 $("aiCopyPrompt").onclick=function(){if(!build())return;copyText(state.prompt,$("aiStatus"))};
 $("aiCopyRaw").onclick=function(){var d=dataText();if(!d){status();return}copyText(localizedData(d),$("aiStatus"))};
 $("aiClear").onclick=function(){state.outputs=[];state.items[state.art]=[];state.prompt="";state.raw="";$("aiPreview").value="";$("aiResult").hidden=true;render()};
-function feedbackText(){var t=tx(),type=$("fbType").selectedOptions[0].textContent;return {subject:"[Mi Yu v23] "+type,body:$("fbMessage").value.trim()+"\n\n---\nMi Yu v23"}};
+function feedbackText(){var t=tx(),type=$("fbType").selectedOptions[0].textContent;return {subject:"[Mi Yu v24] "+type,body:$("fbMessage").value.trim()+"\n\n---\nMi Yu v24"}};
 $("fbMail").onclick=function(){var t=tx();if(!$("fbMessage").value.trim()){$("fbStatus").textContent=t.needF;return}
  var f=feedbackText(),addr=["ziyou","huang852","@","gmail",".","com"].join("");
  location.href="mailto:"+addr+"?subject="+encodeURIComponent(f.subject)+"&body="+encodeURIComponent(f.body);
@@ -8219,9 +8220,9 @@ window.miyuPromptState=state;
 <script>
 (function(){
 var T={
-"zh-CN":{label:"语言",title:"进入前，请先看注意事项",items:["本站只作传统文化学习与娱乐参考；排盘按页面标明的规则计算，解读含简化与不同流派口径，结果可能不准确，不能证明预测准确。","不要把结果用于医疗、投资、法律、心理或人生重大决定；身体不适请就医，重要事项请咨询专业人士并相信自己的判断。","八字、六爻、奇门、紫微、梅花与提示词生成在本机浏览器计算；表单和历史只存这台设备；定位只在你点击“用我的定位”时于本机选最近城市，不上传、不保存精确坐标。书房会联网向 GitHub 请求公开书库，GitHub 会看到通常的网络请求信息。","请只输入你有权使用的资料，并自行核对生辰、时区与问题；复制提示词到外部 AI 前，请先删去不想外发的姓名和出生资料。","勾选只表示你已阅读并愿意按以上边界使用，不代表放弃任何权利，也不免除本站应负的责任。你可以随时关闭页面退出。"],agree:"我已阅读并理解以上注意事项，愿意仅把本站作文化学习与娱乐参考。",enter:"进入密语",note:"每次打开都会显示；进入后可在页脚点“注意事项”再次查看。"},
-"zh-Hant":{label:"語言",title:"進入前，請先看注意事項",items:["本站只作傳統文化學習與娛樂參考；排盤按頁面標明的規則計算，解讀含簡化與不同流派口徑，結果可能不準確，不能證明預測準確。","不要把結果用於醫療、投資、法律、心理或人生重大決定；身體不適請就醫，重要事項請諮詢專業人士並相信自己的判斷。","八字、六爻、奇門、紫微、梅花與提示詞生成在本機瀏覽器計算；表單和歷史只存這台設備；定位只在你點擊「用我的定位」時於本機選最近城市，不上傳、不保存精確坐標。書房會聯網向 GitHub 請求公開書庫，GitHub 會看到通常的網絡請求資訊。","請只輸入你有權使用的資料，並自行核對生辰、時區與問題；複製提示詞到外部 AI 前，請先刪去不想外發的姓名和出生資料。","勾選只表示你已閱讀並願意按以上邊界使用，不代表放棄任何權利，也不免除本站應負的責任。你可以隨時關閉頁面退出。"],agree:"我已閱讀並理解以上注意事項，願意僅把本站作文化學習與娛樂參考。",enter:"進入密語",note:"每次打開都會顯示；進入後可在頁腳點「注意事項」再次查看。"},
-"en":{label:"Language",title:"Before you enter",items:["Mi Yu is for traditional-culture learning and entertainment only. Charts follow the rules stated on the page; readings include simplifications and school differences, may be inaccurate, and do not prove predictive accuracy.","Do not use results for medical, investment, legal, psychological, or major life decisions. Seek qualified professional help when needed and trust your own judgment.","BaZi, Six Lines, Qimen, Zi Wei, Plum Blossom, and prompt generation run locally in your browser; forms and history stay on this device; location is used on this device only when you tap “Use my location” to pick the nearest city, and precise coordinates are neither uploaded nor saved. The book room contacts GitHub for the public library, and GitHub sees ordinary network-request information.","Enter only information you have the right to use, and check birth data, time zone, and questions yourself. Before copying a prompt to an external AI, remove names and birth details you do not want to share.","Checking the box only confirms that you have read these limits and will use the site within them; it does not waive your rights or remove responsibilities the site should bear. You may close the page at any time."],agree:"I have read and understand these notices and will use Mi Yu only for cultural learning and entertainment.",enter:"Enter Mi Yu",note:"Shown every time the page opens. After entering, use “Notices” in the footer to read it again."}};
+"zh-CN":{label:"语言",title:"进入前，请先看注意事项",items:["本站只作传统文化学习与娱乐参考；排盘按页面标明的规则计算，解读含简化与不同流派口径，结果可能不准确，不能证明预测准确。","不要把结果用于医疗、投资、法律、心理或人生重大决定；身体不适请就医，重要事项请咨询专业人士并相信自己的判断。","八字、六爻、奇门、紫微、梅花与提示词生成在本机浏览器计算；表单和历史只存这台设备；定位只在你点击“用我的定位”时于本机选最近城市，不上传、不保存精确坐标。书房会联网向 GitHub 请求公开书库，GitHub 会看到通常的网络请求信息。进入后页面会向免费计数服务发送一次匿名浏览计数（同设备每日一次），只含渠道与日期，不含生辰、姓名或排盘；计数服务会看到通常的网络请求信息。","请只输入你有权使用的资料，并自行核对生辰、时区与问题；复制提示词到外部 AI 前，请先删去不想外发的姓名和出生资料。","勾选只表示你已阅读并愿意按以上边界使用，不代表放弃任何权利，也不免除本站应负的责任。你可以随时关闭页面退出。"],agree:"我已阅读并理解以上注意事项，愿意仅把本站作文化学习与娱乐参考。",enter:"进入密语",note:"每次打开都会显示；进入后可在页脚点“注意事项”再次查看。"},
+"zh-Hant":{label:"語言",title:"進入前，請先看注意事項",items:["本站只作傳統文化學習與娛樂參考；排盤按頁面標明的規則計算，解讀含簡化與不同流派口徑，結果可能不準確，不能證明預測準確。","不要把結果用於醫療、投資、法律、心理或人生重大決定；身體不適請就醫，重要事項請諮詢專業人士並相信自己的判斷。","八字、六爻、奇門、紫微、梅花與提示詞生成在本機瀏覽器計算；表單和歷史只存這台設備；定位只在你點擊「用我的定位」時於本機選最近城市，不上傳、不保存精確坐標。書房會聯網向 GitHub 請求公開書庫，GitHub 會看到通常的網絡請求資訊。進入後頁面會向免費計數服務發送一次匿名瀏覽計數（同設備每日一次），只含渠道與日期，不含生辰、姓名或排盤；計數服務會看到通常的網絡請求資訊。","請只輸入你有權使用的資料，並自行核對生辰、時區與問題；複製提示詞到外部 AI 前，請先刪去不想外發的姓名和出生資料。","勾選只表示你已閱讀並願意按以上邊界使用，不代表放棄任何權利，也不免除本站應負的責任。你可以隨時關閉頁面退出。"],agree:"我已閱讀並理解以上注意事項，願意僅把本站作文化學習與娛樂參考。",enter:"進入密語",note:"每次打開都會顯示；進入後可在頁腳點「注意事項」再次查看。"},
+"en":{label:"Language",title:"Before you enter",items:["Mi Yu is for traditional-culture learning and entertainment only. Charts follow the rules stated on the page; readings include simplifications and school differences, may be inaccurate, and do not prove predictive accuracy.","Do not use results for medical, investment, legal, psychological, or major life decisions. Seek qualified professional help when needed and trust your own judgment.","BaZi, Six Lines, Qimen, Zi Wei, Plum Blossom, and prompt generation run locally in your browser; forms and history stay on this device; location is used on this device only when you tap “Use my location” to pick the nearest city, and precise coordinates are neither uploaded nor saved. The book room contacts GitHub for the public library, and GitHub sees ordinary network-request information. After entering, the page sends one anonymous view count per device per day to a free counter service, containing only channel and date—no birth data, name, or chart; the counter service sees ordinary network-request information.","Enter only information you have the right to use, and check birth data, time zone, and questions yourself. Before copying a prompt to an external AI, remove names and birth details you do not want to share.","Checking the box only confirms that you have read these limits and will use the site within them; it does not waive your rights or remove responsibilities the site should bear. You may close the page at any time."],agree:"I have read and understand these notices and will use Mi Yu only for cultural learning and entertainment.",enter:"Enter Mi Yu",note:"Shown every time the page opens. After entering, use “Notices” in the footer to read it again."}};
 var gate=document.getElementById("miyuGate"),box=document.getElementById("gateAgree"),btn=document.getElementById("gateEnter"),sel=document.getElementById("gateLang"),main=document.getElementById("miyuLang");
 function lang(){var v="zh-CN";try{v=localStorage.getItem("miyu-lang-v1")||v}catch(e){}return T[v]?v:"zh-CN"}
 function render(v){var t=T[v]||T["zh-CN"];sel.value=v;document.getElementById("gateLangLabel").textContent=t.label;document.getElementById("gateTitle").textContent=t.title;document.getElementById("gateList").innerHTML=t.items.map(function(x){return "<li></li>"}).join("");Array.prototype.forEach.call(document.querySelectorAll("#gateList li"),function(li,i){li.textContent=t.items[i]});document.getElementById("gateAgreeText").textContent=t.agree;btn.textContent=t.enter;document.getElementById("gateNote").textContent=t.note;var r=document.getElementById("gateReview");if(r)r.textContent=v==="en"?"Notices":(v==="zh-Hant"?"注意事項":"注意事项")}
@@ -8233,6 +8234,51 @@ sel.addEventListener("change",function(){render(sel.value);if(main&&main.value!=
 if(main)main.addEventListener("change",function(){render(main.value)});
 document.addEventListener("keydown",function(e){if(!gate.hidden&&e.key==="Escape"){e.preventDefault();box.focus()}if(!gate.hidden&&e.key==="Tab"){var f=[sel,box,btn].filter(function(x){return !x.disabled});var i=f.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 var review=document.getElementById("gateReview");if(review)review.addEventListener("click",function(){render(lang());lock(true)});
+})();
+</script>
+
+<script>
+/* v24 浏览量：Abacus 免费免注册计数（可插拔）。只发渠道+日期键，不发任何个人资料。 */
+window.MIYU_COUNTER={provider:"abacus",base:"https://abacus.jasoncameron.dev",namespace:"mi-yu-ryanm-7f3a9c",enabled:true};
+(function(){"use strict";
+var C=window.MIYU_COUNTER,foot=document.getElementById("miyuViews"),detail=document.getElementById("viewsDetail");
+function lang(){try{return localStorage.getItem("miyu-lang-v1")||"zh-CN"}catch(e){return "zh-CN"}}
+var T={"zh-CN":{total:"总浏览 ",today:"今日 ",fail:"浏览量暂时读不到",ch:{pages:"GitHub Pages",netlify:"Netlify",space:"密语空间",local:"本地文件",other:"其他渠道"}},
+"zh-Hant":{total:"總瀏覽 ",today:"今日 ",fail:"瀏覽量暫時讀不到",ch:{pages:"GitHub Pages",netlify:"Netlify",space:"密語空間",local:"本地檔案",other:"其他渠道"}},
+en:{total:"Total views ",today:"Today ",fail:"View count unavailable",ch:{pages:"GitHub Pages",netlify:"Netlify",space:"Mi Yu space",local:"Local file",other:"Other channel"}}};
+function t(){return T[lang()]||T["zh-CN"]}
+function channel(){var h=location.hostname;if(h.indexOf("github.io")>-1)return"pages";if(h.indexOf("netlify")>-1)return"netlify";if(h.indexOf("muse")>-1)return"space";if(location.protocol==="file:")return"local";return"other"}
+function dayKey(){var d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+function call(action,key){var ctl=("AbortController"in window)?new AbortController():null;var to=ctl?setTimeout(function(){ctl.abort()},6000):null;
+return fetch(C.base+"/"+action+"/"+C.namespace+"/"+key,{signal:ctl?ctl.signal:undefined,credentials:"omit",referrerPolicy:"no-referrer"}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return j.value})}
+var CH=channel(),DAY=dayKey(),counted=false;
+function render(total,today,channels){
+ if(foot)foot.textContent=t().total+total;
+ if(detail){var parts=[t().total+total,t().today+today];if(channels)Object.keys(channels).forEach(function(k){parts.push(t().ch[k]+" "+channels[k])});detail.textContent=parts.join(" · ")}
+}
+function refresh(){
+ if(!C.enabled)return Promise.resolve();
+ var keys=["total","day-"+DAY,"ch-pages","ch-netlify","ch-space","ch-local","ch-other"];
+ return Promise.all(keys.map(function(k){return call("get",k).catch(function(){return null})})).then(function(v){
+  if(v[0]==null){if(foot)foot.textContent="";if(detail)detail.textContent=t().fail;return}
+  render(v[0],v[1]==null?"—":v[1],{pages:v[2]==null?"—":v[2],netlify:v[3]==null?"—":v[3],space:v[4]==null?"—":v[4],local:v[5]==null?"—":v[5],other:v[6]==null?"—":v[6]});
+ });
+}
+function countOnce(){
+ if(counted||!C.enabled)return;counted=true;
+ var storeKey="miyu-viewed-"+DAY;
+ try{if(localStorage.getItem(storeKey)){refresh();return}}catch(e){}
+ Promise.all([call("hit","total"),call("hit","day-"+DAY),call("hit","ch-"+CH)]).then(function(v){
+  try{localStorage.setItem(storeKey,"1")}catch(e){}
+  render(v[0],v[1],null);refresh();
+ }).catch(function(){if(foot)foot.textContent="";if(detail)detail.textContent=t().fail});
+}
+/* 勾选进入后才计数；已进入时点注意事项重看不重复计（同日节流） */
+var enter=document.getElementById("gateEnter");
+if(enter)enter.addEventListener("click",function(){setTimeout(countOnce,50)});
+var rb=document.getElementById("viewsRefresh");if(rb)rb.addEventListener("click",refresh);
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="miyuLang")refresh()});
+window.__miyuViews={refresh:refresh,countOnce:countOnce,channel:CH};
 })();
 </script>
 </body>

@@ -2088,12 +2088,24 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 
 <!-- 问 AI：免登录免密钥免费版（本站后端转发）+ 自备 Key 备选 -->
 <section id="askAI" data-no-i18n>
-<div class="sec-head"><h2 class="serif"><span class="no">其十一</span><span data-ask="title">问 AI · 站内自由问答</span></h2><p data-ask="intro">不用登录、不用填密钥，输入问题就能在站内免费问 AI，可连着追问。免费额度有限，问的人多或额度用完时会提示稍后再来；也可以展开下方备选，用自己的 Gemini Key 或复制到 Gemini 网页版。</p></div>
+<div class="sec-head"><h2 class="serif"><span class="no">其十一</span><span data-ask="title">问 AI · 站内自由问答</span></h2><p data-ask="intro">不用登录、不用注册、不用填密钥、不用付费，输入问题就能在站内免费问 AI，可连着追问。免费次数每天有限，额度用完时会提示第二天再来；下方备选的自备 Key 与复制跳转，普通用户不用管。</p></div>
 <div class="card ask-card">
 <p class="ask-disclaimer"><b data-ask="disclaimerTitle">先说清边界：</b><span data-ask="disclaimer">这里只作传统文化分享与娱乐参考，回答由 AI 生成、可能有误，不构成医疗、法律、投资或人生决策建议，也不保证预测准确。身体不适请就医，重大决定请咨询专业人士；未满 18 岁请不要使用本功能，先和监护人商量。</span></p>
+<div class="ask-guide">
+<h3 class="serif" data-ask="guideTitle">使用前，先看这几句</h3>
+<ol>
+<li data-ask="guide1">免费、免登录、免填密钥：不用注册账号、不用付费，输入问题点发送就能聊，也可连着追问。</li>
+<li data-ask="guide2">为什么要勾「已满 18 岁」：云端 AI 服务要求使用者成年，命理话题也更适合成年人自己判断；未满 18 岁请先和监护人商量，不要使用这一功能。</li>
+<li data-ask="guide3">每天次数有限：每人每天约 30 次；全站当天的免费额度用完就会先停下，第二天自动恢复。提示额度用完不是网站坏了，第二天再来即可。</li>
+<li data-ask="guide4">你输入的问题会发送到云端 AI 处理，所以不要在问题里写身份证号、银行卡号、密码，也不要写他人的完整生辰等隐私。</li>
+<li data-ask="guide5">带入排盘是可选的：只带脱敏后的结构（五行、十神、宫位等），不带完整四柱；发送前会先给你预览，确认了才发。</li>
+<li data-ask="guide6">回答仅供参考：只作文化分享与娱乐参考，AI 可能答错；不能代替医疗、法律、财务等专业建议，重要决定请找专业人士。</li>
+<li data-ask="guide7">下面折叠的「自备 Key」「复制跳转」只是备选，普通用户不用管，直接用上面的免费版就行。</li>
+</ol>
+</div>
 <div class="field"><label for="askQuestion" data-ask="qLabel">你的问题</label>
 <textarea id="askQuestion" maxlength="2000" rows="4" placeholder="例如：五行里木和火是什么关系？或者结合我刚排的盘，聊聊这件事的变量。" data-ask-ph="qPh"></textarea></div>
-<p class="ask-note" data-ask="qNote">请不要在问题里写姓名、出生日期时间、出生地、电话、邮箱等个人信息；想结合盘面时，用下面的脱敏带入即可。</p>
+<p class="ask-note" data-ask="qNote">问题会发送到云端 AI 处理：请不要写身份证号、银行卡号、密码，也不要写姓名、出生日期时间、出生地、电话、邮箱和他人的完整生辰等隐私；想结合盘面时，用下面的脱敏带入即可。</p>
 <label class="ask-check"><input type="checkbox" id="askUseChart"><span data-ask="chartLabel">带入当前排盘的脱敏派生结构（可选）</span></label>
 <div class="field" id="askArtWrap" hidden><label for="askArt" data-ask="artLabel">带入哪一术的盘</label><select id="askArt"></select></div>
 <p class="ask-note" data-ask="chartNote">只带五行分布、十神、卦象、宫位等派生结构，不带姓名、出生日期时间、出生地与联系方式；八字与紫微不带完整四柱和宫干支，避免反推生辰。带入时发送前会把完整内容预览给你确认。</p>
@@ -2107,16 +2119,16 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <textarea class="ai-preview ask-preview" id="askPreview" readonly aria-label="问 AI 发送前预览"></textarea>
 <label class="ask-check"><input type="checkbox" id="askConfirm"><span data-ask="confirmLabel">我已看过预览，确认发送以上内容</span></label>
 </div>
-<label class="ask-check ask-adult"><input type="checkbox" id="askAdult"><span data-ask="adultLabel">我已满 18 岁，并已阅读隐私告知：发送的问题（及我勾选带入的脱敏排盘结构）会经本站后端转发给 AI 模型处理；我不会在问题里填写姓名、出生日期时间、出生地、电话、邮箱等个人信息。</span></label>
+<label class="ask-check ask-adult"><input type="checkbox" id="askAdult"><span data-ask="adultLabel">我已满 18 岁（云端 AI 服务要求使用者成年），并已阅读上面的说明：发送的问题（及我勾选带入的脱敏排盘结构）会发到云端 AI 处理；我不会在问题里填写身份证号、银行卡号、密码、他人完整生辰等隐私。</span></label>
 <p class="ai-status" id="askStatus" aria-live="polite"></p>
 <div class="ai-actions ask-send-actions">
 <button type="button" class="btn btn-primary" id="askSend" data-ask="sendBtn">发送，站内看回答（免费）</button>
 <button type="button" class="btn btn-ghost" id="askStop" hidden data-ask="stopBtn">停止等待</button>
 </div>
-<p class="ask-note" data-ask="freeNote">免费版有每日额度与限流：提示额度用完或太频繁时，稍后再来，或展开下方备选，用自己的 Key 继续问。</p>
+<p class="ask-note" data-ask="freeNote">免费版每天次数有限：每人每天约 30 次，全站当天额度用完会先停下、次日恢复。提示额度用完不是故障，第二天再来即可；也可以展开下方备选继续问。</p>
 <div class="ask-thread" id="askAiThread" aria-live="polite"></div>
 <details class="ask-byok" id="askByok">
-<summary data-ask="byokSummary">备选：用自己的 Gemini Key，或复制到 Gemini 网页版问</summary>
+<summary data-ask="byokSummary">备选：用自己的 Gemini Key，或复制到 Gemini 网页版问（普通用户不用管）</summary>
 <div class="ask-keybox">
 <div class="field"><label for="askKey" data-ask="keyLabel">你的 Gemini API Key（自备）</label>
 <input id="askKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴你自己的 Key" data-ask-ph="keyPh"></div>
@@ -2237,6 +2249,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <li>发送前须勾选确认已满 18 岁并阅读隐私告知，未勾选不发送并提示；可选带入排盘脱敏派生结构，沿用预览勾选确认，默认不带完整四柱。</li>
 <li>自备 Gemini Key 与复制跳转 Gemini 网页版保留为次要备选入口，折叠收起不占主路径。</li>
 <li>常驻免责声明补明：文化分享娱乐参考、AI 生成可能有误。</li>
+<li>「问 AI」说明文案完善：用大白话分条说清免费免登录免密钥、18 岁确认的原因、每日免费次数与额度恢复、问题发往云端 AI 的隐私提醒、脱敏带入与回答边界；自备 Key 与复制跳转注明只是备选、普通用户不用管。</li>
 <li>五术排盘算法与基准盘不变。</li>
 </ul></li>
 <li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v29</span><time datetime="2026-12-14">2026-12-14</time><h3 class="serif">站内「问 AI」自由问答（自备 Key）</h3></div>
@@ -9469,6 +9482,10 @@ applyI18n();
 #askAI{--t:#31556e;--tdeep:#27465c;--t2:#a12c20;--tint:#dbe7ee}
 @media (prefers-color-scheme:dark){#askAI{--t:#9fc3d8;--tdeep:#b7d4e6;--tint:#1c2b36}}
 .ask-disclaimer{border:1.5px solid var(--accent,#a12c20);border-radius:14px;padding:13px 16px;margin:0 0 16px;background:color-mix(in srgb,var(--accent,#a12c20) 6%,var(--paper-2,#fffaf0));color:var(--ink);line-height:1.7}
+.ask-guide{border:1px solid var(--line2);border-radius:14px;padding:13px 16px 9px;margin:0 0 16px;background:var(--tint);color:var(--ink);line-height:1.7}
+.ask-guide h3{margin:0 0 8px;font-size:16px}
+.ask-guide ol{margin:0;padding-left:1.4em}
+.ask-guide li{margin:0 0 6px}
 .ask-keybox{border:1px solid var(--line2);border-radius:14px;padding:16px;margin-bottom:16px;background:var(--paper-2,var(--card2))}
 .ask-keybox .field{margin-bottom:10px}
 .ask-note{color:var(--ink2);font-size:14.5px;line-height:1.65;margin:8px 0}
@@ -9517,22 +9534,23 @@ var KEY_STORE="miyu-gemini-key-session";
 function $(id){return document.getElementById(id)}
 function lang(){try{return localStorage.getItem("miyu-lang-v1")==="zh-Hant"?"zh-Hant":"zh-CN"}catch(e){return "zh-CN"}}
 var T={
-"zh-CN":{title:"问 AI · 站内自由问答",intro:"不用登录、不用填密钥，输入问题就能在站内免费问 AI，可连着追问。免费额度有限，问的人多或额度用完时会提示稍后再来；也可以展开下方备选，用自己的 Gemini Key 或复制到 Gemini 网页版。",
+"zh-CN":{title:"问 AI · 站内自由问答",intro:"不用登录、不用注册、不用填密钥、不用付费，输入问题就能在站内免费问 AI，可连着追问。免费次数每天有限，额度用完时会提示第二天再来；下方备选的自备 Key 与复制跳转，普通用户不用管。",
 disclaimerTitle:"先说清边界：",disclaimer:"这里只作传统文化分享与娱乐参考，回答由 AI 生成、可能有误，不构成医疗、法律、投资或人生决策建议，也不保证预测准确。身体不适请就医，重大决定请咨询专业人士；未满 18 岁请不要使用本功能，先和监护人商量。",
+guideTitle:"使用前，先看这几句",guide1:"免费、免登录、免填密钥：不用注册账号、不用付费，输入问题点发送就能聊，也可连着追问。",guide2:"为什么要勾「已满 18 岁」：云端 AI 服务要求使用者成年，命理话题也更适合成年人自己判断；未满 18 岁请先和监护人商量，不要使用这一功能。",guide3:"每天次数有限：每人每天约 30 次；全站当天的免费额度用完就会先停下，第二天自动恢复。提示额度用完不是网站坏了，第二天再来即可。",guide4:"你输入的问题会发送到云端 AI 处理，所以不要在问题里写身份证号、银行卡号、密码，也不要写他人的完整生辰等隐私。",guide5:"带入排盘是可选的：只带脱敏后的结构（五行、十神、宫位等），不带完整四柱；发送前会先给你预览，确认了才发。",guide6:"回答仅供参考：只作文化分享与娱乐参考，AI 可能答错；不能代替医疗、法律、财务等专业建议，重要决定请找专业人士。",guide7:"下面折叠的「自备 Key」「复制跳转」只是备选，普通用户不用管，直接用上面的免费版就行。",
 keyLabel:"你的 Gemini API Key（自备）",keyPh:"粘贴你自己的 Key",keySave:"保存到本会话",keyClear:"清除 Key",keyGet:"去 Google AI Studio 免费获取 Key",
 keyNote:"Key 只存在这台设备的 sessionStorage 里（关闭标签页自动清除），只在本机浏览器使用，请求由你的浏览器直连 Google 官方 Gemini API，不经过本站后端。不要在共享或公共设备上使用，用完请点「清除 Key」；不要把 Key 发给任何人，包括站长。",
 modelLabel:"模型",modelCustomLabel:"自定义模型名（以 AI Studio 里你账号可用的为准）",
 modelNote:"用你的 Key 就用你的额度：免费层有速率与次数上限，超限时 Google 会返回错误，稍等或换模型再试。回答由 AI 生成，可能出错，请自行核对。",
 qLabel:"你的问题",qPh:"例如：五行里木和火是什么关系？或者结合我刚排的盘，聊聊这件事的变量。",
-qNote:"请不要在问题里写姓名、出生日期时间、出生地、电话、邮箱等个人信息；想结合盘面时，用下面的脱敏带入即可。",
+qNote:"问题会发送到云端 AI 处理：请不要写身份证号、银行卡号、密码，也不要写姓名、出生日期时间、出生地、电话、邮箱和他人的完整生辰等隐私；想结合盘面时，用下面的脱敏带入即可。",
 chartLabel:"带入当前排盘的脱敏派生结构（可选）",artLabel:"带入哪一术的盘",
 chartNote:"只带五行分布、十神、卦象、宫位等派生结构，不带姓名、出生日期时间、出生地与联系方式；八字与紫微不带完整四柱和宫干支，避免反推生辰。带入时发送前会把完整内容预览给你确认。",
 previewBtn:"预览将发送的完整内容",clearChat:"清空对话",previewLabel:"发送前预览（以下就是将发送的全部内容）",
 confirmLabel:"我已看过预览，确认发送以上内容",
-adultLabel:"我已满 18 岁，并已阅读隐私告知：发送的问题（及我勾选带入的脱敏排盘结构）会经本站后端转发给 AI 模型处理；我不会在问题里填写姓名、出生日期时间、出生地、电话、邮箱等个人信息。",
-sendBtn:"发送，站内看回答（免费）",sendByok:"用我的 Key 发送",byokSummary:"备选：用自己的 Gemini Key，或复制到 Gemini 网页版问",stopBtn:"停止等待",copyBtn:"复制脱敏提示词",openGemini:"打开 Gemini 网页版粘贴问",
+adultLabel:"我已满 18 岁（云端 AI 服务要求使用者成年），并已阅读上面的说明：发送的问题（及我勾选带入的脱敏排盘结构）会发到云端 AI 处理；我不会在问题里填写身份证号、银行卡号、密码、他人完整生辰等隐私。",
+sendBtn:"发送，站内看回答（免费）",sendByok:"用我的 Key 发送",byokSummary:"备选：用自己的 Gemini Key，或复制到 Gemini 网页版问（普通用户不用管）",stopBtn:"停止等待",copyBtn:"复制脱敏提示词",openGemini:"打开 Gemini 网页版粘贴问",
 fallbackNote:"备选用法：先点上方「预览将发送的完整内容」并勾选确认，再用自己的 Key 发送，或复制脱敏提示词到 Gemini 网页版粘贴问；复制版会附上本站的文化边界系统要求。",
-freeNote:"免费版有每日额度与限流：提示额度用完或太频繁时，稍后再来，或展开下方备选，用自己的 Key 继续问。",
+freeNote:"免费版每天次数有限：每人每天约 30 次，全站当天额度用完会先停下、次日恢复。提示额度用完不是故障，第二天再来即可；也可以展开下方备选继续问。",
 you:"你",gemini:"AI",system:"本站提示",copyAnswer:"复制回答",copied:"已复制。",
 keySaved:"Key 已保存到本会话（只存 sessionStorage，关标签页即清）。",keyCleared:"Key 已清除。",keyNone:"备选里还没有保存 Key（免费版不需要 Key）。",
 keyEmpty:"请先粘贴你自己的 Gemini API Key。",keyShort:"这个 Key 看起来太短，请确认粘贴完整。",
@@ -9549,22 +9567,23 @@ errBlocked:"Gemini 的安全过滤拦下了这次回答。换个问法，或只�
 errGeneric:"Gemini 返回了错误：",tooFast:"发得太快了，稍等几秒再问下一句。",
 hasChart:"（已有盘）",noChartOpt:"（未排盘）",chatCleared:"对话已清空（只清当前页面内存）。",
 arts:{bazi:"八字",meihua:"梅花易数",liuyao:"六爻纳甲",qimen:"奇门遁甲",ziwei:"紫微斗数"}},
-"zh-Hant":{title:"問 AI · 站內自由問答",intro:"不用登入、不用填密鑰，輸入問題就能在站內免費問 AI，可連著追問。免費額度有限，問的人多或額度用完時會提示稍後再來；也可以展開下方備選，用自己的 Gemini Key 或複製到 Gemini 網頁版。",
+"zh-Hant":{title:"問 AI · 站內自由問答",intro:"不用登入、不用註冊、不用填密鑰、不用付費，輸入問題就能在站內免費問 AI，可連著追問。免費次數每天有限，額度用完時會提示第二天再來；下方備選的自備 Key 與複製跳轉，普通用戶不用管。",
 disclaimerTitle:"先說清邊界：",disclaimer:"這裡只作傳統文化分享與娛樂參考，回答由 AI 生成、可能有誤，不構成醫療、法律、投資或人生決策建議，也不保證預測準確。身體不適請就醫，重大決定請諮詢專業人士；未滿 18 歲請不要使用本功能，先和監護人商量。",
+guideTitle:"使用前，先看這幾句",guide1:"免費、免登入、免填密鑰：不用註冊帳號、不用付費，輸入問題點發送就能聊，也可連著追問。",guide2:"為什麼要勾「已滿 18 歲」：雲端 AI 服務要求使用者成年，命理話題也更適合成年人自己判斷；未滿 18 歲請先和監護人商量，不要使用這一功能。",guide3:"每天次數有限：每人每天約 30 次；全站當天的免費額度用完就會先停下，第二天自動恢復。提示額度用完不是網站壞了，第二天再來即可。",guide4:"你輸入的問題會發送到雲端 AI 處理，所以不要在問題裡寫身分證號、銀行卡號、密碼，也不要寫他人的完整生辰等隱私。",guide5:"帶入排盤是可選的：只帶脫敏後的結構（五行、十神、宮位等），不帶完整四柱；發送前會先給你預覽，確認了才發。",guide6:"回答僅供參考：只作文化分享與娛樂參考，AI 可能答錯；不能代替醫療、法律、財務等專業建議，重要決定請找專業人士。",guide7:"下面折疊的「自備 Key」「複製跳轉」只是備選，普通用戶不用管，直接用上面的免費版就行。",
 keyLabel:"你的 Gemini API Key（自備）",keyPh:"貼上你自己的 Key",keySave:"保存到本會話",keyClear:"清除 Key",keyGet:"去 Google AI Studio 免費取得 Key",
 keyNote:"Key 只存在這台設備的 sessionStorage 裡（關閉標籤頁自動清除），只在本機瀏覽器使用，請求由你的瀏覽器直連 Google 官方 Gemini API，不經過本站後端。不要在共享或公共設備上使用，用完請點「清除 Key」；不要把 Key 發給任何人，包括站長。",
 modelLabel:"模型",modelCustomLabel:"自訂模型名（以 AI Studio 裡你帳號可用的為準）",
 modelNote:"用你的 Key 就用你的額度：免費層有速率與次數上限，超限時 Google 會返回錯誤，稍等或換模型再試。回答由 AI 生成，可能出錯，請自行核對。",
 qLabel:"你的問題",qPh:"例如：五行裡木和火是什麼關係？或者結合我剛排的盤，聊聊這件事的變量。",
-qNote:"請不要在問題裡寫姓名、出生日期時間、出生地、電話、電郵等個人資訊；想結合盤面時，用下面的脫敏帶入即可。",
+qNote:"問題會發送到雲端 AI 處理：請不要寫身分證號、銀行卡號、密碼，也不要寫姓名、出生日期時間、出生地、電話、電郵和他人的完整生辰等隱私；想結合盤面時，用下面的脫敏帶入即可。",
 chartLabel:"帶入目前排盤的脫敏派生結構（可選）",artLabel:"帶入哪一術的盤",
 chartNote:"只帶五行分佈、十神、卦象、宮位等派生結構，不帶姓名、出生日期時間、出生地與聯絡方式；八字與紫微不帶完整四柱和宮干支，避免反推生辰。帶入時發送前會把完整內容預覽給你確認。",
 previewBtn:"預覽將發送的完整內容",clearChat:"清空對話",previewLabel:"發送前預覽（以下就是將發送的全部內容）",
 confirmLabel:"我已看過預覽，確認發送以上內容",
-adultLabel:"我已滿 18 歲，並已閱讀隱私告知：發送的問題（及我勾選帶入的脫敏排盤結構）會經本站後端轉發給 AI 模型處理；我不會在問題裡填寫姓名、出生日期時間、出生地、電話、電郵等個人資訊。",
-sendBtn:"發送，站內看回答（免費）",sendByok:"用我的 Key 發送",byokSummary:"備選：用自己的 Gemini Key，或複製到 Gemini 網頁版問",stopBtn:"停止等待",copyBtn:"複製脫敏提示詞",openGemini:"打開 Gemini 網頁版貼上問",
+adultLabel:"我已滿 18 歲（雲端 AI 服務要求使用者成年），並已閱讀上面的說明：發送的問題（及我勾選帶入的脫敏排盤結構）會發到雲端 AI 處理；我不會在問題裡填寫身分證號、銀行卡號、密碼、他人完整生辰等隱私。",
+sendBtn:"發送，站內看回答（免費）",sendByok:"用我的 Key 發送",byokSummary:"備選：用自己的 Gemini Key，或複製到 Gemini 網頁版問（普通用戶不用管）",stopBtn:"停止等待",copyBtn:"複製脫敏提示詞",openGemini:"打開 Gemini 網頁版貼上問",
 fallbackNote:"備選用法：先點上方「預覽將發送的完整內容」並勾選確認，再用自己的 Key 發送，或複製脫敏提示詞到 Gemini 網頁版貼上問；複製版會附上本站的文化邊界系統要求。",
-freeNote:"免費版有每日額度與限流：提示額度用完或太頻繁時，稍後再來，或展開下方備選，用自己的 Key 繼續問。",
+freeNote:"免費版每天次數有限：每人每天約 30 次，全站當天額度用完會先停下、次日恢復。提示額度用完不是故障，第二天再來即可；也可以展開下方備選繼續問。",
 you:"你",gemini:"AI",system:"本站提示",copyAnswer:"複製回答",copied:"已複製。",
 keySaved:"Key 已保存到本會話（只存 sessionStorage，關標籤頁即清）。",keyCleared:"Key 已清除。",keyNone:"備選裡還沒有保存 Key（免費版不需要 Key）。",
 keyEmpty:"請先貼上你自己的 Gemini API Key。",keyShort:"這個 Key 看起來太短，請確認貼上完整。",

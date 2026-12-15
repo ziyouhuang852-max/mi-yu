@@ -6,16 +6,21 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#e2d0aa" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#171208" media="(prefers-color-scheme: dark)" />
-<meta name="description" content="密语：免费的国学学习小站。八字排盘、梅花易数、六爻纳甲、奇门遁甲、紫微斗数，排盘在浏览器本地完成，生辰不上传。仅供文化学习与娱乐参考。" />
+<meta name="description" content="密语：免费国学学习小站。八字排盘（真太阳时校正）、每日干支、书房古籍阅读，站内问 AI 免登录、免填密钥、免费（满 18 岁可用）。排盘在浏览器本地完成，生辰不上传。仅供文化学习与娱乐参考。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="密语" />
-<meta property="og:title" content="密语｜八字、六爻、梅花、奇门、紫微 免费排盘" />
-<meta property="og:description" content="免费国学学习小站，排盘在浏览器本地完成，生辰不上传。仅供文化学习与娱乐参考。" />
+<meta property="og:title" content="密语｜八字排盘 · 每日干支 · 免登录免费问 AI · 书房" />
+<meta property="og:description" content="免费国学学习小站：八字排盘、每日干支、书房读古籍，问 AI 免登录免密钥免费。排盘在本机完成，生辰不上传。仅供文化学习与娱乐参考。" />
+<meta property="og:image" content="https://ziyouhuang852-max.github.io/mi-yu/assets/avatar.jpg" />
+<meta name="twitter:title" content="密语｜八字排盘 · 每日干支 · 免登录免费问 AI · 书房" />
+<meta name="twitter:description" content="免费国学学习小站：八字排盘、每日干支、书房读古籍，问 AI 免登录免密钥免费。生辰不上传，仅供文化学习与娱乐参考。" />
+<meta name="twitter:image" content="https://ziyouhuang852-max.github.io/mi-yu/assets/avatar.jpg" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://ziyouhuang852-max.github.io/mi-yu/" />
 <link rel="icon" id="siteFavicon" type="image/jpeg" href="data:," />
 <link rel="apple-touch-icon" id="siteTouchIcon" href="data:," />
-<title>密语｜综合易学助手</title>
+<title>密语｜八字排盘 · 每日干支 · 免登录免费问 AI · 书房</title>
 <!-- 字体只用系统字体栈：不加载 Google Fonts 或任何境外 CDN，断网 / 大陆网络也能直接打开 -->
 <style>
 :root{
@@ -101,7 +106,7 @@ padding:9px 12px;border-radius:999px;min-height:38px;display:inline-flex;align-i
 }
 .nav-links a:hover{background:var(--card2);color:var(--ink)}
 .free-tag{
-font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold);
+font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--gold);
 border-radius:999px;padding:2px 9px;letter-spacing:.1em;white-space:nowrap;
 }
 @media (max-width:640px){
@@ -139,9 +144,7 @@ font-weight:700;font-size:15.5px;text-decoration:none;transition:transform.15s e
 .hero-note{margin-top:16px;font-size:13.5px;color:var(--ink3)}
 .bagua-box{display:flex;flex-direction:column;align-items:center;gap:14px}
 .bagua{width:min(300px,72vw);height:auto}
-.bagua.spin{transform-origin:150px 150px;animation:spin 90s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){.bagua.spin{animation:none}}
+/* v31：去掉八卦常驻旋转动画 */
 .today-chip{
 background:var(--card);border:1px solid var(--line2);border-radius:999px;
 padding:8px 18px;font-size:14.5px;box-shadow:var(--shadow);text-align:center;
@@ -263,7 +266,7 @@ border:1px solid var(--line2);border-radius:12px;padding:10px 2px;text-align:cen
 }
 .dayun-cell.now{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, var(--card))}
 .dayun-cell.dgz{font-size:19px;font-weight:900;line-height:1.35}
-.dayun-cell.dage{font-size:12px;color:var(--ink3);line-height:1.5}
+.dayun-cell.dage{font-size:12.5px;color:var(--ink3);line-height:1.5}
 @media (max-width:760px){.dayun-track{grid-template-columns:repeat(4,1fr)}}
 
 
@@ -458,9 +461,9 @@ border:1px dashed var(--line2);border-radius:12px;padding:16px 14px;
 .qm-grid{gap:6px}
 .qm-cell{padding:9px 8px;border-radius:11px}
 .qm-god{font-size:13px}
-.qm-palace{font-size:11px}
+.qm-palace{font-size:12.5px}
 .qm-star{font-size:15.5px}
-.qm-stems{font-size:11.5px;margin:4px 0 6px}
+.qm-stems{font-size:12.5px;margin:4px 0 6px}
 .qm-stems b{font-size:15px}
 .qm-gate{font-size:13.5px;padding:0 7px}
 .nav-links .nav-intro{display:none}
@@ -541,7 +544,7 @@ font-weight:900;font-size:17.5px;display:flex;align-items:center;gap:10px;
 }
 details.article summary::-webkit-details-marker{display:none}
 details.article summary.tag{
-font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold);
+font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--gold);
 padding:1px 8px;border-radius:999px;white-space:nowrap;
 }
 details.article summary.chev{margin-left:auto;color:var(--ink3);font-weight:400;transition:transform.2s ease}
@@ -633,7 +636,7 @@ box-shadow:inset 6px 0 0 color-mix(in srgb, var(--accent) 55%, transparent), var
 }
 .book h3{margin:0;font-size:19px;font-weight:900;line-height:1.45;word-break:break-word}
 .book .book-meta{color:var(--ink3);font-size:13.5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.book .fmt{color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;line-height:1.7;text-transform:uppercase}
+.book .fmt{color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 8px;font-size:12.5px;font-weight:700;line-height:1.7;text-transform:uppercase}
 .book .cat-tag{color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);background:color-mix(in srgb, var(--accent) 9%, transparent);border-radius:999px;padding:0 9px;font-size:12.5px;font-weight:700;line-height:1.7}
 .book .book-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
 .book .book-actions .copy-btn{margin-left:0;min-height:42px;text-decoration:none;display:inline-flex;align-items:center}
@@ -761,21 +764,7 @@ width:50px;height:50px;font-size:23px;
 background:var(--accent);border-color:var(--accent);color:#fff;
 }
 .tool-entry.tool-entry-primary b{font-size:19px}
-.more-tools{grid-column:1/-1;margin-top:8px}
-.more-tools-label{margin:0 0 10px;font-size:15px;font-weight:900;letter-spacing:.18em;color:var(--gold)}
-.more-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:560px){.more-tools-grid{grid-template-columns:1fr}}
-@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.tool-entry,.today-cell{animation:riseIn .55s ease both}
-.tool-entry:nth-child(2){animation-delay:.05s}
-.tool-entry:nth-child(3){animation-delay:.1s}
-.tool-entry:nth-child(4){animation-delay:.15s}
-.tool-entry:nth-child(5){animation-delay:.2s}
-.tool-entry:nth-child(6){animation-delay:.25s}
-@media (prefers-reduced-motion: reduce){
-.tool-entry,.today-cell{animation:none}
-.tool-entry:hover{transform:none}
-}
+@media (prefers-reduced-motion: reduce){.tool-entry:hover{transform:none}}
 @media (max-width:640px){
 .nav-links{justify-content:space-between;flex-wrap:nowrap;overflow:visible}
 .nav-links a{flex:none;padding:8px 3px;font-size:12.5px}
@@ -805,7 +794,7 @@ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent);
 .zw-gz{color:var(--ink3);font-size:12.5px;white-space:nowrap}
 .zw-tags{display:flex;gap:4px;flex-wrap:wrap}
 .zw-tag{
-display:inline-block;border-radius:999px;padding:0 7px;font-size:11.5px;font-weight:700;
+display:inline-block;border-radius:999px;padding:0 7px;font-size:12.5px;font-weight:700;
 line-height:1.65;white-space:nowrap;border:1px solid var(--gold);color:var(--gold);
 }
 .zw-tag.ming-tag{border-color:var(--accent);background:var(--accent);color:#fff}
@@ -814,7 +803,7 @@ line-height:1.65;white-space:nowrap;border:1px solid var(--gold);color:var(--gol
 .zw-stars .zw-star{white-space:nowrap;margin-right:7px}
 .zw-stars .zw-empty{color:var(--ink3);font-size:13.5px;font-weight:500}
 .hua{
-display:inline-block;font-size:11px;font-weight:700;border:1px solid;border-radius:999px;
+display:inline-block;font-size:12.5px;font-weight:700;border:1px solid;border-radius:999px;
 padding:0 5px;margin-left:2px;line-height:1.55;vertical-align:2px;white-space:nowrap;
 }
 .hua-lu{color:var(--wood);border-color:var(--wood)}
@@ -827,7 +816,7 @@ padding:0 5px;margin-left:2px;line-height:1.55;vertical-align:2px;white-space:no
 .zw-aux .sha-star{color:var(--accent)}
 .zw-foot{
 margin-top:auto;padding-top:5px;border-top:1px dashed var(--line2);
-color:var(--ink3);font-size:12px;line-height:1.6;
+color:var(--ink3);font-size:12.5px;line-height:1.6;
 display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;
 }
 .zw-foot b{color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -847,16 +836,16 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;gap
 .zw-grid{gap:5px}
 .zw-cell{padding:8px 7px;border-radius:10px;min-height:108px}
 .zw-palace{font-size:13px}
-.zw-gz{font-size:11px}
+.zw-gz{font-size:12.5px}
 .zw-stars{font-size:14px}
 .zw-stars .zw-star{margin-right:4px}
-.zw-aux{font-size:11.5px}
+.zw-aux{font-size:12.5px}
 .zw-aux span{margin-right:4px}
-.zw-foot{font-size:10.5px}
-.zw-tag{font-size:10.5px;padding:0 5px}
+.zw-foot{font-size:12.5px}
+.zw-tag{font-size:12.5px;padding:0 5px}
 .zw-center{padding:12px 8px}
 .zw-center .zw-center-line{font-size:12.5px}
-.zw-center .zw-center-sub{font-size:11px}
+.zw-center .zw-center-sub{font-size:12.5px}
 }
 
 /* ---------- 品牌头像（创作者上传，内嵌单份：导航 / 首屏 / favicon 共用） ---------- */
@@ -893,7 +882,7 @@ box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 22%,transparent),0 14px 30px 
 .fun-card button:hover{border-color:var(--accent)}
 .shichen{display:flex;flex-wrap:wrap;gap:6px}.shichen span{padding:5px 9px;border:1px solid var(--line2);border-radius:999px;font-size:13px}
 .shichen .now{background:var(--accent);color:#fff7e8;border-color:var(--accent)}
-.zw-bright{font-size:.72em;color:var(--gold);margin-left:1px}.zw-liunian{font-size:11.5px;color:var(--accent);margin-top:3px}
+.zw-bright{font-size:.72em;color:var(--gold);margin-left:1px}.zw-liunian{font-size:12.5px;color:var(--accent);margin-top:3px}
 .nav-in{min-width:0}.nav-links{overflow-x:auto;min-width:0;scrollbar-width:none}.nav-links a,.nav-links button{flex:0 0 auto}
 
 /* ===== 私人 v3 多色彩主题（仅样式，不改算法） ===== */
@@ -960,7 +949,7 @@ table.zhuanggua th{background:var(--tdeep);color:#fff}
 .fun-card:nth-child(6){--c:#0b5f73;--ct:#c6e9f0}
 .fun-card button,.quiz-opts button{background:var(--field);border:1.5px solid var(--c);color:var(--ink);font-weight:700}
 footer{color:#3d2f1c}
-@media(max-width:640px){.nav-links a{padding:8px 2px;font-size:12px}.nav-links .edit-btn{padding:5px 7px;font-size:12px}section{margin:20px 0;padding:22px 13px 20px;border-radius:22px}.wrap{padding:0 12px}}
+@media(max-width:640px){.nav-links a{padding:8px 2px;font-size:12.5px}.nav-links .edit-btn{padding:5px 7px;font-size:12.5px}section{margin:20px 0;padding:22px 13px 20px;border-radius:22px}.wrap{padding:0 12px}}
 @media (prefers-color-scheme: dark){
 :root{--ink:#fff4df;--ink2:#ead9b8;--ink3:#cdb58c;--field:#17120d;--wood:#62d69a;--fire:#ff8b78;--earth:#f0b84e;--metal:#e2cd7a;--water:#79b8f2;
 --veil:linear-gradient(135deg,rgba(25,18,9,.96),rgba(8,24,19,.95) 38%,rgba(12,17,36,.95) 68%,rgba(29,12,27,.96))}
@@ -1104,14 +1093,14 @@ section.miyu-accordion.is-open{padding-bottom:28px}
 .accordion-intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--t),var(--t2),transparent)}
 .accordion-intro p{margin:0;color:#3d2f1c;max-width:44em}
 .accordion-intro p+p{margin-top:10px}
-@media(max-width:640px){section.miyu-accordion{margin:12px 0;padding:0 13px}section.miyu-accordion.is-open{padding-bottom:20px}.accordion-toggle{min-height:66px;gap:8px;padding:14px 0}.accordion-state{font-size:12px;padding:4px 8px}.accordion-chev{width:30px;height:30px;font-size:18px}.accordion-hint{font-size:14px}}
+@media(max-width:640px){section.miyu-accordion{margin:12px 0;padding:0 13px}section.miyu-accordion.is-open{padding-bottom:20px}.accordion-toggle{min-height:66px;gap:8px;padding:14px 0}.accordion-state{font-size:12.5px;padding:4px 8px}.accordion-chev{width:30px;height:30px;font-size:18px}.accordion-hint{font-size:14px}}
 @media (prefers-color-scheme: dark){.accordion-intro p{color:#ead9b8}.accordion-state{color:var(--t);background:#17120d}.miyu-accordion.is-open .accordion-state{background:var(--t);color:#17120d}.accordion-chev{background:var(--t);color:#17120d}}
 @media (prefers-reduced-motion: reduce){.accordion-chev{transition:none}}
 
 .bagua{width:min(380px,100%);height:auto}
 .bagua-trigram rect{fill:#1a140e}
 .bagua-label{font-size:19px;font-weight:800;fill:#2a1d10;font-family:Georgia,"Songti SC","STSong","SimSun",serif;letter-spacing:.02em}
-html[lang="en"] .bagua-label{font-size:13px;letter-spacing:0} .bagua-inner-label{font-size:16px} html[lang="en"] .bagua-inner-label{font-size:11px} .bagua-legend{margin:0;font-size:13px;color:var(--ink3);text-align:center;letter-spacing:.06em}
+html[lang="en"] .bagua-label{font-size:13px;letter-spacing:0} .bagua-inner-label{font-size:16px} html[lang="en"] .bagua-inner-label{font-size:12.5px} .bagua-legend{margin:0;font-size:13px;color:var(--ink3);text-align:center;letter-spacing:.06em}
 @media(max-width:640px){.bagua{width:min(330px,92vw)}}
 
 #aiPrompt{--t:#3556a8;--tdeep:#29457f;--t2:#8f2f5c;--tint:#dbe5ff}
@@ -1204,11 +1193,7 @@ body{line-height:1.7}
 .hero{background:radial-gradient(640px 360px at 88% -80px,rgba(193,154,74,.18),transparent 70%);border-bottom:1px solid var(--line2)}
 .hero h1{letter-spacing:.01em;text-wrap:balance}
 .hero p.lede{font-size:17.5px;line-height:1.8;color:var(--ink2);max-width:36em}
-@keyframes v27rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero-in>div>*{animation:v27rise .6s ease both}
-.hero-in>div>*:nth-child(2){animation-delay:.06s}.hero-in>div>*:nth-child(3){animation-delay:.12s}
-.hero-in>div>*:nth-child(4){animation-delay:.18s}.hero-in>div>*:nth-child(n+5){animation-delay:.24s}
-.bagua-box{background:color-mix(in srgb,var(--paper-2) 88%,transparent);border:1px solid var(--line2);border-radius:24px;padding:26px 20px;box-shadow:var(--shadow);animation:v27rise .6s .1s ease both}
+.bagua-box{background:color-mix(in srgb,var(--paper-2) 88%,transparent);border:1px solid var(--line2);border-radius:24px;padding:26px 20px;box-shadow:var(--shadow)}
 .today-chip{background:var(--paper-2);border:1px solid var(--line);box-shadow:none}
 
 /* 按钮：一对样式，按压有回弹 */
@@ -1226,7 +1211,6 @@ body{line-height:1.7}
 .tool-entry:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--line)}
 .tool-entry.tool-entry-primary{background:color-mix(in srgb,var(--et,#dfe8ff) 38%,var(--paper-2));border-color:var(--line)}
 .tool-entry[href="#ziwei"]{--e:#31556e;--et:#dbe7ee}
-.more-tools-label{color:var(--ink3)}
 
 /* 板块：统一纸面，顶部 3px 工具色，细边轻影 */
 section{background:color-mix(in srgb,var(--paper-2) 92%,transparent);border:1px solid var(--line2);border-top:3px solid var(--t,#8a6a2f);border-radius:20px;box-shadow:var(--shadow)}
@@ -1289,10 +1273,31 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 .btn-ghost{background:var(--paper-2)}
 }
 @media (prefers-reduced-motion:reduce){
-.hero-in>div>*,.bagua-box{animation:none}
 .btn:hover,.tool-entry:hover{transform:none}
 .nav-links a::after{transition:none}
 }
+
+/* ===== v31：首页瘦身三步引导 / 分组标题 / 无障碍 ===== */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:var(--paper-2,#fffaf0);color:var(--ink,#241a10);padding:12px 18px;border-radius:0 0 12px 0;font-weight:700}
+.skip-link:focus{left:0}
+.steps{list-style:none;margin:22px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps li{display:flex;gap:10px;background:var(--paper-2,#fffaf0);border:1px solid var(--line2,#ddcdaa);border-radius:16px;padding:14px}
+.step-no{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--accent,#a12c20);color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.steps b{font-size:16.5px;color:var(--ink,#241a10)}
+.steps p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--ink2,#453521)}
+.step-links{display:flex;flex-wrap:wrap;gap:6px}
+.step-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--line,#c9b183);border-radius:999px;text-decoration:none;font-weight:700;color:var(--ink,#241a10);font-size:14px}
+.step-links a:hover{border-color:var(--gold,#7c5200);background:var(--card2,rgba(247,238,218,.88))}
+.core-entries{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.hero-secondary{margin:12px 0 0;font-size:14px;color:var(--ink2,#453521);line-height:2}
+.hero-secondary a{display:inline-flex;align-items:center;min-height:44px;padding:2px 4px;font-weight:700;color:var(--ink,#241a10)}
+.group-head{margin:30px 2px 4px;scroll-margin-top:76px}
+.group-head h2{margin:0;font-size:21px;color:var(--ink,#241a10)}
+.group-head p{margin:4px 0 0;font-size:14px;color:var(--ink2,#453521);line-height:1.65}
+.dc-log-wrap{margin-top:22px;border:1px solid var(--line2,#ddcdaa);border-radius:14px;padding:2px 16px 8px}
+.dc-log-wrap summary{cursor:pointer;font-weight:800;min-height:52px;display:flex;align-items:center;font-size:17px;color:var(--ink,#241a10)}
+@media (max-width:820px){.steps{grid-template-columns:1fr}.core-entries{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){.steps li{background:var(--paper-2,#251c11)}.step-links a{color:var(--ink,#f4e9d2)}.skip-link{background:#251c11;color:#f4e9d2}}
 </style>
 </head>
 <body>
@@ -1307,6 +1312,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 </div></div>
 <script>document.body.classList.add("miyu-gate-open");try{if(localStorage.getItem("miyu-lang-v1")==="en")localStorage.setItem("miyu-lang-v1","zh-CN");if(localStorage.getItem("miyu-notice-ack")==="2026-12-14-v28a"){document.getElementById("miyuGate").hidden=true;document.body.classList.remove("miyu-gate-open");}}catch(e){}</script>
 
+<a class="skip-link" href="#main">跳到主要内容</a>
 <div class="disclaimer-bar" role="note">杜绝封建迷信，所有内容纯属虚构</div>
 
 <nav class="nav" aria-label="主导航">
@@ -1314,19 +1320,14 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <a class="brand serif" href="#top" aria-label="回到顶部"><span class="brand-avatar nav-avatar" aria-hidden="true"></span><span id="brandName">密语</span></a>
 <span class="lang-wrap" data-no-i18n><label for="miyuLang">语言</label><select id="miyuLang" aria-label="语言"><option value="zh-CN">简体中文</option><option value="zh-Hant">繁體中文</option></select></span>
 <div class="nav-links">
-<a href="#today" class="dup-link">今日干支</a>
+<a href="#today">今日干支</a>
 <a href="#bazi">八字排盘</a>
-<a href="#bazi" class="dup-link">就盘问事</a>
 <a href="#meihua">梅花起卦</a>
 <a href="#liuyao">六爻纳甲</a>
-<a href="#qimen">奇门遁甲</a>
-<a href="#ziwei">紫微斗数</a>
 <a href="#shufang">书房</a>
-<a href="#fun">拾趣阁</a>
-<a href="#intro" class="nav-intro">国学入门</a>
 <a href="#askAI" data-no-i18n>问 AI</a>
-<a href="#aiPrompt" id="aiNavLink" data-no-i18n>AI分析</a>
-<a href="#feedback" id="fbNavLink" data-no-i18n>反馈</a>
+<a href="#advanced">进阶</a>
+<a href="#more">更多</a>
 </div>
 </div>
 </nav>
@@ -1336,43 +1337,23 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <div>
 <div class="hero-brand"><span class="brand-avatar hero-avatar" role="img" aria-label="密语头像：黑发圆框眼镜、狐耳白衬衫托腮的动漫少年"></span><span class="hero-brand-txt"><span class="hero-brand-name serif" id="heroBrandName">密语</span><span class="hero-brand-sub">综合学习助手 · 创作者 <b>Ryan M</b></span></span></div>
 <h1 class="serif">古人把时间，<br>写成了<span class="hl" id="heroTitleWord">密语</span>。</h1>
-<p class="lede">年、月、日、时，八个字，就是一个人出厂时的天气。这里不收费算命，只把六爻纳甲、八字排盘、梅花易数、奇门遁甲、紫微斗数这些老工具做成谁都能上手的免费小站。排完盘，还能就着自己的八字连着问姻缘、事业、财运、学业——讲文化，也陪你多认识自己一点。</p>
+<p class="lede">年、月、日、时，八个字，就是一个人出厂时的天气。密语把八字排盘、每日干支、书房和站内问 AI 做成谁都能上手的免费小站：排盘在本机算，生辰不上传；问 AI 免登录、免填密钥、免费，满 18 岁即可用。</p>
 <p class="creator-line"><span>创作者：<b>Ryan M</b></span><span class="creator-sep" aria-hidden="true">·</span><span>可通过分享链接在自己的 Muse 中打开使用</span></p>
-<p class="hero-note">生辰只在你的浏览器里计算，不上传。排盘表单会记住上次填写（只存这台设备，可一键清除）。结果为文化娱乐与自我参考。</p>
-<div class="intent-grid" data-no-i18n data-v28-i18n aria-label="从这里开始">
-<div class="intent-card"><h3 class="serif">问一件事</h3><p>心里有一件具体的事，想看看局势与变量。</p><div class="intent-links">
-<a href="#meihua"><b>梅花易数</b><span>随手一问，最快</span></a>
-<a href="#liuyao"><b>六爻纳甲</b><span>手动填爻，看用神</span></a>
-<a href="#qimen"><b>奇门遁甲</b><span>看时机与局势</span></a>
-<a href="#askAI"><b>问 AI</b><span>免登录免密钥 · 打开即聊</span></a>
-</div></div>
-<div class="intent-card"><h3 class="serif">看自己</h3><p>用生辰排一张属于自己的盘，慢慢认识自己。</p><div class="intent-links">
-<a href="#bazi"><b>八字排盘</b><span>生辰四柱与大运</span></a>
-<a href="#ziwei"><b>紫微斗数</b><span>十二宫看人生各面</span></a>
-</div></div>
-<div class="intent-card"><h3 class="serif">看今天</h3><p>先看看今天叫什么名字，再翻一张今日卡。</p><div class="intent-links">
-<a href="#today"><b>今日干支</b><span>今天的时间名字</span></a>
-<a href="#fun"><b>今日密语卡</b><span>翻一张，收藏打卡</span></a>
-</div></div>
-<div class="intent-card"><h3 class="serif">学国学</h3><p>工具之外，读原文，懂道理。</p><div class="intent-links">
-<a href="#shufang"><b>书房</b><span>古籍浏览与阅读</span></a>
-<a href="#intro"><b>国学入门</b><span>三篇短文慢慢读</span></a>
-<a href="#about"><b>详细介绍</b><span>五术怎么选 · 更新日志</span></a>
-</div></div>
+<div data-no-i18n data-v28-i18n>
+<ol class="steps" aria-label="三步开始">
+<li><span class="step-no" aria-hidden="true">1</span><div><b>排盘看自己</b><p>填生辰排八字，或先看今天的干支名字。</p><p class="step-links"><a href="#bazi">八字排盘</a><a href="#today">今日干支</a></p></div></li>
+<li><span class="step-no" aria-hidden="true">2</span><div><b>就盘问事</b><p>排完连着问姻缘、事业、财运；也可以直接问 AI，免登录免密钥免费。</p><p class="step-links"><a href="#askAI">问 AI</a><a href="#meihua">梅花易数</a><a href="#liuyao">六爻纳甲</a></p></div></li>
+<li><span class="step-no" aria-hidden="true">3</span><div><b>读书学方法</b><p>去书房读古籍原文，工具之外懂道理。</p><p class="step-links"><a href="#shufang">书房</a><a href="#intro">国学入门</a></p></div></li>
+</ol>
+<div class="core-entries" aria-label="核心入口">
+<a class="tool-entry" href="#bazi"><span class="tool-ico" aria-hidden="true">柱</span><span class="tool-txt"><b class="serif">八字排盘 · 就盘问事</b><span>四柱、大运、格局喜用，真太阳时校正；排完就着这张盘连着问。</span></span></a>
+<a class="tool-entry" href="#today"><span class="tool-ico" aria-hidden="true">日</span><span class="tool-txt"><b class="serif">每日干支</b><span>今天的时间名字：年、月、日、时四柱与今日宜忌。</span></span></a>
+<a class="tool-entry" href="#askAI"><span class="tool-ico" aria-hidden="true">问</span><span class="tool-txt"><b class="serif">问 AI</b><span>免登录、免填密钥、免费，打开即聊，可带入脱敏排盘。</span></span></a>
+<a class="tool-entry" href="#shufang"><span class="tool-ico" aria-hidden="true">书</span><span class="tool-txt"><b class="serif">书房</b><span>古籍按分类浏览、搜索，在线阅读或下载 PDF 与 EPUB。</span></span></a>
 </div>
-<div class="tool-entries" aria-label="五术与书房入口">
-<a class="tool-entry tool-entry-primary" href="#liuyao"><span class="tool-ico" aria-hidden="true">爻</span><span class="tool-txt"><b class="serif">六爻纳甲</b><span>自己摇好六爻，手动填入装卦：卦宫、纳甲、六亲、世应、六神与用神旺衰。</span></span></a>
-<div class="more-tools">
-<h3 class="more-tools-label serif">五术与书房</h3>
-<div class="more-tools-grid">
-<a class="tool-entry" href="#bazi"><span class="tool-ico" aria-hidden="true">柱</span><span class="tool-txt"><b class="serif">八字排盘 · 就盘问事</b><span>填生辰与出生地排四柱、大运、格局喜用，再就着这张盘连着问姻缘、事业、财运。</span></span></a>
-<a class="tool-entry" href="#meihua"><span class="tool-ico" aria-hidden="true">梅</span><span class="tool-txt"><b class="serif">梅花易数</b><span>心里默念一件事，用此刻时间或随手报两个数字起卦，看本卦、互卦、变卦。</span></span></a>
-<a class="tool-entry" href="#qimen"><span class="tool-ico" aria-hidden="true">奇</span><span class="tool-txt"><b class="serif">奇门遁甲</b><span>以起局时刻排时家奇门转盘：阴阳遁局数、值符值使、九宫星门神，一眼看全。</span></span></a>
-<a class="tool-entry" href="#ziwei"><span class="tool-ico" aria-hidden="true">微</span><span class="tool-txt"><b class="serif">紫微斗数</b><span>按通行安星排十二宫：十四主星、庙旺、生年四化、辅煞、大限小限、流年流月流日，命身宫一眼看清。</span></span></a>
-<a class="tool-entry" href="#shufang"><span class="tool-ico" aria-hidden="true">书</span><span class="tool-txt"><b class="serif">书房</b><span>古籍书库，按分类浏览、搜索，在线读 txt/md，或打开、下载 PDF 与 EPUB。</span></span></a>
+<p class="hero-secondary">进阶（折叠区）：<a href="#qimen">奇门遁甲</a> · <a href="#ziwei">紫微斗数</a>　更多：<a href="#fun">拾趣阁</a> · <a href="#about">详细介绍与更新日志</a></p>
 </div>
-</div>
-</div>
+<p class="hero-note">生辰只在你的浏览器里计算，不上传；表单只存这台设备，可一键清除。结果为文化娱乐与自我参考，不作决策依据。</p>
 </div>
 <div class="bagua-box">
 <svg class="bagua" viewBox="0 0 600 600" role="img" aria-label="双层八卦图：外层后天八卦，内层先天八卦"><!-- 按用户图样式重画正确版（不嵌入乱码原图）：上南下北、左东右西，初爻向心。外后天：离南坎北震东兑西巽东南坤西南乾西北艮东北。内先天：乾南坤北离东坎西震东北兑东南巽西南艮西北。太极上阳下阴、左阳右阴 --><polygon points="413.3,26.5 573.5,186.7 573.5,413.3 413.3,573.5 186.7,573.5 26.5,413.3 26.5,186.7 186.7,26.5" fill="#f4ead2" stroke="#1a140e" stroke-width="3"/><polygon points="409.4,35.8 564.2,190.6 564.2,409.4 409.4,564.2 190.6,564.2 35.8,409.4 35.8,190.6 190.6,35.8" fill="none" stroke="#1a140e" stroke-width="1"/><circle cx="300" cy="300" r="190" fill="none" stroke="#1a140e" stroke-width="1.6"/><g id="baguaOuter"><g class="bagua-trigram" data-layer="后天" data-trigram="离" data-direction="南" data-element="火" data-lines="101" transform="translate(300.00,86.00) rotate(0)"><rect x="-31" y="12" width="62" height="10"/><rect x="-31" y="-5" width="24.8" height="10"/><rect x="6.2" y="-5" width="24.8" height="10"/><rect x="-31" y="-22" width="62" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="300.00" y="42.00" transform="rotate(0 300.00 42.00)" text-anchor="middle" dominant-baseline="middle">离火·南</text><g class="bagua-trigram" data-layer="后天" data-trigram="坤" data-direction="西南" data-element="土" data-lines="000" transform="translate(451.32,148.68) rotate(45)"><rect x="-31" y="12" width="24.8" height="10"/><rect x="6.2" y="12" width="24.8" height="10"/><rect x="-31" y="-5" width="24.8" height="10"/><rect x="6.2" y="-5" width="24.8" height="10"/><rect x="-31" y="-22" width="24.8" height="10"/><rect x="6.2" y="-22" width="24.8" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="482.43" y="117.57" transform="rotate(45 482.43 117.57)" text-anchor="middle" dominant-baseline="middle">坤土·西南</text><g class="bagua-trigram" data-layer="后天" data-trigram="兑" data-direction="西" data-element="金" data-lines="110" transform="translate(514.00,300.00) rotate(90)"><rect x="-31" y="12" width="62" height="10"/><rect x="-31" y="-5" width="62" height="10"/><rect x="-31" y="-22" width="24.8" height="10"/><rect x="6.2" y="-22" width="24.8" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="558.00" y="300.00" transform="rotate(90 558.00 300.00)" text-anchor="middle" dominant-baseline="middle">兑金·西</text><g class="bagua-trigram" data-layer="后天" data-trigram="乾" data-direction="西北" data-element="金" data-lines="111" transform="translate(451.32,451.32) rotate(135)"><rect x="-31" y="12" width="62" height="10"/><rect x="-31" y="-5" width="62" height="10"/><rect x="-31" y="-22" width="62" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="482.43" y="482.43" transform="rotate(-45 482.43 482.43)" text-anchor="middle" dominant-baseline="middle">乾金·西北</text><g class="bagua-trigram" data-layer="后天" data-trigram="坎" data-direction="北" data-element="水" data-lines="010" transform="translate(300.00,514.00) rotate(180)"><rect x="-31" y="12" width="24.8" height="10"/><rect x="6.2" y="12" width="24.8" height="10"/><rect x="-31" y="-5" width="62" height="10"/><rect x="-31" y="-22" width="24.8" height="10"/><rect x="6.2" y="-22" width="24.8" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="300.00" y="558.00" transform="rotate(0 300.00 558.00)" text-anchor="middle" dominant-baseline="middle">坎水·北</text><g class="bagua-trigram" data-layer="后天" data-trigram="艮" data-direction="东北" data-element="土" data-lines="001" transform="translate(148.68,451.32) rotate(225)"><rect x="-31" y="12" width="24.8" height="10"/><rect x="6.2" y="12" width="24.8" height="10"/><rect x="-31" y="-5" width="24.8" height="10"/><rect x="6.2" y="-5" width="24.8" height="10"/><rect x="-31" y="-22" width="62" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="117.57" y="482.43" transform="rotate(45 117.57 482.43)" text-anchor="middle" dominant-baseline="middle">艮土·东北</text><g class="bagua-trigram" data-layer="后天" data-trigram="震" data-direction="东" data-element="木" data-lines="100" transform="translate(86.00,300.00) rotate(270)"><rect x="-31" y="12" width="62" height="10"/><rect x="-31" y="-5" width="24.8" height="10"/><rect x="6.2" y="-5" width="24.8" height="10"/><rect x="-31" y="-22" width="24.8" height="10"/><rect x="6.2" y="-22" width="24.8" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="42.00" y="300.00" transform="rotate(270 42.00 300.00)" text-anchor="middle" dominant-baseline="middle">震木·东</text><g class="bagua-trigram" data-layer="后天" data-trigram="巽" data-direction="东南" data-element="木" data-lines="011" transform="translate(148.68,148.68) rotate(315)"><rect x="-31" y="12" width="24.8" height="10"/><rect x="6.2" y="12" width="24.8" height="10"/><rect x="-31" y="-5" width="62" height="10"/><rect x="-31" y="-22" width="62" height="10"/></g><text class="bagua-label bagua-outer-label" data-layer="后天" x="117.57" y="117.57" transform="rotate(315 117.57 117.57)" text-anchor="middle" dominant-baseline="middle">巽木·东南</text></g><polygon points="367.4,137.4 462.6,232.6 462.6,367.4 367.4,462.6 232.6,462.6 137.4,367.4 137.4,232.6 232.6,137.4" fill="#f8f1de" stroke="#1a140e" stroke-width="2"/><g id="baguaInner"><g class="bagua-trigram" data-layer="先天" data-trigram="乾" data-direction="南" data-element="金" data-lines="111" transform="translate(300.00,193.00) rotate(0)"><rect x="-23" y="9" width="46" height="8"/><rect x="-23" y="-4" width="46" height="8"/><rect x="-23" y="-17" width="46" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="300.00" y="154.00" transform="rotate(0 300.00 154.00)" text-anchor="middle" dominant-baseline="middle">乾金·南</text><g class="bagua-trigram" data-layer="先天" data-trigram="巽" data-direction="西南" data-element="木" data-lines="011" transform="translate(375.66,224.34) rotate(45)"><rect x="-23" y="9" width="18.4" height="8"/><rect x="4.6" y="9" width="18.4" height="8"/><rect x="-23" y="-4" width="46" height="8"/><rect x="-23" y="-17" width="46" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="403.24" y="196.76" transform="rotate(45 403.24 196.76)" text-anchor="middle" dominant-baseline="middle">巽木·西南</text><g class="bagua-trigram" data-layer="先天" data-trigram="坎" data-direction="西" data-element="水" data-lines="010" transform="translate(407.00,300.00) rotate(90)"><rect x="-23" y="9" width="18.4" height="8"/><rect x="4.6" y="9" width="18.4" height="8"/><rect x="-23" y="-4" width="46" height="8"/><rect x="-23" y="-17" width="18.4" height="8"/><rect x="4.6" y="-17" width="18.4" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="446.00" y="300.00" transform="rotate(90 446.00 300.00)" text-anchor="middle" dominant-baseline="middle">坎水·西</text><g class="bagua-trigram" data-layer="先天" data-trigram="艮" data-direction="西北" data-element="土" data-lines="001" transform="translate(375.66,375.66) rotate(135)"><rect x="-23" y="9" width="18.4" height="8"/><rect x="4.6" y="9" width="18.4" height="8"/><rect x="-23" y="-4" width="18.4" height="8"/><rect x="4.6" y="-4" width="18.4" height="8"/><rect x="-23" y="-17" width="46" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="403.24" y="403.24" transform="rotate(-45 403.24 403.24)" text-anchor="middle" dominant-baseline="middle">艮土·西北</text><g class="bagua-trigram" data-layer="先天" data-trigram="坤" data-direction="北" data-element="土" data-lines="000" transform="translate(300.00,407.00) rotate(180)"><rect x="-23" y="9" width="18.4" height="8"/><rect x="4.6" y="9" width="18.4" height="8"/><rect x="-23" y="-4" width="18.4" height="8"/><rect x="4.6" y="-4" width="18.4" height="8"/><rect x="-23" y="-17" width="18.4" height="8"/><rect x="4.6" y="-17" width="18.4" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="300.00" y="446.00" transform="rotate(0 300.00 446.00)" text-anchor="middle" dominant-baseline="middle">坤土·北</text><g class="bagua-trigram" data-layer="先天" data-trigram="震" data-direction="东北" data-element="木" data-lines="100" transform="translate(224.34,375.66) rotate(225)"><rect x="-23" y="9" width="46" height="8"/><rect x="-23" y="-4" width="18.4" height="8"/><rect x="4.6" y="-4" width="18.4" height="8"/><rect x="-23" y="-17" width="18.4" height="8"/><rect x="4.6" y="-17" width="18.4" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="196.76" y="403.24" transform="rotate(45 196.76 403.24)" text-anchor="middle" dominant-baseline="middle">震木·东北</text><g class="bagua-trigram" data-layer="先天" data-trigram="离" data-direction="东" data-element="火" data-lines="101" transform="translate(193.00,300.00) rotate(270)"><rect x="-23" y="9" width="46" height="8"/><rect x="-23" y="-4" width="18.4" height="8"/><rect x="4.6" y="-4" width="18.4" height="8"/><rect x="-23" y="-17" width="46" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="154.00" y="300.00" transform="rotate(270 154.00 300.00)" text-anchor="middle" dominant-baseline="middle">离火·东</text><g class="bagua-trigram" data-layer="先天" data-trigram="兑" data-direction="东南" data-element="金" data-lines="110" transform="translate(224.34,224.34) rotate(315)"><rect x="-23" y="9" width="46" height="8"/><rect x="-23" y="-4" width="46" height="8"/><rect x="-23" y="-17" width="18.4" height="8"/><rect x="4.6" y="-17" width="18.4" height="8"/></g><text class="bagua-label bagua-inner-label" data-layer="先天" x="196.76" y="196.76" transform="rotate(315 196.76 196.76)" text-anchor="middle" dominant-baseline="middle">兑金·东南</text></g><g id="taiji" aria-hidden="true"><circle cx="300" cy="300" r="60" fill="#fffdf6" stroke="#1a140e" stroke-width="3"/><path d="M300 240 A60 60 0 0 1 300 360 A30 30 0 0 1 300 300 A30 30 0 0 0 300 240 Z" fill="#1a140e"/><circle cx="300" cy="270" r="8" fill="#1a140e"/><circle cx="300" cy="330" r="8" fill="#fffdf6"/><circle cx="300" cy="300" r="60" fill="none" stroke="#1a140e" stroke-width="3"/></g></svg>
@@ -1382,7 +1363,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
 <!-- 今日干支 -->
 <section id="today">
@@ -1761,10 +1742,164 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 </div>
 </section>
 
+<!-- 书房 -->
+<section id="shufang">
+<div class="sec-head">
+<h2 class="serif"><span class="no">其五</span>书房</h2>
+<p>古籍按分类放在这里供大家浏览。原文为公版内容，仅供文化学习，可在线阅读与下载。</p>
+</div>
+<div class="card">
+<p class="book-net-status" id="bookNetStatus" aria-live="polite">书房的书单、在线阅读与下载需要联网（读取公开书库）；八字、梅花、六爻、奇门、紫微与六爻历史记录都在本机运行，断网也能用。离线单文件里书房只能显示这个说明，联网后刷新即可浏览。</p>
+<div class="book-tools">
+<input type="search" class="book-search" id="bookSearch" placeholder="按书名或分类搜索…" aria-label="按书名或分类搜索书籍">
+<span class="book-count" id="bookCount" aria-live="polite"></span>
+<button type="button" class="copy-btn" id="bookRefresh" aria-label="重新加载书单">刷新书单</button>
+</div>
+<div class="book-cats" id="bookCats" role="group" aria-label="按分类筛选书籍"></div>
+<div id="bookList" aria-live="polite">
+<div class="book-empty"><h3 class="serif">正在打开书房…</h3><p>正在读取书库目录，稍等片刻。</p></div>
+</div>
+
+<div class="reader" id="bookReader" hidden>
+<div class="reader-head">
+<h3 class="serif" id="readerTitle">阅读</h3>
+<span class="meta" id="readerMeta" style="color:var(--ink3);font-size:13.5px"></span>
+<div class="result-actions">
+<a class="copy-btn" id="readerDownload" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="下载正在阅读的书籍文件">下载原文</a>
+<button type="button" class="copy-btn" id="readerClose" aria-label="关闭阅读">关闭</button>
+</div>
+</div>
+<div class="reader-body" id="readerBody" tabindex="0" aria-label="书籍正文"></div>
+</div>
+
+
+<div class="upload-box" id="uploadBox" hidden>
+<h4 class="serif">上架新书（仅站长）</h4>
+<p class="upload-lede">选好文件、确认书名与分类，点「上传到书库」即可，访客刷新书房就能在对应分类下看到。单文件请控制在 25MB 以内，超了请先压缩或拆卷。现代出版社的注本、译本扫描件请勿整本公开，只放古籍公版原文与自己的笔记。</p>
+<div class="upload-grid">
+<div class="field">
+<label for="ghToken">GitHub 上传钥匙（fine-grained token，仅限 mi-yu-books 仓库 Contents 读写）</label>
+<input type="password" id="ghToken" autocomplete="off" placeholder="首次上传时粘贴，之后不用再填">
+</div>
+<div class="field">
+<label for="bookFile">选择书籍文件（PDF / TXT / MD / EPUB 等）</label>
+<input type="file" id="bookFile" accept=".pdf,.txt,.md,.epub,.mobi,.azw3,.doc,.docx,.djvu">
+</div>
+<div class="field">
+<label for="bookTitle">书名（上架后显示的名字，可改）</label>
+<input type="text" id="bookTitle" maxlength="80" placeholder="选好文件后自动填入">
+</div>
+<div class="field">
+<label for="bookCategory">书籍分类</label>
+<select id="bookCategory">
+<option value="易学占卜">易学占卜</option>
+<option value="八字命理">八字命理</option>
+<option value="紫微斗数">紫微斗数</option>
+<option value="风水堪舆">风水堪舆</option>
+<option value="相术">相术</option>
+<option value="经典古籍">经典古籍</option>
+<option value="其他">其他</option>
+<option value="__custom__">自定义分类…</option>
+</select>
+</div>
+<div class="field" id="customCategoryField" hidden>
+<label for="bookCategoryCustom">自定义分类名</label>
+<input type="text" id="bookCategoryCustom" maxlength="30" placeholder="如：中医养生">
+</div>
+</div>
+<div class="token-row">
+<button type="button" class="copy-btn" id="tokenSave" aria-label="把上传钥匙保存到这台设备的浏览器">保存钥匙</button>
+<button type="button" class="copy-btn" id="tokenClear" aria-label="清除这台设备浏览器里保存的上传钥匙">清除钥匙</button>
+<span class="token-state" id="tokenState"></span>
+</div>
+<p class="form-hint" style="margin:0 0 14px">钥匙只保存在这台设备的浏览器里，上传时只发给 GitHub，不会写进页面代码，也不会传到别处。换设备或清除浏览器数据后需要重新填。</p>
+<div class="form-actions">
+<button type="button" class="btn btn-primary" id="bookUpload" aria-label="把选好的书籍上传到公开书库">上传到书库</button>
+<span class="form-hint">分类会成为书库里的文件夹，访客按分类筛选看到的就是它；同一分类下已有同名书时，会先提醒你确认是否覆盖。</span>
+</div>
+<div class="progress" id="uploadProgress" aria-hidden="true"><i id="uploadProgressBar"></i></div>
+<p class="upload-status" id="uploadStatus" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<!-- 问 AI：免登录免密钥免费版（本站后端转发）+ 自备 Key 备选 -->
+<section id="askAI" data-no-i18n>
+<div class="sec-head"><h2 class="serif"><span class="no">其六</span><span data-ask="title">问 AI · 站内自由问答</span></h2><p data-ask="intro">不用登录、不用注册、不用填密钥、不用付费，输入问题就能在站内免费问 AI，可连着追问。免费次数每天有限，额度用完时会提示第二天再来；下方备选的自备 Key 与复制跳转，普通用户不用管。</p></div>
+<div class="card ask-card">
+<p class="ask-disclaimer"><b data-ask="disclaimerTitle">先说清边界：</b><span data-ask="disclaimer">这里只作传统文化分享与娱乐参考，回答由 AI 生成、可能有误，不构成医疗、法律、投资或人生决策建议，也不保证预测准确。身体不适请就医，重大决定请咨询专业人士；未满 18 岁请不要使用本功能，先和监护人商量。</span></p>
+<div class="ask-guide">
+<h3 class="serif" data-ask="guideTitle">使用前，先看这几句</h3>
+<ol>
+<li data-ask="guide1">免费、免登录、免填密钥：不用注册账号、不用付费，输入问题点发送就能聊，也可连着追问。</li>
+<li data-ask="guide2">为什么要勾「已满 18 岁」：云端 AI 服务要求使用者成年，命理话题也更适合成年人自己判断；未满 18 岁请先和监护人商量，不要使用这一功能。</li>
+<li data-ask="guide3">每天次数有限：每人每天约 30 次；全站当天的免费额度用完就会先停下，第二天自动恢复。提示额度用完不是网站坏了，第二天再来即可。</li>
+<li data-ask="guide4">你输入的问题会发送到云端 AI 处理，所以不要在问题里写身份证号、银行卡号、密码，也不要写他人的完整生辰等隐私。</li>
+<li data-ask="guide5">带入排盘是可选的：只带脱敏后的结构（五行、十神、宫位等），不带完整四柱；发送前会先给你预览，确认了才发。</li>
+<li data-ask="guide6">回答仅供参考：只作文化分享与娱乐参考，AI 可能答错；不能代替医疗、法律、财务等专业建议，重要决定请找专业人士。</li>
+<li data-ask="guide7">下面折叠的「自备 Key」「复制跳转」只是备选，普通用户不用管，直接用上面的免费版就行。</li>
+</ol>
+</div>
+<div class="field"><label for="askQuestion" data-ask="qLabel">你的问题</label>
+<textarea id="askQuestion" maxlength="2000" rows="4" placeholder="例如：五行里木和火是什么关系？或者结合我刚排的盘，聊聊这件事的变量。" data-ask-ph="qPh"></textarea></div>
+<p class="ask-note" data-ask="qNote">问题会发送到云端 AI 处理：请不要写身份证号、银行卡号、密码，也不要写姓名、出生日期时间、出生地、电话、邮箱和他人的完整生辰等隐私；想结合盘面时，用下面的脱敏带入即可。</p>
+<label class="ask-check"><input type="checkbox" id="askUseChart"><span data-ask="chartLabel">带入当前排盘的脱敏派生结构（可选）</span></label>
+<div class="field" id="askArtWrap" hidden><label for="askArt" data-ask="artLabel">带入哪一术的盘</label><select id="askArt"></select></div>
+<p class="ask-note" data-ask="chartNote">只带五行分布、十神、卦象、宫位等派生结构，不带姓名、出生日期时间、出生地与联系方式；八字与紫微不带完整四柱和宫干支，避免反推生辰。带入时发送前会把完整内容预览给你确认。</p>
+<div class="ai-actions">
+<button type="button" class="btn btn-ghost" id="askPreviewBtn" data-ask="previewBtn">预览将发送的完整内容</button>
+<button type="button" class="btn btn-ghost" id="askClearChat" data-ask="clearChat">清空对话</button>
+</div>
+<div id="askPreviewWrap" hidden>
+<h3 class="serif" data-ask="previewLabel">发送前预览（以下就是将发送的全部内容）</h3>
+<p class="ask-note" id="askPreviewMeta"></p>
+<textarea class="ai-preview ask-preview" id="askPreview" readonly aria-label="问 AI 发送前预览"></textarea>
+<label class="ask-check"><input type="checkbox" id="askConfirm"><span data-ask="confirmLabel">我已看过预览，确认发送以上内容</span></label>
+</div>
+<label class="ask-check ask-adult"><input type="checkbox" id="askAdult"><span data-ask="adultLabel">我已满 18 岁（云端 AI 服务要求使用者成年），并已阅读上面的说明：发送的问题（及我勾选带入的脱敏排盘结构）会发到云端 AI 处理；我不会在问题里填写身份证号、银行卡号、密码、他人完整生辰等隐私。</span></label>
+<p class="ai-status" id="askStatus" aria-live="polite"></p>
+<div class="ai-actions ask-send-actions">
+<button type="button" class="btn btn-primary" id="askSend" data-ask="sendBtn">发送，站内看回答（免费）</button>
+<button type="button" class="btn btn-ghost" id="askStop" hidden data-ask="stopBtn">停止等待</button>
+</div>
+<p class="ask-note" data-ask="freeNote">免费版每天次数有限：每人每天约 30 次，全站当天额度用完会先停下、次日恢复。提示额度用完不是故障，第二天再来即可；也可以展开下方备选继续问。</p>
+<div class="ask-thread" id="askAiThread" aria-live="polite"></div>
+<details class="ask-byok" id="askByok">
+<summary data-ask="byokSummary">备选：用自己的 Gemini Key，或复制到 Gemini 网页版问（普通用户不用管）</summary>
+<div class="ask-keybox">
+<div class="field"><label for="askKey" data-ask="keyLabel">你的 Gemini API Key（自备）</label>
+<input id="askKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴你自己的 Key" data-ask-ph="keyPh"></div>
+<div class="ai-actions ask-key-actions">
+<button type="button" class="btn btn-ghost" id="askKeySave" data-ask="keySave">保存到本会话</button>
+<button type="button" class="btn btn-ghost" id="askKeyClear" data-ask="keyClear">清除 Key</button>
+<a class="btn btn-ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-ask="keyGet">去 Google AI Studio 免费获取 Key</a>
+</div>
+<p class="ask-note" data-ask="keyNote">Key 只存在这台设备的 sessionStorage 里（关闭标签页自动清除），只在本机浏览器使用，请求由你的浏览器直连 Google 官方 Gemini API，不经过本站后端。不要在共享或公共设备上使用，用完请点「清除 Key」；不要把 Key 发给任何人，包括站长。</p>
+<p class="ai-status" id="askKeyStatus" aria-live="polite"></p>
+<div class="field"><label for="askModel" data-ask="modelLabel">模型</label>
+<select id="askModel">
+<option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite（省额度，推荐）</option>
+<option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（旧账号可用时）</option>
+<option value="custom">自定义模型名…</option>
+</select></div>
+<div class="field" id="askModelCustomWrap" hidden><label for="askModelCustom" data-ask="modelCustomLabel">自定义模型名（以 AI Studio 里你账号可用的为准）</label>
+<input id="askModelCustom" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 gemini-3.5-flash-lite"></div>
+<p class="ask-note" data-ask="modelNote">用你的 Key 就用你的额度：免费层有速率与次数上限，超限时 Google 会返回错误，稍等或换模型再试。回答由 AI 生成，可能出错，请自行核对。</p>
+</div>
+<div class="ai-actions ask-byok-actions">
+<button type="button" class="btn btn-ghost" id="askSendByok" data-ask="sendByok">用我的 Key 发送</button>
+<button type="button" class="btn btn-ghost" id="askCopyPrompt" data-ask="copyBtn">复制脱敏提示词</button>
+<a class="btn btn-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener" data-ask="openGemini">打开 Gemini 网页版粘贴问</a>
+</div>
+<p class="ask-note" data-ask="fallbackNote">备选用法：先点上方「预览将发送的完整内容」并勾选确认，再用自己的 Key 发送，或复制脱敏提示词到 Gemini 网页版粘贴问；复制版会附上本站的文化边界系统要求。</p>
+</details>
+</div></section>
+
+<div class="group-head" id="advanced"><h2 class="serif">进阶区</h2><p>奇门遁甲与紫微斗数降级到这里折叠保留，功能冻结、不再加新东西；排盘口径与基准盘不变。想先上手，优先用上面的八字、每日干支、问 AI 与书房。</p></div>
 <!-- 奇门遁甲 -->
 <section id="qimen">
 <div class="sec-head">
-<h2 class="serif"><span class="no">其五</span>奇门遁甲 · 起局</h2>
+<h2 class="serif"><span class="no">进阶一</span>奇门遁甲 · 起局</h2>
 <p>奇门以时间为局：先选想问的事，心里默念着它，用此刻或自选的日期时间起局。按拆补法时家奇门转盘排盘，排出阴阳遁局数、值符值使与九宫的星、门、神和天盘地盘干，再按所问之事看用神落宫。盘面是镜子，不是判决书。</p>
 </div>
 <div class="rule-list" data-no-i18n data-rule-art="qimen"></div>
@@ -1829,7 +1964,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <!-- 紫微斗数 -->
 <section id="ziwei">
 <div class="sec-head">
-<h2 class="serif"><span class="no">其六</span>紫微斗数 · 排盘</h2>
+<h2 class="serif"><span class="no">进阶二</span>紫微斗数 · 排盘</h2>
 <p>紫微以出生年月日时安星入十二宫：命宫看性情格局，夫妻、财帛、官禄、疾厄各看一块人生。填阳历生辰与出生地，按通行安星、生年四化用通行本表排盘，排出十四主星、辅煞、长生与大限小限，再按所问之事看对应宫位。盘面是镜子，不是判决书。</p>
 </div>
 <div class="rule-list" data-no-i18n data-rule-art="ziwei"></div>
@@ -1934,90 +2069,10 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 </div>
 </section>
 
-<!-- 书房 -->
-<section id="shufang">
-<div class="sec-head">
-<h2 class="serif"><span class="no">其七</span>书房</h2>
-<p>古籍按分类放在这里供大家浏览。原文为公版内容，仅供文化学习，可在线阅读与下载。</p>
-</div>
-<div class="card">
-<p class="book-net-status" id="bookNetStatus" aria-live="polite">书房的书单、在线阅读与下载需要联网（读取公开书库）；八字、梅花、六爻、奇门、紫微与六爻历史记录都在本机运行，断网也能用。离线单文件里书房只能显示这个说明，联网后刷新即可浏览。</p>
-<div class="book-tools">
-<input type="search" class="book-search" id="bookSearch" placeholder="按书名或分类搜索…" aria-label="按书名或分类搜索书籍">
-<span class="book-count" id="bookCount" aria-live="polite"></span>
-<button type="button" class="copy-btn" id="bookRefresh" aria-label="重新加载书单">刷新书单</button>
-</div>
-<div class="book-cats" id="bookCats" role="group" aria-label="按分类筛选书籍"></div>
-<div id="bookList" aria-live="polite">
-<div class="book-empty"><h3 class="serif">正在打开书房…</h3><p>正在读取书库目录，稍等片刻。</p></div>
-</div>
-
-<div class="reader" id="bookReader" hidden>
-<div class="reader-head">
-<h3 class="serif" id="readerTitle">阅读</h3>
-<span class="meta" id="readerMeta" style="color:var(--ink3);font-size:13.5px"></span>
-<div class="result-actions">
-<a class="copy-btn" id="readerDownload" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="下载正在阅读的书籍文件">下载原文</a>
-<button type="button" class="copy-btn" id="readerClose" aria-label="关闭阅读">关闭</button>
-</div>
-</div>
-<div class="reader-body" id="readerBody" tabindex="0" aria-label="书籍正文"></div>
-</div>
-
-
-<div class="upload-box" id="uploadBox" hidden>
-<h4 class="serif">上架新书（仅站长）</h4>
-<p class="upload-lede">选好文件、确认书名与分类，点「上传到书库」即可，访客刷新书房就能在对应分类下看到。单文件请控制在 25MB 以内，超了请先压缩或拆卷。现代出版社的注本、译本扫描件请勿整本公开，只放古籍公版原文与自己的笔记。</p>
-<div class="upload-grid">
-<div class="field">
-<label for="ghToken">GitHub 上传钥匙（fine-grained token，仅限 mi-yu-books 仓库 Contents 读写）</label>
-<input type="password" id="ghToken" autocomplete="off" placeholder="首次上传时粘贴，之后不用再填">
-</div>
-<div class="field">
-<label for="bookFile">选择书籍文件（PDF / TXT / MD / EPUB 等）</label>
-<input type="file" id="bookFile" accept=".pdf,.txt,.md,.epub,.mobi,.azw3,.doc,.docx,.djvu">
-</div>
-<div class="field">
-<label for="bookTitle">书名（上架后显示的名字，可改）</label>
-<input type="text" id="bookTitle" maxlength="80" placeholder="选好文件后自动填入">
-</div>
-<div class="field">
-<label for="bookCategory">书籍分类</label>
-<select id="bookCategory">
-<option value="易学占卜">易学占卜</option>
-<option value="八字命理">八字命理</option>
-<option value="紫微斗数">紫微斗数</option>
-<option value="风水堪舆">风水堪舆</option>
-<option value="相术">相术</option>
-<option value="经典古籍">经典古籍</option>
-<option value="其他">其他</option>
-<option value="__custom__">自定义分类…</option>
-</select>
-</div>
-<div class="field" id="customCategoryField" hidden>
-<label for="bookCategoryCustom">自定义分类名</label>
-<input type="text" id="bookCategoryCustom" maxlength="30" placeholder="如：中医养生">
-</div>
-</div>
-<div class="token-row">
-<button type="button" class="copy-btn" id="tokenSave" aria-label="把上传钥匙保存到这台设备的浏览器">保存钥匙</button>
-<button type="button" class="copy-btn" id="tokenClear" aria-label="清除这台设备浏览器里保存的上传钥匙">清除钥匙</button>
-<span class="token-state" id="tokenState"></span>
-</div>
-<p class="form-hint" style="margin:0 0 14px">钥匙只保存在这台设备的浏览器里，上传时只发给 GitHub，不会写进页面代码，也不会传到别处。换设备或清除浏览器数据后需要重新填。</p>
-<div class="form-actions">
-<button type="button" class="btn btn-primary" id="bookUpload" aria-label="把选好的书籍上传到公开书库">上传到书库</button>
-<span class="form-hint">分类会成为书库里的文件夹，访客按分类筛选看到的就是它；同一分类下已有同名书时，会先提醒你确认是否覆盖。</span>
-</div>
-<div class="progress" id="uploadProgress" aria-hidden="true"><i id="uploadProgressBar"></i></div>
-<p class="upload-status" id="uploadStatus" aria-live="polite"></p>
-</div>
-</div>
-</section>
-
+<div class="group-head" id="more"><h2 class="serif">更多</h2><p>拾趣阁、国学入门、AI 深度分析（备选）、反馈与详细介绍收在这里，不占主路径。</p></div>
 <!-- 拾趣阁 -->
 <section id="fun">
-<div class="sec-head"><h2 class="serif"><span class="no">其八</span>拾趣阁</h2>
+<div class="sec-head"><h2 class="serif"><span class="no">其七</span>拾趣阁</h2>
 <p>每天来翻一翻的小角落：今日一卦、时辰罗盘、节气倒计时和五行小试炼。纯文化娱乐，同日同卡，不作预测或决策依据。</p></div>
 <div class="fun-grid">
 <div class="fun-card"><h3 class="serif">今日密语卡</h3><div id="funDaily"></div>
@@ -2033,7 +2088,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <!-- 国学入门 -->
 <section id="intro">
 <div class="sec-head">
-<h2 class="serif"><span class="no">其九</span>国学入门</h2>
+<h2 class="serif"><span class="no">其八</span>国学入门</h2>
 <p>工具之外，慢慢把道理讲清楚。先放三篇短的，点开就能读。</p>
 </div>
 <div class="articles">
@@ -2065,7 +2120,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 </section>
 
 <section id="aiPrompt" data-no-i18n>
-<div class="sec-head"><h2 class="serif"><span class="no">其十</span><span id="aiTitleText">AI 深度分析提示词生成器</span></h2><p id="aiIntroText"></p></div>
+<div class="sec-head"><h2 class="serif"><span class="no">其九</span><span id="aiTitleText">AI 深度分析（备选 · 提示词生成器）</span></h2><p id="aiIntroText"></p></div>
 <div class="card" id="aiChoices">
 <div class="field"><label for="aiArt" id="aiArtLabel"></label><select id="aiArt"></select></div>
 <div class="field"><label for="aiPersonName" id="aiPersonNameLabel"></label><input id="aiPersonName" type="text" maxlength="60" autocomplete="off"></div>
@@ -2085,81 +2140,8 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <button type="button" class="btn btn-ghost" id="aiClear"></button>
 </div></div></section>
 
-
-<!-- 问 AI：免登录免密钥免费版（本站后端转发）+ 自备 Key 备选 -->
-<section id="askAI" data-no-i18n>
-<div class="sec-head"><h2 class="serif"><span class="no">其十一</span><span data-ask="title">问 AI · 站内自由问答</span></h2><p data-ask="intro">不用登录、不用注册、不用填密钥、不用付费，输入问题就能在站内免费问 AI，可连着追问。免费次数每天有限，额度用完时会提示第二天再来；下方备选的自备 Key 与复制跳转，普通用户不用管。</p></div>
-<div class="card ask-card">
-<p class="ask-disclaimer"><b data-ask="disclaimerTitle">先说清边界：</b><span data-ask="disclaimer">这里只作传统文化分享与娱乐参考，回答由 AI 生成、可能有误，不构成医疗、法律、投资或人生决策建议，也不保证预测准确。身体不适请就医，重大决定请咨询专业人士；未满 18 岁请不要使用本功能，先和监护人商量。</span></p>
-<div class="ask-guide">
-<h3 class="serif" data-ask="guideTitle">使用前，先看这几句</h3>
-<ol>
-<li data-ask="guide1">免费、免登录、免填密钥：不用注册账号、不用付费，输入问题点发送就能聊，也可连着追问。</li>
-<li data-ask="guide2">为什么要勾「已满 18 岁」：云端 AI 服务要求使用者成年，命理话题也更适合成年人自己判断；未满 18 岁请先和监护人商量，不要使用这一功能。</li>
-<li data-ask="guide3">每天次数有限：每人每天约 30 次；全站当天的免费额度用完就会先停下，第二天自动恢复。提示额度用完不是网站坏了，第二天再来即可。</li>
-<li data-ask="guide4">你输入的问题会发送到云端 AI 处理，所以不要在问题里写身份证号、银行卡号、密码，也不要写他人的完整生辰等隐私。</li>
-<li data-ask="guide5">带入排盘是可选的：只带脱敏后的结构（五行、十神、宫位等），不带完整四柱；发送前会先给你预览，确认了才发。</li>
-<li data-ask="guide6">回答仅供参考：只作文化分享与娱乐参考，AI 可能答错；不能代替医疗、法律、财务等专业建议，重要决定请找专业人士。</li>
-<li data-ask="guide7">下面折叠的「自备 Key」「复制跳转」只是备选，普通用户不用管，直接用上面的免费版就行。</li>
-</ol>
-</div>
-<div class="field"><label for="askQuestion" data-ask="qLabel">你的问题</label>
-<textarea id="askQuestion" maxlength="2000" rows="4" placeholder="例如：五行里木和火是什么关系？或者结合我刚排的盘，聊聊这件事的变量。" data-ask-ph="qPh"></textarea></div>
-<p class="ask-note" data-ask="qNote">问题会发送到云端 AI 处理：请不要写身份证号、银行卡号、密码，也不要写姓名、出生日期时间、出生地、电话、邮箱和他人的完整生辰等隐私；想结合盘面时，用下面的脱敏带入即可。</p>
-<label class="ask-check"><input type="checkbox" id="askUseChart"><span data-ask="chartLabel">带入当前排盘的脱敏派生结构（可选）</span></label>
-<div class="field" id="askArtWrap" hidden><label for="askArt" data-ask="artLabel">带入哪一术的盘</label><select id="askArt"></select></div>
-<p class="ask-note" data-ask="chartNote">只带五行分布、十神、卦象、宫位等派生结构，不带姓名、出生日期时间、出生地与联系方式；八字与紫微不带完整四柱和宫干支，避免反推生辰。带入时发送前会把完整内容预览给你确认。</p>
-<div class="ai-actions">
-<button type="button" class="btn btn-ghost" id="askPreviewBtn" data-ask="previewBtn">预览将发送的完整内容</button>
-<button type="button" class="btn btn-ghost" id="askClearChat" data-ask="clearChat">清空对话</button>
-</div>
-<div id="askPreviewWrap" hidden>
-<h3 class="serif" data-ask="previewLabel">发送前预览（以下就是将发送的全部内容）</h3>
-<p class="ask-note" id="askPreviewMeta"></p>
-<textarea class="ai-preview ask-preview" id="askPreview" readonly aria-label="问 AI 发送前预览"></textarea>
-<label class="ask-check"><input type="checkbox" id="askConfirm"><span data-ask="confirmLabel">我已看过预览，确认发送以上内容</span></label>
-</div>
-<label class="ask-check ask-adult"><input type="checkbox" id="askAdult"><span data-ask="adultLabel">我已满 18 岁（云端 AI 服务要求使用者成年），并已阅读上面的说明：发送的问题（及我勾选带入的脱敏排盘结构）会发到云端 AI 处理；我不会在问题里填写身份证号、银行卡号、密码、他人完整生辰等隐私。</span></label>
-<p class="ai-status" id="askStatus" aria-live="polite"></p>
-<div class="ai-actions ask-send-actions">
-<button type="button" class="btn btn-primary" id="askSend" data-ask="sendBtn">发送，站内看回答（免费）</button>
-<button type="button" class="btn btn-ghost" id="askStop" hidden data-ask="stopBtn">停止等待</button>
-</div>
-<p class="ask-note" data-ask="freeNote">免费版每天次数有限：每人每天约 30 次，全站当天额度用完会先停下、次日恢复。提示额度用完不是故障，第二天再来即可；也可以展开下方备选继续问。</p>
-<div class="ask-thread" id="askAiThread" aria-live="polite"></div>
-<details class="ask-byok" id="askByok">
-<summary data-ask="byokSummary">备选：用自己的 Gemini Key，或复制到 Gemini 网页版问（普通用户不用管）</summary>
-<div class="ask-keybox">
-<div class="field"><label for="askKey" data-ask="keyLabel">你的 Gemini API Key（自备）</label>
-<input id="askKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴你自己的 Key" data-ask-ph="keyPh"></div>
-<div class="ai-actions ask-key-actions">
-<button type="button" class="btn btn-ghost" id="askKeySave" data-ask="keySave">保存到本会话</button>
-<button type="button" class="btn btn-ghost" id="askKeyClear" data-ask="keyClear">清除 Key</button>
-<a class="btn btn-ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-ask="keyGet">去 Google AI Studio 免费获取 Key</a>
-</div>
-<p class="ask-note" data-ask="keyNote">Key 只存在这台设备的 sessionStorage 里（关闭标签页自动清除），只在本机浏览器使用，请求由你的浏览器直连 Google 官方 Gemini API，不经过本站后端。不要在共享或公共设备上使用，用完请点「清除 Key」；不要把 Key 发给任何人，包括站长。</p>
-<p class="ai-status" id="askKeyStatus" aria-live="polite"></p>
-<div class="field"><label for="askModel" data-ask="modelLabel">模型</label>
-<select id="askModel">
-<option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite（省额度，推荐）</option>
-<option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（旧账号可用时）</option>
-<option value="custom">自定义模型名…</option>
-</select></div>
-<div class="field" id="askModelCustomWrap" hidden><label for="askModelCustom" data-ask="modelCustomLabel">自定义模型名（以 AI Studio 里你账号可用的为准）</label>
-<input id="askModelCustom" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 gemini-3.5-flash-lite"></div>
-<p class="ask-note" data-ask="modelNote">用你的 Key 就用你的额度：免费层有速率与次数上限，超限时 Google 会返回错误，稍等或换模型再试。回答由 AI 生成，可能出错，请自行核对。</p>
-</div>
-<div class="ai-actions ask-byok-actions">
-<button type="button" class="btn btn-ghost" id="askSendByok" data-ask="sendByok">用我的 Key 发送</button>
-<button type="button" class="btn btn-ghost" id="askCopyPrompt" data-ask="copyBtn">复制脱敏提示词</button>
-<a class="btn btn-ghost" href="https://gemini.google.com/" target="_blank" rel="noopener" data-ask="openGemini">打开 Gemini 网页版粘贴问</a>
-</div>
-<p class="ask-note" data-ask="fallbackNote">备选用法：先点上方「预览将发送的完整内容」并勾选确认，再用自己的 Key 发送，或复制脱敏提示词到 Gemini 网页版粘贴问；复制版会附上本站的文化边界系统要求。</p>
-</details>
-</div></section>
-
 <section id="feedback" data-no-i18n>
-<div class="sec-head"><h2 class="serif"><span class="no">其十二</span><span id="fbTitleText">反馈</span></h2><p id="fbIntroText"></p></div>
+<div class="sec-head"><h2 class="serif"><span class="no">其十</span><span id="fbTitleText">反馈</span></h2><p id="fbIntroText"></p></div>
 <div class="card">
 <div class="field"><label for="fbType" id="fbTypeLabel"></label><select id="fbType"></select></div>
 <div class="field"><label for="fbMessage" id="fbMsgLabel"></label><textarea id="fbMessage" maxlength="1500"></textarea></div>
@@ -2167,17 +2149,16 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <div class="ai-actions"><button type="button" class="btn btn-primary" id="fbMail"></button><button type="button" class="btn btn-ghost" id="fbCopy"></button></div>
 </div></section>
 
-
 <!-- 详细介绍 -->
 <section id="about">
 <div class="sec-head">
-<h2 class="serif"><span class="no">其十三</span>详细介绍</h2>
-<p>密语是一个免费的国学学习小站：把八字、梅花易数、六爻纳甲、奇门遁甲、紫微斗数五套老工具做成谁都能上手的网页排盘，再配书房、国学入门、拾趣阁和站内「问 AI」自由问答。这一页讲清每个板块适合做什么、要填什么、按什么口径排、边界在哪。版本变化看 <a href="#changelog">更新日志</a>。</p>
+<h2 class="serif"><span class="no">其十一</span>详细介绍与更新日志</h2>
+<p>密语是一个免费的国学学习小站：把八字、梅花易数、六爻纳甲、奇门遁甲、紫微斗数五套老工具做成谁都能上手的网页排盘，核心是八字排盘、每日干支、站内「问 AI」与书房；梅花、六爻简化保留，奇门、紫微在进阶区。这一页讲清每个板块适合做什么、要填什么、按什么口径排、边界在哪。版本变化在本文底部折叠的更新日志里。</p>
 </div>
 <div class="dc-rows">
 <div class="dc-row"><h3 class="serif">这是什么</h3><div><p>讲文化、学方法、陪你多认识自己一点。排盘按页面标明的规则在你的浏览器里计算，白话解读紧跟专业术语，规则清单写明已支持与未支持的部分，不装神秘。</p></div></div>
-<div class="dc-row"><h3 class="serif">这不是什么</h3><div><p>不收费算命，不卖改运产品。「问 AI」默认是免登录、免填密钥的免费版，问题经本站后端转发给 AI 模型处理，回答由 AI 生成、可能有误；也保留访客自备 Gemini API Key 的备选。本站不做收费代问。解读含简化与不同流派口径，结果可能不准确，不能证明预测准确；不要拿它做医疗、投资、法律、心理或人生重大决定，重要的事请咨询专业人士并相信自己的判断。</p></div></div>
-<div class="dc-row"><h3 class="serif">怎么开始</h3><div><p>首页按意图分四路：<b>问一件事</b>去梅花、六爻、奇门；<b>看自己</b>去八字、紫微；<b>看今天</b>看今日干支与今日密语卡；<b>学国学</b>读书房与国学入门。生辰档案填一次，八字与紫微共用；为他人排盘用临时模式，退出即清、不覆盖本人档案。</p></div></div>
+<div class="dc-row"><h3 class="serif">这不是什么</h3><div><p>不收费算命，不卖改运产品。「问 AI」默认是免登录、免填密钥的免费版，问题经本站后端转发给 AI 模型处理，回答由 AI 生成、可能有误；自备 Key 只是折叠备选，普通用户不用管。本站不做收费代问；解读可能不准确，不要据此做重大决定。</p></div></div>
+<div class="dc-row"><h3 class="serif">怎么开始</h3><div><p>首页三步：<b>排盘看自己</b>（八字或今日干支）→ <b>就盘问事</b>（连着问，或问 AI 免登录免密钥免费）→ <b>读书学方法</b>（书房、国学入门）。奇门、紫微在进阶区，拾趣阁等在「更多」。生辰档案填一次，八字与紫微共用；为他人排盘用临时模式，退出即清、不覆盖本人档案。</p></div></div>
 <div class="dc-row"><h3 class="serif">适合谁用</h3><div><p>对国学文化好奇、想学排盘方法的新手；心里有一件具体小事、想换个角度想想的人；想把老祖宗的工具当文化来读的人。不适合：想求一个确定答案、拿结果代替医疗、投资、法律或心理决定，或想窥探别人隐私的人——这些本站帮不上，也请不要这样用。</p></div></div>
 <div class="dc-row"><h3 class="serif">使用前准备与避坑</h3><div><ul class="dc-list">
 <li><b>一事一占</b>：一卦只问一件事，问题越具体越好（「这份工作接下来顺不顺」好过「我命好不好」），摇卦、起卦中途不要换问题。</li>
@@ -2233,16 +2214,18 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <li>提示词只有你主动复制到外部服务时才会离开本页，复制前请看一遍预览，删去不想外发的内容。</li>
 <li>「问 AI」是你主动发送时才联网：免费版发送前须确认已满 18 岁并阅读隐私告知，问题（及你勾选带入的脱敏派生结构）会发到本站后端并转发给 AI 模型处理；带入排盘时先预览完整内容并勾选确认。备选自备 Key 则由浏览器直连 Google Gemini，Key 只存 sessionStorage。敏感问题本地拦截不发送；对话只留在当前页面内存，刷新即清。请勿在问题里填写姓名、生辰、联系方式等个人信息。</li>
 </ul>
-</section>
+<details class="dc-log-wrap" id="changelog"><summary>更新日志（每个版本改了什么）</summary><p class="dc-note">按时间倒序，日期为发布日期。排盘口径以各板块规则清单为准。</p><ol class="dc-log">
+<li class="dc-ver dc-ver-now"><div class="dc-ver-head"><span class="dc-badge">v31</span><time datetime="2026-12-14">2026-12-14</time><h3 class="serif">核心瘦身：八字、每日干支、问 AI、书房</h3></div>
+<ul>
+<li class="dc-why">为什么改：入口太多、新手不知道先点哪，详细介绍与更新日志还占一级入口。按全方位评审做删减：核心强化，弱入口合并降级。</li>
+<li>首页瘦身为三步引导（排盘看自己 → 就盘问事 → 读书学方法），核心入口只留八字、每日干支、问 AI、书房；梅花、六爻简化保留。</li>
+<li>奇门遁甲、紫微斗数降级到「进阶区」折叠板块并冻结新功能；拾趣阁、国学入门、AI 深度分析、反馈收进「更多」。</li>
+<li>更新日志并入详细介绍底部折叠区，不再占一级入口；重复的 AI 入口合并到「问 AI」（免登录、免填密钥、免费，满 18 岁可用），自备 Key 旧文案只留折叠备选。</li>
+<li>结果页新增「生成脱敏分享卡片」：一键生成不含姓名、生辰、地点的分享图；全站文案与免责口径统一，冗余动画与未用样式清理。</li>
+<li>五术排盘算法与基准盘不变；六爻仍只允许手动填爻。</li>
+</ul></li>
 
-<!-- 更新日志 -->
-<section id="changelog">
-<div class="sec-head">
-<h2 class="serif"><span class="no">其十四</span>更新日志</h2>
-<p>每个版本改了什么、为什么改，按时间倒序，日期为发布日期。功能怎么用看 <a href="#about">详细介绍</a>；排盘口径以各板块规则清单为准。</p>
-</div>
-<ol class="dc-log">
-<li class="dc-ver dc-ver-now"><div class="dc-ver-head"><span class="dc-badge">v30</span><time datetime="2026-12-14">2026-12-14</time><h3 class="serif">免登录免密钥免费问 AI 上线</h3></div>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v30</span><time datetime="2026-12-14">2026-12-14</time><h3 class="serif">免登录免密钥免费问 AI 上线</h3></div>
 <ul>
 <li class="dc-why">为什么改：v29 要访客自备 Gemini Key，申请密钥门槛太高；本站后端已部署上线，改成打开即聊。</li>
 <li>「问 AI」默认走本站后端免费版：不登录、不填任何密钥即可站内自由问答、可追问；有每日额度与限流，限流或额度用完时展示后端返回的友好提示。</li>
@@ -2325,7 +2308,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <li class="dc-why">为什么改：先把八字、梅花、六爻等核心排盘做出来，验证真太阳时等口径。</li>
 <li>八字排盘（出生地经度真太阳时校正）、梅花起卦、每日干支与今日宜忌、就盘问事、六爻纳甲装卦与历史记录、结果保存为图片、本机表单记忆。</li>
 </ul></li>
-</ol>
+</ol></details>
 </section>
 
 <!-- ============================================================
@@ -2358,13 +2341,12 @@ window.MIYU_SPONSORS = [
 <div class="frow">
 <span class="seal">密</span>
 <b class="serif" id="footBrand" style="letter-spacing:.08em">密语</b>
-<span>综合学习助手 · v30</span>
+<span>综合学习助手 · v31</span>
 <span>八字 · 梅花易数 · 六爻纳甲 · 奇门遁甲 · 紫微斗数 · 书房 · 国学文化分享</span>
-<a class="foot-quiet-link" href="#about">详细介绍</a><a class="foot-quiet-link" href="#changelog">更新日志</a><button type="button" class="edit-btn foot-quiet" id="gateReview">注意事项</button><button type="button" class="edit-btn edit-open foot-quiet" data-no-i18n data-v28-i18n>站长入口</button><a class="foot-quiet-link" data-no-i18n data-v28-i18n href="https://github.com/ziyouhuang852-max/mi-yu-books" target="_blank" rel="noopener">书库</a>
+<a class="foot-quiet-link" href="#about">详细介绍与更新日志</a><button type="button" class="edit-btn foot-quiet" id="gateReview">注意事项</button><button type="button" class="edit-btn edit-open foot-quiet" data-no-i18n data-v28-i18n>站长入口</button><a class="foot-quiet-link" data-no-i18n data-v28-i18n href="https://github.com/ziyouhuang852-max/mi-yu-books" target="_blank" rel="noopener">书库</a>
 </div>
 <p class="creator-line"><span>创作者：<b>Ryan M</b></span><span class="creator-sep" aria-hidden="true">·</span><span>可通过分享链接在自己的 Muse 中打开使用</span></p>
-<p>本站为免费小站，只讲文化、不收费算命、不卖改运产品。排盘、起卦与提示词生成均在浏览器本地完成，生辰与排盘不随页面请求上传；表单与六爻历史只存这台设备，可清除。书房滚到附近时，浏览器会向 GitHub 请求公开书库目录，阅读或下载时请求对应文件；这些请求不带生辰或排盘，但 GitHub 会看到通常的网络请求信息。反馈只在你确认后由邮件应用发送；提示词只有你主动复制到外部服务时才会离开本页。「问 AI」是你主动发送时才联网：免费版问题与你勾选带入的脱敏结构会经本站后端转发给 AI 模型处理（发送前须确认已满 18 岁并阅读隐私告知）；备选自备 Key 则由浏览器直连 Google Gemini，Key 只存本机 sessionStorage。</p>
-<p>排盘与「问 AI」免费版都不需要账号或密钥；「问 AI」备选可用自备 Gemini API Key，或复制脱敏提示词去 Gemini 网页版。页面已载入后，断网时除书房、问 AI、邮件发送和外部链接外都可使用。</p>
+<p>本站为免费小站，只讲文化、不收费算命、不卖改运产品。排盘、起卦与提示词生成均在浏览器本地完成，生辰不上传，表单与六爻历史只存这台设备、可清除；书房联网向 GitHub 请求公开书库，请求不带生辰。「问 AI」免登录、免填密钥、免费（满 18 岁可用）：你主动发送时，问题与你勾选带入的脱敏结构经本站后端转发给 AI 模型处理；自备 Key 只是折叠备选，普通用户不用管。反馈只在你确认后由邮件应用发送；提示词只有你主动复制到外部服务时才会离开本页。页面载入后断网时，除书房、问 AI 与外部链接外都可使用。</p>
 <p>规则依据与不确定处：八字按交节表定年月、真太阳时可关，格局为月令取格并标透藏、旺衰为多因素评分（月令旺相休囚死、通根、合冲刑害保守修正、调候）；六爻纳甲装卦为通行规则，旺相休囚死以月建五行为准，三合成局按卦例严口径判定，旺衰总评为简化评分；梅花为时间/数字起卦与体用生克；奇门为时家拆补转盘、中五寄坤二，评分为简化，起局时间按设备时区、无起局地时区选择；城市经度为中心约数（0.25°≈1 分钟真太阳时），不保证分钟级准确；紫微为通行安星＋通行本四化，杂曜与运限为通行三合口径，各派取法不同。程序只能保证按所标规则计算，不能证明预测准确。</p>
 <p class="fine">内容为传统文化娱乐与自我参考，不构成医疗、投资、法律或心理方面的建议；重要决定请咨询专业人士，也请相信自己的判断。</p>
 </div>
@@ -2441,7 +2423,7 @@ window.MIYU_SPONSORS = [
 /* 密语 v9 收缩式手风琴：只移动原 DOM 节点，不重建表单/结果，不改算法与本地数据。 */
 (function(){
 "use strict";
-var IDS=["bazi","meihua","liuyao","qimen","ziwei","shufang","fun","intro","aiPrompt","askAI","feedback","about","changelog"], items={};
+var IDS=["bazi","meihua","liuyao","shufang","askAI","qimen","ziwei","fun","intro","aiPrompt","feedback","about"], items={};
 function setOpen(id,open){
  var it=items[id]; if(!it)return;
  it.section.classList.toggle("is-open",open);
@@ -8331,10 +8313,12 @@ Object.assign(DICTS["zh-Hant"],{"0个正面（字）、3个反面（背）": "0�
 /* v28d-i18n：六爻大白话/详细介绍补强/更新日志原因繁体词条 */
 Object.assign(DICTS["zh-Hant"],{"心里想着要问的那件事，一件事摇一卦，摇的过程中不要换问题。没有三枚也没关系：用一枚硬币连抛三次，看三次的正反面，加起来就当作一次的结果；六次就是每三下记一爻、一共抛十八下。": "心裡想著要問的那件事，一件事搖一卦，搖的過程中不要換問題。沒有三枚也沒關係：用一枚硬幣連拋三次，看三次的正反面，加起來就當作一次的結果；六次就是每三下記一爻、一共拋十八下。", "先认正反面，六次用同一个标准。": "先認正反面，六次用同一個標準。", "带数字的那一面算": "帶數字的那一面算", "，国徽或花朵图案的那一面算": "，國徽或花朵圖案的那一面算", "。如果你的硬币两面都没有数字，摇之前先定好哪一面算正面，六次都不要换。": "。如果你的硬幣兩面都沒有數字，搖之前先定好哪一面算正面，六次都不要換。", "数一数几个正面、几个反面，对照下面四种结果选，这就是一爻，不用自己算分。把结果填进「第1次 · 初爻」——它是卦最底下的一行。": "數一數幾個正面、幾個反面，對照下面四種結果選，這就是一爻，不用自己算分。把結果填進「第1次 · 初爻」——它是卦最底下的一行。", "，依次填第2次到第6次。卦由下往上记：第1次填最底下的初爻，第6次填最上面的上爻，不要填反（看下面箭头图）。": "，依次填第2次到第6次。卦由下往上記：第1次填最底下的初爻，第6次填最上面的上爻，不要填反（看下面箭頭圖）。", "掉地上没看清，这一次作废重摇。": "掉地上沒看清，這一次作廢重搖。", "硬币滚走、掉地上或没看清朝上哪面，只重摇这一次，前面已经记下的不要改；也不要因为不喜欢结果就重摇。": "硬幣滾走、掉地上或沒看清朝上哪面，只重搖這一次，前面已經記下的不要改；也不要因為不喜歡結果就重搖。", "由下往上填": "由下往上填", "最底下一行，先填这里": "最底下一行，先填這裡", "爻位顺序：第1次填最底下的初爻，往上依次是二爻、三爻、四爻、五爻，第6次填最上面的上爻": "爻位順序：第1次填最底下的初爻，往上依次是二爻、三爻、四爻、五爻，第6次填最上面的上爻", "3个正面": "3個正面", "老阴（6）· 动爻，阴爻会变": "老陰（6）· 動爻，陰爻會變", "少阳（7）· 静爻，阳爻不变": "少陽（7）· 靜爻，陽爻不變", "少阴（8）· 静爻，阴爻不变": "少陰（8）· 靜爻，陰爻不變", "3个反面": "3個反面", "老阳（9）· 动爻，阳爻会变": "老陽（9）· 動爻，陽爻會變", "为什么这么分：正面（字面）记 2 分、反面（背面）记 3 分，三枚加起来是 6、7、8、9。6 和 9 叫「老」，是动爻，代表变化——这一爻会变成相反的爻，卦也跟着变出变卦；7 和 8 叫「少」，是静爻，相对稳定、不变。所以 3 个正面是老阴、3 个反面是老阳，别按直觉记反；填的时候直接对上面的组合选，不用自己算分。": "為什麼這麼分：正面（字面）記 2 分、反面（背面）記 3 分，三枚加起來是 6、7、8、9。6 和 9 叫「老」，是動爻，代表變化——這一爻會變成相反的爻，卦也跟著變出變卦；7 和 8 叫「少」，是靜爻，相對穩定、不變。所以 3 個正面是老陰、3 個反面是老陽，別按直覺記反；填的時候直接對上面的組合選，不用自己算分。", "3个正面（老阴·动）": "3個正面（老陰·動）", "2正1反（少阳）": "2正1反（少陽）", "1正2反（少阴）": "1正2反（少陰）", "3个反面（老阳·动）": "3個反面（老陽·動）", "第2次 · 二爻（从下数第2行）": "第2次 · 二爻（從下數第2行）", "第3次 · 三爻（从下数第3行）": "第3次 · 三爻（從下數第3行）", "第4次 · 四爻（从下数第4行）": "第4次 · 四爻（從下數第4行）", "第5次 · 五爻（从下数第5行）": "第5次 · 五爻（從下數第5行）", "适合谁用": "適合誰用", "对国学文化好奇、想学排盘方法的新手；心里有一件具体小事、想换个角度想想的人；想把老祖宗的工具当文化来读的人。不适合：想求一个确定答案、拿结果代替医疗、投资、法律或心理决定，或想窥探别人隐私的人——这些本站帮不上，也请不要这样用。": "對國學文化好奇、想學排盤方法的新手；心裡有一件具體小事、想換個角度想想的人；想把老祖宗的工具當文化來讀的人。不適合：想求一個確定答案、拿結果代替醫療、投資、法律或心理決定，或想窺探別人隱私的人——這些本站幫不上，也請不要這樣用。", "使用前准备与避坑": "使用前準備與避坑", "：一卦只问一件事，问题越具体越好（「这份工作接下来顺不顺」好过「我命好不好」），摇卦、起卦中途不要换问题。": "：一卦只問一件事，問題越具體越好（「這份工作接下來順不順」好過「我命好不好」），搖卦、起卦中途不要換問題。", "短期不反复重测": "短期不反覆重測", "：同一件事短期内别反复摇、反复起卦求想要的答案；情况真的变了，或过了些日子，再问。": "：同一件事短期內別反覆搖、反覆起卦求想要的答案；情況真的變了，或過了些日子，再問。", "不代问无关他人隐私": "不代問無關他人隱私", "：不要拿别人的生辰或私事来问；为家人朋友排盘先征得对方同意，生辰是隐私，用临时他人模式、用完即清。": "：不要拿別人的生辰或私事來問；為家人朋友排盤先徵得對方同意，生辰是隱私，用臨時他人模式、用完即清。", "先定标准再动手": "先定標準再動手", "：六爻先认准硬币正反面（数字面为正面），六次统一；生辰尽量核对到时辰，出生地填实际出生城市。": "：六爻先認準硬幣正反面（數字面為正面），六次統一；生辰盡量核對到時辰，出生地填實際出生城市。", "结果只作参考": "結果只作參考", "：解读含简化口径，可能不准确；重要决定结合现实、咨询专业人士。": "：解讀含簡化口徑，可能不準確；重要決定結合現實、諮詢專業人士。", "术语速查（看不懂先查这里）": "術語速查（看不懂先查這裡）", "——八字里出生日的天干，代表你自己这张盘的主角。": "——八字裡出生日的天干，代表你自己這張盤的主角。", "——六爻、奇门里代表所问之事的那一爻或那一宫，看它旺不旺、受不受克。": "——六爻、奇門裡代表所問之事的那一爻或那一宮，看它旺不旺、受不受克。", "动爻 / 静爻": "動爻 / 靜爻", "——六爻里会变的爻叫动爻（老阴 6、老阳 9），不变的叫静爻（少阳 7、少阴 8）。": "——六爻裡會變的爻叫動爻（老陰 6、老陽 9），不變的叫靜爻（少陽 7、少陰 8）。", "世爻 / 应爻": "世爻 / 應爻", "——世爻代表自己，应爻代表对方或所问之事，看两边生克关系。": "——世爻代表自己，應爻代表對方或所問之事，看兩邊生克關係。", "体卦 / 用卦": "體卦 / 用卦", "——梅花里体卦代表你，用卦代表所问之事，看生克定顺逆。": "——梅花裡體卦代表你，用卦代表所問之事，看生克定順逆。", "——奇门这一局的「领队」星与门，落哪宫哪宫是局势焦点。": "——奇門這一局的「領隊」星與門，落哪宮哪宮是局勢焦點。", "命宫 / 四化": "命宮 / 四化", "——紫微里命宫是人生主轴所在宫；四化是禄、权、科、忌四种变化标记。": "——紫微裡命宮是人生主軸所在宮；四化是祿、權、科、忌四種變化標記。", "真太阳时": "真太陽時", "——按出生地经度把钟表时间校正成当地太阳时间，时辰交界附近会影响时柱。": "——按出生地經度把鐘錶時間校正成當地太陽時間，時辰交界附近會影響時柱。", "第一次看结果，建议这个顺序：先看本盘要点，遇到生词查上面的术语速查，再看排盘依据，最后展开「为何这样排」核对口径。": "第一次看結果，建議這個順序：先看本盤要點，遇到生詞查上面的術語速查，再看排盤依據，最後展開「為何這樣排」核對口徑。", "每个版本改了什么、为什么改，按时间倒序，日期为发布日期。功能怎么用看": "每個版本改了什麼、為什麼改，按時間倒序，日期為發布日期。功能怎麼用看", "六爻大白话与详细介绍补强": "六爻大白話與詳細介紹補強", "为什么改：Gemini 网页版评审指出，新手会卡在硬币正反面没有固定标准、爻位上下顺序容易填反、没有三枚硬币怎么办、手动选项还要自己算分，详细介绍也缺适用人群与避坑；按评审逐条补齐，算法与正反记分口径不动。": "為什麼改：Gemini 網頁版評審指出，新手會卡在硬幣正反面沒有固定標準、爻位上下順序容易填反、沒有三枚硬幣怎麼辦、手動選項還要自己算分，詳細介紹也缺適用人群與避坑；按評審逐條補齊，算法與正反記分口徑不動。", "六爻大白话给固定标准：带数字面算正面（字）、国徽花朵面算反面（背），六次统一；没三枚硬币可用一枚连抛三次代替一次，掉地上没看清本次作废重摇。": "六爻大白話給固定標準：帶數字面算正面（字）、國徽花朵面算反面（背），六次統一；沒三枚硬幣可用一枚連拋三次代替一次，掉地上沒看清本次作廢重搖。", "爻位加箭头图：第 1 次填最底下初爻，往上到第 6 次填最上面上爻；手动选项直接写组合（3个正面／2正1反／1正2反／3个反面），不用心算，并讲清老是动爻、少是静爻。": "爻位加箭頭圖：第 1 次填最底下初爻，往上到第 6 次填最上面上爻；手動選項直接寫組合（3個正面／2正1反／1正2反／3個反面），不用心算，並講清老是動爻、少是靜爻。", "详细介绍补适用人群、使用前准备与避坑（一事一占、短期不反复重测、不代问无关他人隐私）和术语速查；更新日志每条补发布日期与改动原因。": "詳細介紹補適用人群、使用前準備與避坑（一事一占、短期不反覆重測、不代問無關他人隱私）和術語速查；更新日誌每條補發布日期與改動原因。", "为什么改：访客不知道五术怎么选、每个版本改了什么；六爻改为只允许手动输入，不用机械摇卦代替本人起卦。": "為什麼改：訪客不知道五術怎麼選、每個版本改了什麼；六爻改為只允許手動輸入，不用機械搖卦代替本人起卦。", "为什么改：真机回归发现深色按钮看不清、底部栏遮挡等问题，生辰还要重复填、AI 深挖有隐私顾虑，所以做主链路收敛。": "為什麼改：真機回歸發現深色按鈕看不清、底部欄遮擋等問題，生辰還要重複填、AI 深挖有隱私顧慮，所以做主鏈路收斂。", "为什么改：新手进站不知道先点哪，按意图重排入口，站长面移出访客路径。": "為什麼改：新手進站不知道先點哪，按意圖重排入口，站長面移出訪客路徑。", "为什么改：全站视觉风格不统一，按宣纸墨字定版，并补触控目标与深色对比度。": "為什麼改：全站視覺風格不統一，按宣紙墨字定版，並補觸控目標與深色對比度。", "为什么改：学习补强，常见问题与速查放进站内，减少新手到处查资料。": "為什麼改：學習補強，常見問題與速查放進站內，減少新手到處查資料。", "为什么改：排盘口径严谨化，与通行规则和卦例对齐，只求排得对、不承诺预测准确。": "為什麼改：排盤口徑嚴謹化，與通行規則和卦例對齊，只求排得對、不承諾預測準確。", "为什么改：作为公开版基线发布，后续版本在此之上迭代。": "為什麼改：作為公開版基線發布，後續版本在此之上迭代。", "为什么改：八字解读太术语化，改成白话紧跟术语；书房让古籍能在站内读，奇门与紫微补齐五术。": "為什麼改：八字解讀太術語化，改成白話緊跟術語；書房讓古籍能在站內讀，奇門與紫微補齊五術。", "为什么改：先把八字、梅花、六爻等核心排盘做出来，验证真太阳时等口径。": "為什麼改：先把八字、梅花、六爻等核心排盤做出來，驗證真太陽時等口徑。", "综合学习助手 · v28d": "綜合學習助手 · v28d"});
 /* v29-i18n：问 AI 详细介绍/更新日志/页脚繁体词条 */
-Object.assign(DICTS["zh-Hant"],{"问 AI · 站内自由问答":"問 AI · 站內自由問答","综合学习助手 · v30":"綜合學習助手 · v30","再配书房、国学入门、拾趣阁和站内「问 AI」自由问答。":"再配書房、國學入門、拾趣閣和站內「問 AI」自由問答。","不收费算命，不卖改运产品。「问 AI」用的是访客自备的 Gemini API Key 直连 Google，本站不提供站长 Key、不做收费代问。解读含简化与不同流派口径，结果可能不准确，不能证明预测准确；不要拿它做医疗、投资、法律、心理或人生重大决定，重要的事请咨询专业人士并相信自己的判断。":"不收費算命，不賣改運產品。「問 AI」用的是訪客自備的 Gemini API Key 直連 Google，本站不提供站長 Key、不做收費代問。解讀含簡化與不同流派口徑，結果可能不準確，不能證明預測準確；不要拿它做醫療、投資、法律、心理或人生重大決定，重要的事請諮詢專業人士並相信自己的判斷。","在站内直接输入问题、站内显示 Gemini 回答，不跳转。用你自备的 Gemini API Key：Key 只存本机 sessionStorage（关标签页即清）、可一键清除，浏览器直连 Google 官方 API，不经过本站；本站不写入、不使用任何站长 Key，请勿在共享设备上使用。可选带入当前排盘的脱敏派生结构（五行分布、十神、卦象、宫位等），发送前预览完整内容并勾选确认，不带姓名、出生日期时间、出生地与联系方式。常驻免责：传统文化分享与娱乐参考，不构成医疗、法律、投资或人生决策建议，不保证预测准确；敏感问题会被本地拦截并转介专业人士。没有 Key 时可复制脱敏提示词跳转 Gemini 网页版。站长后端代理只预留接口契约与功能开关、默认关闭，未确认付费层、18 岁以上门槛与预算上限不会启用。":"在站內直接輸入問題、站內顯示 Gemini 回答，不跳轉。用你自備的 Gemini API Key：Key 只存本機 sessionStorage（關標籤頁即清）、可一鍵清除，瀏覽器直連 Google 官方 API，不經過本站；本站不寫入、不使用任何站長 Key，請勿在共享設備上使用。可選帶入目前排盤的脫敏派生結構（五行分佈、十神、卦象、宮位等），發送前預覽完整內容並勾選確認，不帶姓名、出生日期時間、出生地與聯絡方式。常駐免責：傳統文化分享與娛樂參考，不構成醫療、法律、投資或人生決策建議，不保證預測準確；敏感問題會被本地攔截並轉介專業人士。沒有 Key 時可複製脫敏提示詞跳轉 Gemini 網頁版。站長後端代理只預留介面契約與功能開關、預設關閉，未確認付費層、18 歲以上門檻與預算上限不會啟用。","把盘面整理成一份结构化提示词，自己拿去问外部 AI 做深挖。默认脱敏版：只带五行、十神、宫位等派生结构，不带姓名、具体问题、出生日期时间、地点与完整四柱；生成前可预览，完整版需二次确认。想在站内直接问，用上面的「问 AI」。":"把盤面整理成一份結構化提示詞，自己拿去問外部 AI 做深挖。預設脫敏版：只帶五行、十神、宮位等派生結構，不帶姓名、具體問題、出生日期時間、地點與完整四柱；生成前可預覽，完整版需二次確認。想在站內直接問，用上面的「問 AI」。","「问 AI」是你主动发送时才联网：问题（及你勾选带入的脱敏派生结构）由浏览器直连 Google Gemini，Key 只存 sessionStorage、不经过本站；发送前有完整预览与确认，敏感问题本地拦截不发送。对话只留在当前页面内存，刷新即清。":"「問 AI」是你主動發送時才聯網：問題（及你勾選帶入的脫敏派生結構）由瀏覽器直連 Google Gemini，Key 只存 sessionStorage、不經過本站；發送前有完整預覽與確認，敏感問題本地攔截不發送。對話只留在目前頁面記憶體，重新整理即清。","站内「问 AI」自由问答（自备 Key）":"站內「問 AI」自由問答（自備 Key）","为什么改：访客想在密语站内直接自由问答、不跳转。网页版 Gemini 不能嵌入第三方网页，站长 Key 放前端会被盗用、用免费层代理开放也有额度与合规风险，所以采用用户自备 Key、浏览器直连官方 API 的方式。":"為什麼改：訪客想在密語站內直接自由問答、不跳轉。網頁版 Gemini 不能嵌入第三方網頁，站長 Key 放前端會被盜用、用免費層代理開放也有額度與合規風險，所以採用用戶自備 Key、瀏覽器直連官方 API 的方式。","新增「问 AI」板块：输入问题、站内显示 Gemini 回答，可连着追问；Key 只存 sessionStorage 并提供清除按钮，界面明示只在本机、勿在共享设备使用；本站不写入、不使用任何站长 Key。":"新增「問 AI」板塊：輸入問題、站內顯示 Gemini 回答，可連著追問；Key 只存 sessionStorage 並提供清除按鈕，介面明示只在本機、勿在共享設備使用；本站不寫入、不使用任何站長 Key。","可选带入当前排盘的脱敏派生结构（五行分布、十神、卦象、宫位等），发送前预览完整内容并勾选确认；不带姓名、出生日期时间、出生地与联系方式，八字与紫微不带完整四柱和宫干支。":"可選帶入目前排盤的脫敏派生結構（五行分佈、十神、卦象、宮位等），發送前預覽完整內容並勾選確認；不帶姓名、出生日期時間、出生地與聯絡方式，八字與紫微不帶完整四柱和宮干支。","常驻免责声明：传统文化分享与娱乐参考，不构成医疗、法律、投资或人生决策建议，不保证预测准确。系统提示词要求文化视角与概率性表达、拒绝诊断处方和具体投资指令、自伤问题给求助建议、未成年与重大决策引导与监护人或专业人士商量、不索要敏感个人信息、不用收费算命话术；敏感问题先在本地拦截并转介，不发送。":"常駐免責聲明：傳統文化分享與娛樂參考，不構成醫療、法律、投資或人生決策建議，不保證預測準確。系統提示詞要求文化視角與概率性表達、拒絕診斷處方和具體投資指令、自傷問題給求助建議、未成年與重大決策引導與監護人或專業人士商量、不索要敏感個人資訊、不用收費算命話術；敏感問題先在本地攔截並轉介，不發送。","没有 Key 时保留降级：复制脱敏提示词并跳转 Gemini 网页版粘贴问。后端代理只预留接口契约与功能开关、默认关闭，未经确认付费层、18 岁以上门槛与预算上限不得启用。":"沒有 Key 時保留降級：複製脫敏提示詞並跳轉 Gemini 網頁版貼上問。後端代理只預留介面契約與功能開關、預設關閉，未經確認付費層、18 歲以上門檻與預算上限不得啟用。","五术算法不变；六爻仍只允许手动输入，不恢复任何自动摇卦。":"五術算法不變；六爻仍只允許手動輸入，不恢復任何自動搖卦。"});
+Object.assign(DICTS["zh-Hant"],{"问 AI · 站内自由问答":"問 AI · 站內自由問答","综合学习助手 · v31":"綜合學習助手 · v31","再配书房、国学入门、拾趣阁和站内「问 AI」自由问答。":"再配書房、國學入門、拾趣閣和站內「問 AI」自由問答。","不收费算命，不卖改运产品。「问 AI」用的是访客自备的 Gemini API Key 直连 Google，本站不提供站长 Key、不做收费代问。解读含简化与不同流派口径，结果可能不准确，不能证明预测准确；不要拿它做医疗、投资、法律、心理或人生重大决定，重要的事请咨询专业人士并相信自己的判断。":"不收費算命，不賣改運產品。「問 AI」用的是訪客自備的 Gemini API Key 直連 Google，本站不提供站長 Key、不做收費代問。解讀含簡化與不同流派口徑，結果可能不準確，不能證明預測準確；不要拿它做醫療、投資、法律、心理或人生重大決定，重要的事請諮詢專業人士並相信自己的判斷。","在站内直接输入问题、站内显示 Gemini 回答，不跳转。用你自备的 Gemini API Key：Key 只存本机 sessionStorage（关标签页即清）、可一键清除，浏览器直连 Google 官方 API，不经过本站；本站不写入、不使用任何站长 Key，请勿在共享设备上使用。可选带入当前排盘的脱敏派生结构（五行分布、十神、卦象、宫位等），发送前预览完整内容并勾选确认，不带姓名、出生日期时间、出生地与联系方式。常驻免责：传统文化分享与娱乐参考，不构成医疗、法律、投资或人生决策建议，不保证预测准确；敏感问题会被本地拦截并转介专业人士。没有 Key 时可复制脱敏提示词跳转 Gemini 网页版。站长后端代理只预留接口契约与功能开关、默认关闭，未确认付费层、18 岁以上门槛与预算上限不会启用。":"在站內直接輸入問題、站內顯示 Gemini 回答，不跳轉。用你自備的 Gemini API Key：Key 只存本機 sessionStorage（關標籤頁即清）、可一鍵清除，瀏覽器直連 Google 官方 API，不經過本站；本站不寫入、不使用任何站長 Key，請勿在共享設備上使用。可選帶入目前排盤的脫敏派生結構（五行分佈、十神、卦象、宮位等），發送前預覽完整內容並勾選確認，不帶姓名、出生日期時間、出生地與聯絡方式。常駐免責：傳統文化分享與娛樂參考，不構成醫療、法律、投資或人生決策建議，不保證預測準確；敏感問題會被本地攔截並轉介專業人士。沒有 Key 時可複製脫敏提示詞跳轉 Gemini 網頁版。站長後端代理只預留介面契約與功能開關、預設關閉，未確認付費層、18 歲以上門檻與預算上限不會啟用。","把盘面整理成一份结构化提示词，自己拿去问外部 AI 做深挖。默认脱敏版：只带五行、十神、宫位等派生结构，不带姓名、具体问题、出生日期时间、地点与完整四柱；生成前可预览，完整版需二次确认。想在站内直接问，用上面的「问 AI」。":"把盤面整理成一份結構化提示詞，自己拿去問外部 AI 做深挖。預設脫敏版：只帶五行、十神、宮位等派生結構，不帶姓名、具體問題、出生日期時間、地點與完整四柱；生成前可預覽，完整版需二次確認。想在站內直接問，用上面的「問 AI」。","「问 AI」是你主动发送时才联网：问题（及你勾选带入的脱敏派生结构）由浏览器直连 Google Gemini，Key 只存 sessionStorage、不经过本站；发送前有完整预览与确认，敏感问题本地拦截不发送。对话只留在当前页面内存，刷新即清。":"「問 AI」是你主動發送時才聯網：問題（及你勾選帶入的脫敏派生結構）由瀏覽器直連 Google Gemini，Key 只存 sessionStorage、不經過本站；發送前有完整預覽與確認，敏感問題本地攔截不發送。對話只留在目前頁面記憶體，重新整理即清。","站内「问 AI」自由问答（自备 Key）":"站內「問 AI」自由問答（自備 Key）","为什么改：访客想在密语站内直接自由问答、不跳转。网页版 Gemini 不能嵌入第三方网页，站长 Key 放前端会被盗用、用免费层代理开放也有额度与合规风险，所以采用用户自备 Key、浏览器直连官方 API 的方式。":"為什麼改：訪客想在密語站內直接自由問答、不跳轉。網頁版 Gemini 不能嵌入第三方網頁，站長 Key 放前端會被盜用、用免費層代理開放也有額度與合規風險，所以採用用戶自備 Key、瀏覽器直連官方 API 的方式。","新增「问 AI」板块：输入问题、站内显示 Gemini 回答，可连着追问；Key 只存 sessionStorage 并提供清除按钮，界面明示只在本机、勿在共享设备使用；本站不写入、不使用任何站长 Key。":"新增「問 AI」板塊：輸入問題、站內顯示 Gemini 回答，可連著追問；Key 只存 sessionStorage 並提供清除按鈕，介面明示只在本機、勿在共享設備使用；本站不寫入、不使用任何站長 Key。","可选带入当前排盘的脱敏派生结构（五行分布、十神、卦象、宫位等），发送前预览完整内容并勾选确认；不带姓名、出生日期时间、出生地与联系方式，八字与紫微不带完整四柱和宫干支。":"可選帶入目前排盤的脫敏派生結構（五行分佈、十神、卦象、宮位等），發送前預覽完整內容並勾選確認；不帶姓名、出生日期時間、出生地與聯絡方式，八字與紫微不帶完整四柱和宮干支。","常驻免责声明：传统文化分享与娱乐参考，不构成医疗、法律、投资或人生决策建议，不保证预测准确。系统提示词要求文化视角与概率性表达、拒绝诊断处方和具体投资指令、自伤问题给求助建议、未成年与重大决策引导与监护人或专业人士商量、不索要敏感个人信息、不用收费算命话术；敏感问题先在本地拦截并转介，不发送。":"常駐免責聲明：傳統文化分享與娛樂參考，不構成醫療、法律、投資或人生決策建議，不保證預測準確。系統提示詞要求文化視角與概率性表達、拒絕診斷處方和具體投資指令、自傷問題給求助建議、未成年與重大決策引導與監護人或專業人士商量、不索要敏感個人資訊、不用收費算命話術；敏感問題先在本地攔截並轉介，不發送。","没有 Key 时保留降级：复制脱敏提示词并跳转 Gemini 网页版粘贴问。后端代理只预留接口契约与功能开关、默认关闭，未经确认付费层、18 岁以上门槛与预算上限不得启用。":"沒有 Key 時保留降級：複製脫敏提示詞並跳轉 Gemini 網頁版貼上問。後端代理只預留介面契約與功能開關、預設關閉，未經確認付費層、18 歲以上門檻與預算上限不得啟用。","五术算法不变；六爻仍只允许手动输入，不恢复任何自动摇卦。":"五術算法不變；六爻仍只允許手動輸入，不恢復任何自動搖卦。"});
 
+/* v31-i18n：核心瘦身繁体词条 */
+Object.assign(DICTS["zh-Hant"],{"年、月、日、时，八个字，就是一个人出厂时的天气。密语把八字排盘、每日干支、书房和站内问 AI 做成谁都能上手的免费小站：排盘在本机算，生辰不上传；问 AI 免登录、免填密钥、免费，满 18 岁即可用。":"年、月、日、時，八個字，就是一個人出廠時的天氣。密語把八字排盤、每日干支、書房和站內問 AI 做成誰都能上手的免費小站：排盤在本機算，生辰不上傳；問 AI 免登入、免填密鑰、免費，滿 18 歲即可用。","生辰只在你的浏览器里计算，不上传；表单只存这台设备，可一键清除。结果为文化娱乐与自我参考，不作决策依据。":"生辰只在你的瀏覽器裡計算，不上傳；表單只存這台設備，可一鍵清除。結果為文化娛樂與自我參考，不作決策依據。","跳到主要内容":"跳到主要內容","进阶区":"進階區","奇门遁甲与紫微斗数降级到这里折叠保留，功能冻结、不再加新东西；排盘口径与基准盘不变。想先上手，优先用上面的八字、每日干支、问 AI 与书房。":"奇門遁甲與紫微斗數降級到這裡摺疊保留，功能凍結、不再加新東西；排盤口徑與基準盤不變。想先上手，優先用上面的八字、每日干支、問 AI 與書房。","更多":"更多","拾趣阁、国学入门、AI 深度分析（备选）、反馈与详细介绍收在这里，不占主路径。":"拾趣閣、國學入門、AI 深度分析（備選）、反饋與詳細介紹收在這裡，不佔主路徑。","进阶一":"進階一","进阶二":"進階二","详细介绍与更新日志":"詳細介紹與更新日誌","更新日志（每个版本改了什么）":"更新日誌（每個版本改了什麼）","按时间倒序，日期为发布日期。排盘口径以各板块规则清单为准。":"按時間倒序，日期為發布日期。排盤口徑以各板塊規則清單為準。","核心瘦身：八字、每日干支、问 AI、书房":"核心瘦身：八字、每日干支、問 AI、書房","版本变化在本文底部折叠的更新日志里。":"版本變化在本文底部摺疊的更新日誌裡。","核心是八字排盘、每日干支、站内「问 AI」与书房；梅花、六爻简化保留，奇门、紫微在进阶区。":"核心是八字排盤、每日干支、站內「問 AI」與書房；梅花、六爻簡化保留，奇門、紫微在進階區。","自备 Key 只是折叠备选，普通用户不用管。本站不做收费代问；解读可能不准确，不要据此做重大决定。":"自備 Key 只是摺疊備選，普通用戶不用管。本站不做收費代問；解讀可能不準確，不要據此做重大決定。","进阶":"進階"});
 /* v30-i18n：免登录免费问 AI 繁体词条 */
-Object.assign(DICTS["zh-Hant"],{"想在站内直接自由问答，用下一个「问 AI」板块（免登录免密钥免费版，自备 Key 为折叠备选）。":"想在站內直接自由問答，用下一個「問 AI」板塊（免登入免密鑰免費版，自備 Key 為摺疊備選）。"});
+Object.assign(DICTS["zh-Hant"],{"想在站内直接自由问答，用上面的「问 AI」板块（免登录、免填密钥、免费，自备 Key 只是折叠备选）。":"想在站內直接自由問答，用上面的「問 AI」板塊（免登入、免填密鑰、免費，自備 Key 只是摺疊備選）。"});
 
 Object.assign(DICTS["zh-Hant"],{"免登录免密钥 · 打开即聊": "免登入免密鑰 · 打開即聊", "免登录免密钥免费问 AI 上线": "免登入免密鑰免費問 AI 上線", "为什么改：v29 要访客自备 Gemini Key，申请密钥门槛太高；本站后端已部署上线，改成打开即聊。": "為什麼改：v29 要訪客自備 Gemini Key，申請密鑰門檻太高；本站後端已部署上線，改成打開即聊。", "「问 AI」默认走本站后端免费版：不登录、不填任何密钥即可站内自由问答、可追问；有每日额度与限流，限流或额度用完时展示后端返回的友好提示。": "「問 AI」預設走本站後端免費版：不登入、不填任何密鑰即可站內自由問答、可追問；有每日額度與限流，限流或額度用完時展示後端返回的友好提示。", "发送前须勾选确认已满 18 岁并阅读隐私告知，未勾选不发送并提示；可选带入排盘脱敏派生结构，沿用预览勾选确认，默认不带完整四柱。": "發送前須勾選確認已滿 18 歲並閱讀隱私告知，未勾選不發送並提示；可選帶入排盤脫敏派生結構，沿用預覽勾選確認，預設不帶完整四柱。", "自备 Gemini Key 与复制跳转 Gemini 网页版保留为次要备选入口，折叠收起不占主路径。": "自備 Gemini Key 與複製跳轉 Gemini 網頁版保留為次要備選入口，摺疊收起不佔主路徑。", "常驻免责声明补明：文化分享娱乐参考、AI 生成可能有误。": "常駐免責聲明補明：文化分享娛樂參考、AI 生成可能有誤。", "五术排盘算法与基准盘不变。": "五術排盤算法與基準盤不變。", "不收费算命，不卖改运产品。「问 AI」默认是免登录、免填密钥的免费版，问题经本站后端转发给 AI 模型处理，回答由 AI 生成、可能有误；也保留访客自备 Gemini API Key 的备选。本站不做收费代问。": "不收費算命，不賣改運產品。「問 AI」預設是免登入、免填密鑰的免費版，問題經本站後端轉發給 AI 模型處理，回答由 AI 生成、可能有誤；也保留訪客自備 Gemini API Key 的備選。本站不做收費代問。", "在站内直接输入问题、站内显示 AI 回答，不跳转。默认免费版免登录、免填密钥：发送前须勾选确认已满 18 岁并阅读隐私告知，问题（及你勾选带入的脱敏派生结构）经本站后端转发给 AI 模型处理，可连着追问；免费版有每日额度与限流，额度用完时会提示稍后再来。": "在站內直接輸入問題、站內顯示 AI 回答，不跳轉。預設免費版免登入、免填密鑰：發送前須勾選確認已滿 18 歲並閱讀隱私告知，問題（及你勾選帶入的脫敏派生結構）經本站後端轉發給 AI 模型處理，可連著追問；免費版有每日額度與限流，額度用完時會提示稍後再來。", "可选带入当前排盘的脱敏派生结构（五行分布、十神、卦象、宫位等），带入时发送前预览完整内容并勾选确认，不带姓名、出生日期时间、出生地与联系方式，八字与紫微不带完整四柱和宫干支。": "可選帶入目前排盤的脫敏派生結構（五行分佈、十神、卦象、宮位等），帶入時發送前預覽完整內容並勾選確認，不帶姓名、出生日期時間、出生地與聯絡方式，八字與紫微不帶完整四柱和宮干支。", "常驻免责：传统文化分享与娱乐参考，AI 生成可能有误，不构成医疗、法律、投资或人生决策建议，不保证预测准确；敏感问题会被本地拦截并转介专业人士。": "常駐免責：傳統文化分享與娛樂參考，AI 生成可能有誤，不構成醫療、法律、投資或人生決策建議，不保證預測準確；敏感問題會被本地攔截並轉介專業人士。", "备选（折叠收起）：用自备 Gemini API Key 直连 Google（Key 只存本机 sessionStorage、关标签页即清、可一键清除，请勿在共享设备上使用），或复制脱敏提示词跳转 Gemini 网页版。": "備選（摺疊收起）：用自備 Gemini API Key 直連 Google（Key 只存本機 sessionStorage、關標籤頁即清、可一鍵清除，請勿在共享設備上使用），或複製脫敏提示詞跳轉 Gemini 網頁版。", "「问 AI」是你主动发送时才联网：免费版发送前须确认已满 18 岁并阅读隐私告知，问题（及你勾选带入的脱敏派生结构）会发到本站后端并转发给 AI 模型处理；带入排盘时先预览完整内容并勾选确认。备选自备 Key 则由浏览器直连 Google Gemini，Key 只存 sessionStorage。敏感问题本地拦截不发送；对话只留在当前页面内存，刷新即清。请勿在问题里填写姓名、生辰、联系方式等个人信息。": "「問 AI」是你主動發送時才聯網：免費版發送前須確認已滿 18 歲並閱讀隱私告知，問題（及你勾選帶入的脫敏派生結構）會發到本站後端並轉發給 AI 模型處理；帶入排盤時先預覽完整內容並勾選確認。備選自備 Key 則由瀏覽器直連 Google Gemini，Key 只存 sessionStorage。敏感問題本地攔截不發送；對話只留在目前頁面記憶體，刷新即清。請勿在問題裡填寫姓名、生辰、聯絡方式等個人資訊。", "「问 AI」是你主动发送时才联网：免费版问题与你勾选带入的脱敏结构会经本站后端转发给 AI 模型处理（发送前须确认已满 18 岁并阅读隐私告知）；备选自备 Key 则由浏览器直连 Google Gemini，Key 只存本机 sessionStorage。": "「問 AI」是你主動發送時才聯網：免費版問題與你勾選帶入的脫敏結構會經本站後端轉發給 AI 模型處理（發送前須確認已滿 18 歲並閱讀隱私告知）；備選自備 Key 則由瀏覽器直連 Google Gemini，Key 只存本機 sessionStorage。", "排盘与「问 AI」免费版都不需要账号或密钥；「问 AI」备选可用自备 Gemini API Key，或复制脱敏提示词去 Gemini 网页版。": "排盤與「問 AI」免費版都不需要帳號或密鑰；「問 AI」備選可用自備 Gemini API Key，或複製脫敏提示詞去 Gemini 網頁版。"});
 var KEY="miyu-lang-v1", lang="zh-CN";
@@ -8535,7 +8519,7 @@ out:"1. Hexagram technique\n2. Question reading\n3. Trend and periods (state ins
 limit:"External omens and fine timing are not implemented; do not invent casting details, textual sources or exact dates."}
 };
 var T={
-"zh-CN":{navAI:"AI提示词",navFB:"反馈",aiTitle:"AI 深度分析提示词生成器",aiIntro:"只在本地生成提示词，不接入 AI API 或服务器。先完成对应排盘，再选择输出类型和分析项目，复制到外部 AI 使用。想在站内直接自由问答，用下一个「问 AI」板块（免登录免密钥免费版，自备 Key 为折叠备选）。",art:"术数",outputs:"通用输出类型（多选）",items:"专属分析项目（多选）",all:"全部选择",gen:"生成提示词",preview:"提示词预览",copyP:"一键复制完整提示词",copyR:"复制原始排盘数据",edit:"重新编辑选择",clear:"清空选择",no:"当前没有可用排盘，请先完成",need:"请至少选择一种输出类型和一个分析项目。",copied:"已复制。",fail:"复制失败，请手动复制预览内容。",ready:"已读取当前排盘。",personName:"命主姓名（可不填）",namePh:"只在本地生成提示词时使用；不填时称命主。",question:"具体专题问题（可选）",qph:"例如：我适合什么专业？不填则只按排盘所问方向。",privacy:"隐私提醒：提示词可能含你填写的姓名、完整出生时间、地点或问题。复制到外部 AI 前请检查，必要时先删去不想分享的内容。",fbTitle:"反馈",fbIntro:"这里只生成预填邮件并打开你的邮件应用；本站没有后台直发，你检查并确认发送后才真正寄出。请不要填写密码、钥匙、证件号等敏感信息。",type:"反馈类型",bug:"问题",idea:"建议",other:"其他",msg:"反馈内容",ph:"请描述问题或建议，不要填写敏感信息。",mail:"打开邮件应用发送",copyF:"复制反馈备用",needF:"请先填写反馈内容。",opened:"已打开邮件应用，请检查并确认发送。"},
+"zh-CN":{navAI:"AI提示词",navFB:"反馈",aiTitle:"AI 深度分析（备选 · 提示词生成器）",aiIntro:"只在本地生成提示词，不接入 AI API 或服务器。先完成对应排盘，再选择输出类型和分析项目，复制到外部 AI 使用。想在站内直接自由问答，用上面的「问 AI」板块（免登录、免填密钥、免费，自备 Key 只是折叠备选）。",art:"术数",outputs:"通用输出类型（多选）",items:"专属分析项目（多选）",all:"全部选择",gen:"生成提示词",preview:"提示词预览",copyP:"一键复制完整提示词",copyR:"复制原始排盘数据",edit:"重新编辑选择",clear:"清空选择",no:"当前没有可用排盘，请先完成",need:"请至少选择一种输出类型和一个分析项目。",copied:"已复制。",fail:"复制失败，请手动复制预览内容。",ready:"已读取当前排盘。",personName:"命主姓名（可不填）",namePh:"只在本地生成提示词时使用；不填时称命主。",question:"具体专题问题（可选）",qph:"例如：我适合什么专业？不填则只按排盘所问方向。",privacy:"隐私提醒：提示词可能含你填写的姓名、完整出生时间、地点或问题。复制到外部 AI 前请检查，必要时先删去不想分享的内容。",fbTitle:"反馈",fbIntro:"这里只生成预填邮件并打开你的邮件应用；本站没有后台直发，你检查并确认发送后才真正寄出。请不要填写密码、钥匙、证件号等敏感信息。",type:"反馈类型",bug:"问题",idea:"建议",other:"其他",msg:"反馈内容",ph:"请描述问题或建议，不要填写敏感信息。",mail:"打开邮件应用发送",copyF:"复制反馈备用",needF:"请先填写反馈内容。",opened:"已打开邮件应用，请检查并确认发送。"},
 en:{navAI:"AI Prompt",navFB:"Feedback",aiTitle:"AI Deep Analysis Prompt Generator",aiIntro:"Generates a prompt locally only, with no AI API or server. Cast a chart first, choose outputs and topics, then copy it to an external AI.",art:"Method",outputs:"Output types (multiple)",items:"Method-specific topics (multiple)",all:"Select all",gen:"Generate prompt",preview:"Prompt preview",copyP:"Copy full prompt",copyR:"Copy raw chart data",edit:"Edit selections",clear:"Clear selections",no:"No chart is available yet. Please cast ",need:"Select at least one output type and one topic.",copied:"Copied.",fail:"Copy failed. Please copy the preview manually.",ready:"Current chart loaded.",personName:"Subject name (optional)",namePh:"Used only locally when generating the prompt; leave blank to say “the chart subject”.",question:"Specific question (optional)",qph:"For example: What should I study? Leave blank to use only the chart topic.",privacy:"Privacy: the prompt may contain the name you enter, your full birth time, birthplace, or question. Review it before pasting into an external AI and remove anything you do not want to share.",fbTitle:"Feedback",fbIntro:"This only prepares an email and opens your mail app. There is no server sending it for you; it is sent only after you review and confirm. Do not enter passwords, keys, ID numbers, or other sensitive information.",type:"Feedback type",bug:"Problem",idea:"Suggestion",other:"Other",msg:"Feedback",ph:"Describe the problem or suggestion. Do not include sensitive information.",mail:"Open mail app",copyF:"Copy feedback instead",needF:"Please enter feedback first.",opened:"Mail app opened. Please review and confirm sending."}};
 function tx(){if(lang()==="en")return T.en;if(lang()==="zh-Hant"){var o={};Object.keys(T["zh-CN"]).forEach(function(k){o[k]=hant(T["zh-CN"][k])});return o}return T["zh-CN"]}
 function loc(pair){return lang()==="en"?pair[1]:lang()==="zh-Hant"?hant(pair[0]):pair[0]}
@@ -8547,7 +8531,7 @@ function checks(el,list,selected,kind){el.innerHTML=list.map(function(x,i){retur
 function dataText(){var d=(ARTS[state.art].get()||"").trim();return d}
 function render(){
  var t=tx();
- $("aiNavLink").textContent=t.navAI;$("fbNavLink").textContent=t.navFB;
+ /* v31：AI分析/反馈已退出一级导航 */
  $("aiTitleText").textContent=t.aiTitle;$("aiIntroText").textContent=t.aiIntro;$("aiArtLabel").textContent=t.art;
  $("aiOutputsLabel").textContent=t.outputs;$("aiItemsLabel").textContent=t.items;$("aiAllOutputs").textContent=t.all;$("aiAllItems").textContent=t.all;
  $("aiPersonNameLabel").textContent=t.personName;$("aiPersonName").placeholder=t.namePh;$("aiQuestionLabel").textContent=t.question;$("aiQuestion").placeholder=t.qph;$("aiPrivacy").textContent=t.privacy;$("aiGenerate").textContent=t.gen;$("aiPreviewLabel").textContent=t.preview;$("aiCopyPrompt").textContent=t.copyP;$("aiCopyRaw").textContent=t.copyR;$("aiClear").textContent=t.clear;
@@ -8708,18 +8692,6 @@ html{overflow-x:clip}
 .gate-details{margin:8px 0 4px;border-top:1px solid var(--line2,#ddcdaa)}
 .gate-details summary{cursor:pointer;font-weight:700;color:var(--ink2,#453521);min-height:44px;display:flex;align-items:center;padding:6px 2px}
 .gate-details ul{margin:2px 0 8px;padding-left:1.3em}
-.intent-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
-.intent-card{background:var(--paper-2,#fffaf0);border:1px solid var(--line2,#ddcdaa);border-top:3px solid var(--accent,#a12c20);border-radius:16px;padding:16px 16px 12px}
-.intent-card:nth-child(2){border-top-color:var(--dai,#31556e)}
-.intent-card:nth-child(3){border-top-color:var(--gold,#7c5200)}
-.intent-card:nth-child(4){border-top-color:#2e7d4f}
-.intent-card h3{margin:0 0 4px;font-size:20px;color:var(--ink,#241a10)}
-.intent-card p{margin:0 0 12px;color:var(--ink2,#453521);font-size:14.5px;line-height:1.6}
-.intent-links{display:flex;flex-wrap:wrap;gap:8px}
-.intent-links a{flex:1 1 118px;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:8px 12px;border:1px solid var(--line,#c9b183);border-radius:12px;text-decoration:none;color:var(--ink,#241a10);background:transparent}
-.intent-links a:hover{border-color:var(--gold,#7c5200);background:var(--card2,rgba(247,238,218,.88))}
-.intent-links a b{font-size:15.5px}
-.intent-links a span{font-size:12.5px;color:var(--ink2,#453521);line-height:1.45}
 #uploadBox[hidden]{display:none!important}
 #sponsors{display:none}
 .foot-quiet{font-size:13px;padding:6px 12px;min-height:44px;color:var(--ink3,#5d4a2e)}
@@ -8746,7 +8718,6 @@ body{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .sheet-links span{font-size:13px;color:var(--ink2,#453521)}
 .sheet-note{margin:10px 2px 6px;font-size:13px;color:var(--ink2,#453521);line-height:1.6}
 }
-@media (max-width:560px){.intent-grid{grid-template-columns:1fr}.intent-links a{flex:1 1 100px}}
 @media (prefers-color-scheme:dark){
 .btn-primary{background:#c74a38;border-color:#a83226;color:#fff}
 .btn-primary:hover{background:#b03a2e}
@@ -8754,8 +8725,6 @@ body{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .today-chip{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
 .gate-card{background:var(--paper-2);color:var(--ink)}
 .gate-details summary{color:var(--ink2)}
-.intent-card{background:var(--paper-2)}
-.intent-links a:hover{background:#2e2113}
 .bottom-nav{background:#1c150d;box-shadow:0 -6px 20px rgba(0,0,0,.45)}
 .bottom-nav .bn-ico{color:#ff9a88}
 .bottom-nav [aria-expanded="true"]{background:#2e2113}
@@ -8763,16 +8732,16 @@ body{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom
 input::placeholder,textarea::placeholder{color:#b8a888;opacity:1}
 button:disabled{opacity:.55}
 a{color:var(--dai)}
-.intent-links a,.sheet-links a,.sheet-links button,.tool-entry,.bottom-nav a{color:var(--ink)}
+.sheet-links a,.sheet-links button,.tool-entry,.bottom-nav a{color:var(--ink)}
 .foot-quiet,.foot-quiet-link{color:var(--ink3)}
 }
 </style>
 <nav class="bottom-nav" data-no-i18n data-v28-i18n aria-label="底部导航">
 <a href="#top"><span class="bn-ico" aria-hidden="true">首</span>首页</a>
-<button type="button" data-sheet="ask" aria-expanded="false" aria-controls="bottomSheet"><span class="bn-ico" aria-hidden="true">问</span>问事</button>
-<button type="button" data-sheet="chart" aria-expanded="false" aria-controls="bottomSheet"><span class="bn-ico" aria-hidden="true">盘</span>排盘</button>
+<a href="#bazi"><span class="bn-ico" aria-hidden="true">柱</span>八字</a>
+<a href="#askAI"><span class="bn-ico" aria-hidden="true">问</span>问 AI</a>
 <a href="#shufang"><span class="bn-ico" aria-hidden="true">书</span>书房</a>
-<button type="button" data-sheet="local" aria-expanded="false" aria-controls="bottomSheet"><span class="bn-ico" aria-hidden="true">机</span>本机</button>
+<button type="button" data-sheet="more" aria-expanded="false" aria-controls="bottomSheet"><span class="bn-ico" aria-hidden="true">更</span>更多</button>
 </nav>
 <div class="bottom-sheet" id="bottomSheet" hidden data-no-i18n data-v28-i18n role="dialog" aria-label="更多入口">
 <div class="sheet-head"><b id="sheetTitle" class="serif"></b><button type="button" id="sheetClose">关闭</button></div>
@@ -8797,11 +8766,9 @@ function applyI18n(){
  });
 }
 var SHEETS={
- ask:{title:"问一件事",links:[["#meihua","梅花易数","随手一问，最快"],["#liuyao","六爻纳甲","手动填爻，看用神"],["#qimen","奇门遁甲","看时机与局势"],["#askAI","问 AI","免登录免密钥，打开即聊"]]},
- chart:{title:"看自己",links:[["#bazi","八字排盘","生辰四柱与大运"],["#ziwei","紫微斗数","十二宫看人生各面"]]},
- local:{title:"本机与更多",note:true,links:[["#today","今日干支","今天的时间名字"],["#fun","拾趣阁","今日卡、收藏与打卡"],["#intro","国学入门","三篇短文"],["#askAI","问 AI","免登录免密钥，打开即聊"],["#aiPrompt","AI 深度分析","生成提示词，自己拿去问"],["#feedback","反馈","有问题或建议，写信告诉站长"],["#about","详细介绍","五术怎么选、口径与隐私"],["#changelog","更新日志","每个版本改了什么"],["#gateReview","注意事项","随时再看一遍边界说明"]]}
+ more:{title:"更多",note:true,links:[["#today","今日干支","今天的时间名字"],["#meihua","梅花易数","随手一问，最快"],["#liuyao","六爻纳甲","手动填爻，看用神"],["#qimen","奇门遁甲（进阶）","看时机与局势，功能冻结"],["#ziwei","紫微斗数（进阶）","十二宫看人生各面，功能冻结"],["#fun","拾趣阁","今日卡、收藏与打卡"],["#intro","国学入门","三篇短文"],["#aiPrompt","AI 深度分析（备选）","生成提示词，自己拿去问"],["#feedback","反馈","有问题或建议，写信告诉站长"],["#about","详细介绍与更新日志","五术怎么选、口径、隐私与版本"],["#gateReview","注意事项","随时再看一遍边界说明"]]}
 };
-HANT["本机与更多"]="本機與更多";HANT["详细介绍"]="詳細介紹";HANT["五术怎么选 · 更新日志"]="五術怎麼選 · 更新日誌";HANT["五术怎么选、口径与隐私"]="五術怎麼選、口徑與隱私";HANT["更新日志"]="更新日誌";HANT["每个版本改了什么"]="每個版本改了什麼";HANT["站长入口"]="站長入口";HANT["书库"]="書庫";HANT["问 AI"]="問 AI";HANT["免登录免密钥，打开即聊"]="免登入免密鑰，打開即聊";
+HANT["本机与更多"]="本機與更多";HANT["更多"]="更多";HANT["八字"]="八字";HANT["排盘看自己"]="排盤看自己";HANT["填生辰排八字，或先看今天的干支名字。"]="填生辰排八字，或先看今天的干支名字。";HANT["就盘问事"]="就盤問事";HANT["排完连着问姻缘、事业、财运；也可以直接问 AI，免登录免密钥免费。"]="排完連著問姻緣、事業、財運；也可以直接問 AI，免登入免密鑰免費。";HANT["读书学方法"]="讀書學方法";HANT["去书房读古籍原文，工具之外懂道理。"]="去書房讀古籍原文，工具之外懂道理。";HANT["八字排盘 · 就盘问事"]="八字排盤 · 就盤問事";HANT["四柱、大运、格局喜用，真太阳时校正；排完就着这张盘连着问。"]="四柱、大運、格局喜用，真太陽時校正；排完就著這張盤連著問。";HANT["每日干支"]="每日干支";HANT["今天的时间名字：年、月、日、时四柱与今日宜忌。"]="今天的時間名字：年、月、日、時四柱與今日宜忌。";HANT["免登录、免填密钥、免费，打开即聊，可带入脱敏排盘。"]="免登入、免填密鑰、免費，打開即聊，可帶入脫敏排盤。";HANT["古籍按分类浏览、搜索，在线阅读或下载 PDF 与 EPUB。"]="古籍按分類瀏覽、搜尋，在線閱讀或下載 PDF 與 EPUB。";HANT["进阶（折叠区）："]="進階（摺疊區）：";HANT["详细介绍与更新日志"]="詳細介紹與更新日誌";HANT["奇门遁甲（进阶）"]="奇門遁甲（進階）";HANT["看时机与局势，功能冻结"]="看時機與局勢，功能凍結";HANT["紫微斗数（进阶）"]="紫微斗數（進階）";HANT["十二宫看人生各面，功能冻结"]="十二宮看人生各面，功能凍結";HANT["AI 深度分析（备选）"]="AI 深度分析（備選）";HANT["五术怎么选、口径、隐私与版本"]="五術怎麼選、口徑、隱私與版本";HANT["详细介绍"]="詳細介紹";HANT["五术怎么选 · 更新日志"]="五術怎麼選 · 更新日誌";HANT["五术怎么选、口径与隐私"]="五術怎麼選、口徑與隱私";HANT["更新日志"]="更新日誌";HANT["每个版本改了什么"]="每個版本改了什麼";HANT["站长入口"]="站長入口";HANT["书库"]="書庫";HANT["问 AI"]="問 AI";HANT["免登录免密钥，打开即聊"]="免登入免密鑰，打開即聊";
 var sheet=document.getElementById("bottomSheet"),title=document.getElementById("sheetTitle"),
  links=document.getElementById("sheetLinks"),note=document.getElementById("sheetNote"),
  btns=Array.prototype.slice.call(document.querySelectorAll(".bottom-nav [data-sheet]")),openKey=null;
@@ -8903,7 +8870,7 @@ function lang(){try{return localStorage.getItem("miyu-lang-v1")==="zh-Hant"?"zh-
 var HANT={"本人档案":"本人檔案","临时为他人排盘":"臨時為他人排盤","退出临时模式（清除他人资料）":"退出臨時模式（清除他人資料）",
 "清除本人档案":"清除本人檔案","确认清除本人档案？":"確認清除本人檔案？","填一次，八字与紫微共用；排盘后自动记住，只存这台设备。为他人排盘请用临时模式，退出即清、不覆盖本人档案。":"填一次，八字與紫微共用；排盤後自動記住，只存這台設備。為他人排盤請用臨時模式，退出即清、不覆蓋本人檔案。",
 "高级设置":"高級設置","恢复默认":"恢復默認","本盘要点":"本盤要點","排盘依据":"排盤依據","为何这样排（规则与口径）":"為何這樣排（規則與口徑）",
-"下一步":"下一步","用 AI 深挖这盘":"用 AI 深挖這盤","复制脱敏分享版":"複製脫敏分享版","已复制脱敏版":"已複製脫敏版",
+"下一步":"下一步","用 AI 深挖这盘":"用 AI 深挖這盤","复制脱敏分享版":"複製脫敏分享版","已复制脱敏版":"已複製脫敏版","问 AI 深挖这盘（免登录免费）":"問 AI 深挖這盤（免登入免費）","生成脱敏分享卡片":"生成脫敏分享卡片","请先完成排盘":"請先完成排盤","分享卡片已生成":"分享卡片已生成",
 "复制结果 / 保存图片含完整生辰，自己留存没问题；发给别人请用脱敏版。":"複製結果 / 保存圖片含完整生辰，自己留存沒問題；發給別人請用脫敏版。",
 "复制结果含具体问题与起卦时刻；发给别人请用脱敏版。":"複製結果含具體問題與起卦時刻；發給別人請用脫敏版。",
 "AI 提示词带什么":"AI 提示詞帶什麼","脱敏版（默认）":"脫敏版（默認）","只带五行、十神、宫位等派生结构，不带姓名、具体问题、出生日期时间、地点与完整四柱。":"只帶五行、十神、宮位等派生結構，不帶姓名、具體問題、出生日期時間、地點與完整四柱。",
@@ -9253,6 +9220,46 @@ el.innerHTML='<h4 class="layer-head" data-v28b-i18n><span class="layer-no">'+no+
 }
 return el;
 }
+var ART_NAMES={bazi:"八字排盘",meihua:"梅花易数",liuyao:"六爻纳甲",qimen:"奇门遁甲",ziwei:"紫微斗数"};
+var ART_NAMES_HANT={bazi:"八字排盤",meihua:"梅花易數",liuyao:"六爻納甲",qimen:"奇門遁甲",ziwei:"紫微斗數"};
+function makeShareCard(art,text,btn){
+var hant=lang()==="zh-Hant";
+var W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;
+var x=c.getContext("2d");if(!x)return;
+x.fillStyle="#f6eedd";x.fillRect(0,0,W,H);
+x.strokeStyle="#c9b183";x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);
+x.fillStyle="#a12c20";x.fillRect(72,72,84,84);
+x.fillStyle="#ffffff";x.font="900 52px serif";x.textAlign="center";x.textBaseline="middle";
+x.fillText("密",114,116);
+x.textAlign="left";x.fillStyle="#241a10";x.font="900 56px serif";
+x.fillText(hant?"密語 · 脫敏分享卡":"密语 · 脱敏分享卡",184,104);
+x.font="400 30px sans-serif";x.fillStyle="#5d4a2e";
+x.fillText((hant?ART_NAMES_HANT[art]:ART_NAMES[art])+(hant?"｜已略去姓名、生辰、地点":"｜已略去姓名、生辰、地点"),184,152);
+x.strokeStyle="#ddcdaa";x.lineWidth=2;x.beginPath();x.moveTo(72,196);x.lineTo(W-72,196);x.stroke();
+var lines=[];
+String(text||"").split("\n").forEach(function(raw){
+var t=raw.trim();if(!t)return;
+while(t.length>30){lines.push(t.slice(0,30));t=t.slice(30)}
+lines.push(t);
+});
+lines=lines.slice(0,24);
+x.font="400 31px sans-serif";x.fillStyle="#241a10";x.textBaseline="alphabetic";
+lines.forEach(function(ln,i){x.fillText(ln,72,262+i*46)});
+x.strokeStyle="#ddcdaa";x.beginPath();x.moveTo(72,H-150);x.lineTo(W-72,H-150);x.stroke();
+x.font="400 28px sans-serif";x.fillStyle="#5d4a2e";
+x.fillText(hant?"文化娛樂參考，不作決策依據 · 派生結構仍可能縮小出生時段範圍":"文化娱乐参考，不作决策依据 · 派生结构仍可能缩小出生时段范围",72,H-96);
+x.fillText(hant?"密語 v31":"密语 v31",72,H-52);
+function done(){if(btn){var old=btn.textContent;btn.textContent=tr("分享卡片已生成");setTimeout(function(){btn.textContent=old},1800)}}
+if(c.toBlob){c.toBlob(function(blob){
+if(!blob)return;
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+a.download="miyu-"+art+"-share-card.png";document.body.appendChild(a);a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);done();
+},"image/png")}else{
+var a2=document.createElement("a");a2.href=c.toDataURL("image/png");
+a2.download="miyu-"+art+"-share-card.png";document.body.appendChild(a2);a2.click();a2.remove();done();
+}
+}
 function buildLayers(cfg){
 var result=$(cfg.result);if(!result)return;
 var head=result.querySelector(".result-head");
@@ -9294,8 +9301,9 @@ if(result.classList.contains("show"))refreshRules();
 }).observe(result,{attributes:true,attributeFilter:["class"]});
 var actions=document.createElement("div");actions.className="layer-next-actions";
 actions.setAttribute("data-v28b-i18n","");
-actions.innerHTML='<a href="#aiPrompt" class="layer-ai">用 AI 深挖这盘</a>'+
-'<button type="button" class="layer-share">复制脱敏分享版</button>';
+actions.innerHTML='<a href="#askAI" class="layer-ai">问 AI 深挖这盘（免登录免费）</a>'+
+'<button type="button" class="layer-share">复制脱敏分享版</button>'+
+'<button type="button" class="layer-card">生成脱敏分享卡片</button>';
 b4.appendChild(actions);
 var note=document.createElement("p");note.className="layer-next-note";
 note.setAttribute("data-v28b-i18n","");
@@ -9305,12 +9313,19 @@ note.textContent=(cfg.art==="bazi"||cfg.art==="ziwei")
 b4.appendChild(note);
 if(cfg.l4){var extra=$(cfg.l4);if(extra)b4.appendChild(extra)}
 actions.querySelector(".layer-ai").addEventListener("click",function(){
-var sel=$("aiArt");
-if(sel&&sel.value!==cfg.art){sel.value=cfg.art;sel.dispatchEvent(new Event("change",{bubbles:true}))}
+var use=$("askUseChart");
+if(use&&!use.checked){use.checked=true;use.dispatchEvent(new Event("change",{bubbles:true}))}
+var sel=$("askArt");
+if(sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===cfg.art){sel.value=cfg.art;break}}}
 });
 actions.querySelector(".layer-share").addEventListener("click",function(){
 var btn=this;
 copyPlain(desensHead()+scrubText(ART_TEXT[cfg.art](),cfg.art),btn,tr("已复制脱敏版"));
+});
+actions.querySelector(".layer-card").addEventListener("click",function(){
+var btn=this,raw=ART_TEXT[cfg.art]();
+if(!raw||!raw.trim()){var old0=btn.textContent;btn.textContent=tr("请先完成排盘");setTimeout(function(){btn.textContent=old0},1800);return}
+makeShareCard(cfg.art,scrubText(raw,cfg.art),btn);
 });
 }
 buildLayers({art:"bazi",result:"baziResult",l1:["baziOverview",".topic-reading",".points"],

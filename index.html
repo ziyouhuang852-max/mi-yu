@@ -348,22 +348,7 @@ border:1px solid var(--line2);border-radius:14px;padding:18px;background:var(--c
 .verdict.kw{color:var(--accent);font-weight:900}
 
 /* liuyao */
-.coin-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.coins{display:flex;gap:10px}
-.coin{
-width:52px;height:52px;border-radius:50%;flex:none;
-display:inline-flex;align-items:center;justify-content:center;
-background:radial-gradient(circle at 35% 30%,#f3d98b,#c9a44a 70%,#a37f2c);
-border:2px solid #8a6a1f;color:#4a380e;font-weight:900;font-size:19px;
-font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;box-shadow:0 3px 8px rgba(74,56,28,.3);
-}
-.coin.idle{opacity:.45}
-.coin.shaking{animation:coin-flip .65s ease-in-out}
-@keyframes coin-flip{0%{transform:translateY(0) rotateY(0)}35%{transform:translateY(-14px) rotateY(360deg)}70%{transform:translateY(-6px) rotateY(720deg)}100%{transform:translateY(0) rotateY(1080deg)}}
-@media (prefers-reduced-motion: reduce){.coin.shaking{animation:none}}
 .coin-note{color:var(--ink2);font-size:14.5px}
-.throw-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
-.throw-list li{
 border:1px solid var(--line2);background:var(--card2);border-radius:999px;
 padding:5px 13px;font-size:14px;color:var(--ink2);
 }
@@ -1356,7 +1341,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <div class="intent-grid" data-no-i18n data-v28-i18n aria-label="从这里开始">
 <div class="intent-card"><h3 class="serif">问一件事</h3><p>心里有一件具体的事，想看看局势与变量。</p><div class="intent-links">
 <a href="#meihua"><b>梅花易数</b><span>随手一问，最快</span></a>
-<a href="#liuyao"><b>六爻纳甲</b><span>摇钱细问，看用神</span></a>
+<a href="#liuyao"><b>六爻纳甲</b><span>手动填爻，看用神</span></a>
 <a href="#qimen"><b>奇门遁甲</b><span>看时机与局势</span></a>
 </div></div>
 <div class="intent-card"><h3 class="serif">看自己</h3><p>用生辰排一张属于自己的盘，慢慢认识自己。</p><div class="intent-links">
@@ -1370,10 +1355,11 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <div class="intent-card"><h3 class="serif">学国学</h3><p>工具之外，读原文，懂道理。</p><div class="intent-links">
 <a href="#shufang"><b>书房</b><span>古籍浏览与阅读</span></a>
 <a href="#intro"><b>国学入门</b><span>三篇短文慢慢读</span></a>
+<a href="#about"><b>详细介绍</b><span>五术怎么选 · 更新日志</span></a>
 </div></div>
 </div>
 <div class="tool-entries" aria-label="五术与书房入口">
-<a class="tool-entry tool-entry-primary" href="#liuyao"><span class="tool-ico" aria-hidden="true">爻</span><span class="tool-txt"><b class="serif">六爻纳甲</b><span>三枚铜钱摇六爻，自动装卦：卦宫、纳甲、六亲、世应、六神与用神旺衰。</span></span></a>
+<a class="tool-entry tool-entry-primary" href="#liuyao"><span class="tool-ico" aria-hidden="true">爻</span><span class="tool-txt"><b class="serif">六爻纳甲</b><span>自己摇好六爻，手动填入装卦：卦宫、纳甲、六亲、世应、六神与用神旺衰。</span></span></a>
 <div class="more-tools">
 <h3 class="more-tools-label serif">五术与书房</h3>
 <div class="more-tools-grid">
@@ -1672,14 +1658,10 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <section id="liuyao">
 <div class="sec-head">
 <h2 class="serif"><span class="no">其四</span>六爻纳甲 · 装卦</h2>
-<p>先选想问的事，心里默念着它，用三枚铜钱摇六次（从初爻摇到上爻），或把已经摇好的六爻手动填进来。装卦会排出本卦、变卦、卦宫、纳甲、六亲、世应、六神与动爻，再结合所问之事给一段文化娱乐口径的解读。用神旺衰含月令旺相休囚死（以月建五行为准）与站内简化评分，已标注六冲六合、进退神、伏吟反吟、暗动/日破、真假空破，并按《增删卜易》卦例严口径判定三合成局（虚一待用/实成）；月建按嵌入交节表（1899–2101）定节；交节时刻本身仍应核对本机时钟。</p>
+<p>六爻只接受手动填入：先选想问的事，自己拿三枚硬币摇六次（下面有大白话摇法），再把每次的正反面结果逐爻填进来，本站不提供自动或机械摇卦。装卦会排出本卦、变卦、卦宫、纳甲、六亲、世应、六神与动爻，再结合所问之事给一段文化娱乐口径的解读。用神旺衰含月令旺相休囚死（以月建五行为准）与站内简化评分，已标注六冲六合、进退神、伏吟反吟、暗动/日破、真假空破，并按《增删卜易》卦例严口径判定三合成局（虚一待用/实成）；月建按嵌入交节表（1899–2101）定节；交节时刻本身仍应核对本机时钟。</p>
 </div>
 <div class="rule-list" data-no-i18n data-rule-art="liuyao"></div>
 <div class="card">
-<div class="tabs" role="tablist" aria-label="六爻起卦方式">
-<button type="button" class="tab" id="tabShake" role="tab" aria-selected="true" aria-controls="shakePanel">摇卦</button>
-<button type="button" class="tab" id="tabManual" role="tab" aria-selected="false" aria-controls="manualPanel">自己摇好，手动填</button>
-</div>
 <form id="liuyaoForm" novalidate>
 <div class="form-grid">
 <fieldset class="topic-field">
@@ -1699,29 +1681,28 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 </div>
 </div>
 
-<div id="shakePanel">
-<div class="coin-row">
-<div class="coins" aria-hidden="true">
-<span class="coin idle" id="coin1">钱</span>
-<span class="coin idle" id="coin2">钱</span>
-<span class="coin idle" id="coin3">钱</span>
+<div id="manualPanel">
+<div class="howto" aria-label="怎么摇、怎么填">
+<h3 class="serif">怎么摇、怎么填（照着做就行）</h3>
+<ol class="howto-steps">
+<li><b>准备三枚一样的硬币。</b>心里想着要问的那件事，一件事摇一卦，摇的过程中不要换问题。</li>
+<li><b>三枚一起摇一摇，丢在桌上。</b>看每枚朝上的是哪一面：<b>有字的一面叫正面（字）</b>，<b>另一面叫反面（背）</b>。用普通硬币时，先定好哪一面算字面，六次都按同一个标准，不要中途换。</li>
+<li><b>数一数几个正面、几个反面</b>，对照下面四种结果，这就是一爻。把结果填进「第1次 · 初爻」——它是卦最下面的一行。</li>
+<li><b>同样再摇五次</b>，依次填第2次到第6次。卦是从下往上记的：第1次在最下，第6次是上爻、在最上，不要填反。哪一次没看清，就只重摇那一次；已经记下的不要改。</li>
+<li>六次都填好，点「六次都填好了，开始排卦」。</li>
+</ol>
+<ul class="howto-map">
+<li><b>3个正面、0个反面</b><span>老阴（6）· 阴爻，会变（动爻）</span></li>
+<li><b>2个正面、1个反面</b><span>少阳（7）· 阳爻，不变（静爻）</span></li>
+<li><b>1个正面、2个反面</b><span>少阴（8）· 阴爻，不变（静爻）</span></li>
+<li><b>0个正面、3个反面</b><span>老阳（9）· 阳爻，会变（动爻）</span></li>
+</ul>
+<p class="howto-note">记分小窍门：反面（背）记 3 分，正面（字）记 2 分，三枚加起来就是 6、7、8、9，和下面每个选项后面标的数字对得上，填之前可以核对一遍。</p>
 </div>
-<span class="coin-note" id="coinNote">三枚铜钱：背记 3、字记 2。三背为老阳（9），两背一字为少阴（8），一背两字为少阳（7），三字为老阴（6）；老阴、老阳为动爻。概率：6、9 各 1/8，7、8 各 3/8。</span>
-</div>
-<ul class="throw-list" id="throwList" aria-live="polite"></ul>
-<div class="form-actions">
-<button type="button" class="btn btn-primary" id="shakeBtn" aria-label="摇一爻，三枚铜钱随机">摇初爻</button>
-<button type="button" class="btn btn-ghost" id="shakeReset" aria-label="清空已摇的六爻重新开始">重新摇</button>
-<span class="form-hint">一爻一摇，从初爻到上爻；点击即锁定本爻，开始后不能改题或切换方式，想停可点「中止本次摇卦」作废重来，摇满自动装卦。公平随机只保证三币概率与装卦一致，不能保证预测准确。</span>
-</div>
-</div>
-
-<div id="manualPanel" hidden>
-<p class="coin-note"><b>怎么填：</b>拿三枚一样的硬币，一起摇六次。每摇一次，就数一数有几个正面、几个反面，再填到下面。卦是从下往上记的：第1次是最下面一行（初爻），第6次是最上面一行（上爻），不要填反。</p>
-<p class="coin-note">开始前先认准：<b>有字的一面叫正面（字），另一面叫反面（背）</b>，六次都按这个标准。会变的一行，专业叫法是“动爻”；不变的叫“静爻”。</p>
 <div class="manual-grid" id="manualGrid"></div>
 <div class="form-actions">
 <button type="submit" class="btn btn-primary">六次都填好了，开始排卦</button>
+<button type="button" class="btn btn-ghost" id="manualClear">清空重填</button>
 <span class="form-hint">排之前再看一眼：第1次在最下，第6次在最上。</span>
 </div>
 </div>
@@ -1761,7 +1742,7 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <div class="lh-confirm" id="liuyaoHistoryConfirm" role="group" aria-label="历史记录确认" hidden></div>
 <div class="lh-snapshot" id="liuyaoHistorySnapshot" aria-live="polite" hidden></div>
 <ul class="liuyao-history-list" id="liuyaoHistoryList"></ul>
-<p class="liuyao-history-empty" id="liuyaoHistoryEmpty">还没有记录，摇一卦试试。<br>记录只存在本浏览器，清理浏览器或更换设备会丢失，请定期导出备份。</p>
+<p class="liuyao-history-empty" id="liuyaoHistoryEmpty">还没有记录，手动填一卦试试。<br>记录只存在本浏览器，清理浏览器或更换设备会丢失，请定期导出备份。</p>
 </div>
 </div>
 </section>
@@ -2099,6 +2080,110 @@ section{background:color-mix(in srgb,var(--paper-2) 94%,transparent)}
 <div class="ai-actions"><button type="button" class="btn btn-primary" id="fbMail"></button><button type="button" class="btn btn-ghost" id="fbCopy"></button></div>
 </div></section>
 
+
+<!-- 详细介绍 -->
+<section id="about">
+<div class="sec-head">
+<h2 class="serif"><span class="no">其十二</span>详细介绍</h2>
+<p>密语是一个免费的国学学习小站：把八字、梅花易数、六爻纳甲、奇门遁甲、紫微斗数五套老工具做成谁都能上手的网页排盘，再配书房、国学入门和拾趣阁。这一页讲清每个板块适合做什么、要填什么、按什么口径排、边界在哪。版本变化看 <a href="#changelog">更新日志</a>。</p>
+</div>
+<div class="dc-rows">
+<div class="dc-row"><h3 class="serif">这是什么</h3><div><p>讲文化、学方法、陪你多认识自己一点。排盘按页面标明的规则在你的浏览器里计算，白话解读紧跟专业术语，规则清单写明已支持与未支持的部分，不装神秘。</p></div></div>
+<div class="dc-row"><h3 class="serif">这不是什么</h3><div><p>不收费算命，不卖改运产品，不接在线 AI 模型。解读含简化与不同流派口径，结果可能不准确，不能证明预测准确；不要拿它做医疗、投资、法律、心理或人生重大决定，重要的事请咨询专业人士并相信自己的判断。</p></div></div>
+<div class="dc-row"><h3 class="serif">怎么开始</h3><div><p>首页按意图分四路：<b>问一件事</b>去梅花、六爻、奇门；<b>看自己</b>去八字、紫微；<b>看今天</b>看今日干支与今日密语卡；<b>学国学</b>读书房与国学入门。生辰档案填一次，八字与紫微共用；为他人排盘用临时模式，退出即清、不覆盖本人档案。</p></div></div>
+</div>
+<h3 class="dc-sub serif">五术速览：适合问什么 · 要填什么 · 按什么口径</h3>
+<div class="dc-arts">
+<div class="dc-art"><h4 class="serif"><a href="#bazi">八字排盘 · 就盘问事</a></h4><p><b>适合：</b>看自己——性格底色、格局喜用、大运流年，排完就着这张盘连着问姻缘、事业、财运、学业。</p><p><b>要填：</b>出生年月日时与出生地（1900–2100）；时辰可填未知。</p><p><b>口径：</b>交节表定年月，真太阳时按出生地经度校正（可关，专家参数里折叠），晚子时按次日；格局为月令取格并标透藏，旺衰为多因素评分并给分级喜忌与争议点。城市经度为中心约数，不保证分钟级准确。</p></div>
+<div class="dc-art"><h4 class="serif"><a href="#meihua">梅花易数</a></h4><p><b>适合：</b>问一件事——心里默念一件具体的事，随手一问、最快。</p><p><b>要填：</b>什么都不用填，用此刻时间起卦；或随手报两个正整数。</p><p><b>口径：</b>邵雍时间/数字起卦，看本卦、互卦、变卦与体用生克；23 点后按次日子时，闰月按本月数。外应可记录、只存本机，不自动判读。</p></div>
+<div class="dc-art"><h4 class="serif"><a href="#liuyao">六爻纳甲 · 装卦</a></h4><p><b>适合：</b>问一件事——细问局势，看用神旺衰、世应与动变。</p><p><b>要填：</b>只接受手动填入。自己拿三枚硬币摇六次，按板块里的大白话说明把每次正反面逐爻填进来；本站不提供自动或机械摇卦。</p><p><b>口径：</b>纳甲装卦为通行规则，排出卦宫、六亲、世应、六神；旺相休囚死以月建五行为准，三合成局按卦例严口径判定，暗动/日破、真假空破有标注，旺衰总评为站内简化评分。历史记录只存本机，可导出备份。</p></div>
+<div class="dc-art"><h4 class="serif"><a href="#qimen">奇门遁甲</a></h4><p><b>适合：</b>问一件事——看时机与局势，九宫星门神一眼看全。</p><p><b>要填：</b>起局日期时间（默认此刻），可写想问的事。</p><p><b>口径：</b>时家奇门拆补转盘，中五寄坤二，阴阳遁局数、值符值使齐全，门宫五态与部分格局有标注；倾向评分为站内简化评分。起局时间按设备时区，无起局地时区选择。</p></div>
+<div class="dc-art"><h4 class="serif"><a href="#ziwei">紫微斗数</a></h4><p><b>适合：</b>看自己——十二宫看人生各面：命宫、夫妻、财帛、官禄等。</p><p><b>要填：</b>出生年月日时与出生地；时辰必填，可带入八字表单的生辰。</p><p><b>口径：</b>通行安星加通行本生年四化，年界以春节为准、子时按当日、闰月十五/十六分界；十四主星、庙旺、辅煞杂曜、大限小限与今日流年流月流日流时齐全。各派取法不同，页面标明本站口径。</p></div>
+</div>
+<h3 class="dc-sub serif">其他板块</h3>
+<div class="dc-rows">
+<div class="dc-row"><h3 class="serif"><a href="#today">今日干支</a></h3><div><p>今天的时间名字：年、月、日、时四柱与今日宜忌。宜忌按日干支五行生成，只作文化娱乐口径提醒，不作行事依据。</p></div></div>
+<div class="dc-row"><h3 class="serif"><a href="#shufang">书房</a></h3><div><p>古籍按分类浏览、搜索，在线读 txt/md，或打开、下载 PDF 与 EPUB。书房需要联网读取公开书库；其余板块断网也能用。</p></div></div>
+<div class="dc-row"><h3 class="serif"><a href="#fun">拾趣阁 · 国学入门</a></h3><div><p>今日密语卡、时辰罗盘、节气倒计时、五行小试炼、随手翻一卦；国学入门三篇短文讲日主、梅花起卦与紫微排盘。纯文化娱乐，同日同卡。</p></div></div>
+<div class="dc-row"><h3 class="serif"><a href="#aiPrompt">AI 深度分析</a></h3><div><p>本站不接在线模型，而是帮你把盘面整理成一份提示词，自己拿去问外部 AI。默认脱敏版：只带五行、十神、宫位等派生结构，不带姓名、具体问题、出生日期时间、地点与完整四柱；生成前可预览，完整版需二次确认。</p></div></div>
+<div class="dc-row"><h3 class="serif"><a href="#feedback">反馈</a></h3><div><p>排盘对不上、文案看不懂、想要新功能，都可以写。反馈只在你确认后由邮件应用发送，或复制下来自己发。</p></div></div>
+</div>
+<h3 class="dc-sub serif">结果怎么读</h3>
+<ol class="dc-layers">
+<li><b>本盘要点</b>——先看结论与所问之事的重点。</li>
+<li><b>排盘依据</b>——盘面本身：四柱、卦象、九宫或十二宫，结论从哪来。</li>
+<li><b>为何这样排</b>——规则与口径、已支持与未支持，折叠在结果里随时展开核对。</li>
+<li><b>下一步</b>——用 AI 深挖这盘、复制脱敏分享版；八字还能就盘连着问。</li>
+</ol>
+<p class="dc-note">复制结果与保存图片含完整生辰，自己留存没问题；发给别人请用脱敏版，分享复制会自动脱敏。</p>
+<h3 class="dc-sub serif">隐私与本机数据</h3>
+<ul class="dc-list">
+<li>五术排盘、起卦与提示词生成都在浏览器本地完成，生辰不上传，排盘不需要账号或密钥。</li>
+<li>表单、生辰档案、六爻历史、收藏与打卡只存这台设备的浏览器，可在各板块清除；清理浏览器或换设备会丢失，六爻历史请定期导出备份。</li>
+<li>定位只在你点击时于本机选最近城市，不上传、不保存精确坐标；也可以手动搜索选择。</li>
+<li>书房会联网向 GitHub 请求公开书库目录与文件，请求不带生辰或排盘，但 GitHub 会看到通常的网络请求信息。</li>
+<li>提示词只有你主动复制到外部服务时才会离开本页，复制前请看一遍预览，删去不想外发的内容。</li>
+</ul>
+</section>
+
+<!-- 更新日志 -->
+<section id="changelog">
+<div class="sec-head">
+<h2 class="serif"><span class="no">其十三</span>更新日志</h2>
+<p>每个版本改了什么，按时间倒序。功能怎么用看 <a href="#about">详细介绍</a>；排盘口径以各板块规则清单为准。</p>
+</div>
+<ol class="dc-log">
+<li class="dc-ver dc-ver-now"><div class="dc-ver-head"><span class="dc-badge">v28c</span><time datetime="2026-12-14">2026-12-14</time><h3 class="serif">详细介绍、更新日志与六爻手动填爻</h3></div>
+<ul>
+<li>新增「详细介绍」：五术适合问什么、要填什么、按什么口径，结果四层怎么读，隐私与本机数据一次讲清。</li>
+<li>新增「更新日志」，首页学国学卡、页脚与底部「本机」抽屉都加入口。</li>
+<li>六爻取消站内机械/自动摇卦：手动填六爻是唯一入卦方式，板块内附大白话摇法说明；历史记录保留，旧记录仍可查看、导出与导入。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v28b</span><time datetime="2026-12-14">2026-12-14</time><h3 class="serif">主链路收敛</h3></div>
+<ul>
+<li>统一生辰档案：单人档案八字与紫微共用，临时他人模式退出即清、不覆盖本人。</li>
+<li>结果四层：本盘要点、排盘依据、为何这样排、下一步，五术统一。</li>
+<li>专家参数折叠：真太阳时与夏令时收进高级设置，夏令时歧义出现时自动展开。</li>
+<li>AI 深挖默认脱敏加发送前预览，完整版二次确认；分享复制自动脱敏。</li>
+<li>回归修复：深色地点按钮、底部五栏遮挡、注意事项展开标签、地点选后撤销。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v28a</span><time datetime="2026-12-14">2026-12-14</time><h3 class="serif">入口重排</h3></div>
+<ul>
+<li>首页四意图：问一件事、看自己、看今天、学国学，新手先选意图再进工具。</li>
+<li>手机底部五栏导航加抽屉，站长入口收进页脚。</li>
+<li>进入前注意事项确认，页脚可随时再看；简繁切换覆盖新入口。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v27</span><time datetime="2026-12-13">2026-12-13</time><h3 class="serif">设计改观</h3></div>
+<ul>
+<li>全站视觉收敛为宣纸底、墨字、朱砂主色与黛青辅色，工具色只作小面积标识。</li>
+<li>等边距、44px 触控目标、可见焦点与减动效尊重；深色模式次要文字对比度整理。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v26</span><time datetime="2026-12-12">2026-12-12</time><h3 class="serif">学习补强</h3></div>
+<ul>
+<li>五术常见问题、奇门八门速查、梅花外应记录（只存本机）。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v25</span><time datetime="2026-12-12">2026-12-12</time><h3 class="serif">口径严谨化</h3></div>
+<ul>
+<li>六爻：旺相休囚死以月建五行为准，三合成局严口径，暗动/日破、真假空破标注。</li>
+<li>紫微流时与岁前/将前十二神；奇门门宫五态等格局标注；八字岁运标注。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">v24</span><h3 class="serif">公开基线版</h3></div>
+<ul>
+<li>五术排盘、书房、拾趣阁、国学入门、AI 提示词生成器与反馈齐备的公开版。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">2026-12-10</span><h3 class="serif">八字白话与书房</h3></div>
+<ul>
+<li>八字解读改白话：专业术语与结果在前，解释紧跟其后，并标明实验性口径。</li>
+<li>书房建成：分类浏览、搜索、在线阅读与下载，站长可上架新书。</li>
+<li>奇门遁甲与紫微斗数板块加入，五术齐全。</li>
+</ul></li>
+<li class="dc-ver"><div class="dc-ver-head"><span class="dc-badge">最初版本</span><h3 class="serif">从八字与梅花开始</h3></div>
+<ul>
+<li>八字排盘（出生地经度真太阳时校正）、梅花起卦、每日干支与今日宜忌、就盘问事、六爻纳甲装卦与历史记录、结果保存为图片、本机表单记忆。</li>
+</ul></li>
+</ol>
+</section>
+
 <!-- ============================================================
      ★★★ 赞助者名单（Ryan 在这里写）★★★
      每行一个名字，写在下面 MIYU_SPONSORS 数组里，例如：
@@ -2129,9 +2214,9 @@ window.MIYU_SPONSORS = [
 <div class="frow">
 <span class="seal">密</span>
 <b class="serif" id="footBrand" style="letter-spacing:.08em">密语</b>
-<span>综合学习助手 · v28b</span>
+<span>综合学习助手 · v28c</span>
 <span>八字 · 梅花易数 · 六爻纳甲 · 奇门遁甲 · 紫微斗数 · 书房 · 国学文化分享</span>
-<button type="button" class="edit-btn foot-quiet" id="gateReview">注意事项</button><button type="button" class="edit-btn edit-open foot-quiet" data-no-i18n data-v28-i18n>站长入口</button><a class="foot-quiet-link" data-no-i18n data-v28-i18n href="https://github.com/ziyouhuang852-max/mi-yu-books" target="_blank" rel="noopener">书库</a>
+<a class="foot-quiet-link" href="#about">详细介绍</a><a class="foot-quiet-link" href="#changelog">更新日志</a><button type="button" class="edit-btn foot-quiet" id="gateReview">注意事项</button><button type="button" class="edit-btn edit-open foot-quiet" data-no-i18n data-v28-i18n>站长入口</button><a class="foot-quiet-link" data-no-i18n data-v28-i18n href="https://github.com/ziyouhuang852-max/mi-yu-books" target="_blank" rel="noopener">书库</a>
 </div>
 <p class="creator-line"><span>创作者：<b>Ryan M</b></span><span class="creator-sep" aria-hidden="true">·</span><span>可通过分享链接在自己的 Muse 中打开使用</span></p>
 <p>本站为免费小站，只讲文化、不收费算命、不卖改运产品。排盘、起卦与提示词生成均在浏览器本地完成，生辰与排盘不随页面请求上传；表单与六爻历史只存这台设备，可清除。书房滚到附近时，浏览器会向 GitHub 请求公开书库目录，阅读或下载时请求对应文件；这些请求不带生辰或排盘，但 GitHub 会看到通常的网络请求信息。反馈只在你确认后由邮件应用发送；提示词只有你主动复制到外部服务时才会离开本页。</p>
@@ -2212,7 +2297,7 @@ window.MIYU_SPONSORS = [
 /* 密语 v9 收缩式手风琴：只移动原 DOM 节点，不重建表单/结果，不改算法与本地数据。 */
 (function(){
 "use strict";
-var IDS=["bazi","meihua","liuyao","qimen","ziwei","shufang","fun","intro","aiPrompt","feedback"], items={};
+var IDS=["bazi","meihua","liuyao","qimen","ziwei","shufang","fun","intro","aiPrompt","feedback","about","changelog"], items={};
 function setOpen(id,open){
  var it=items[id]; if(!it)return;
  it.section.classList.toggle("is-open",open);
@@ -5083,136 +5168,18 @@ return '<div class="field"><label for="lyYao' + (i+1) + '">第' + (i+1) + '次 �
 }).join("");
 })();
 
-var liuyaoMode = "shake";
-var liuyaoThrows = [];
-var liuyaoThrowCoins = [];
-var liuyaoShaking = false;
-var lastLiuyaoText = "";
-var COIN_NOTE_DEFAULT = "三枚铜钱：背记 3、字记 2。三背为老阳（9），两背一字为少阴（8），一背两字为少阳（7），三字为老阴（6）；老阴、老阳为动爻。概率：6、9 各 1/8，7、8 各 3/8。";
-function setLiuyaoMode(mode){
-liuyaoMode = mode;
-document.getElementById("tabShake").setAttribute("aria-selected", mode === "shake"? "true": "false");
-document.getElementById("tabManual").setAttribute("aria-selected", mode === "manual"? "true": "false");
-document.getElementById("shakePanel").hidden = mode!== "shake";
-document.getElementById("manualPanel").hidden = mode!== "manual";
-}
-document.getElementById("tabShake").addEventListener("click", function(){ setLiuyaoMode("shake");});
-document.getElementById("tabManual").addEventListener("click", function(){ setLiuyaoMode("manual");});
-
-function renderThrows(){
-document.getElementById("throwList").innerHTML = liuyaoThrows.map(function(v, i){
-var moving = (v === 6 || v === 9);
-var faces = (liuyaoThrowCoins[i] || []).map(function(c){ return c === 3? "背": "字";}).join("·");
-return '<li' + (moving? ' class="moving"': "") + ">" + YAO_NAMES[i] + (faces? " " + faces: "") + " <b>" +
-YAO_LABEL[v] + "（" + v + (moving? " · 动": "") + "）</b></li>";
-}).join("");
-var btn = document.getElementById("shakeBtn");
-var inProgress = liuyaoShaking || (liuyaoThrows.length > 0 && liuyaoThrows.length < 6);
-if (liuyaoShaking){
-btn.textContent = YAO_NAMES[liuyaoThrows.length] + "已锁定…";
-btn.disabled = true;
-} else if (liuyaoThrows.length >= 6){
-btn.textContent = "已摇满六爻";
-btn.disabled = true;
-} else {
-btn.textContent = "摇" + YAO_NAMES[liuyaoThrows.length];
-btn.disabled = false;
-}
-/* 中途锁定题目与起卦方式防改题；但可中止本次摇卦作废重来（两步确认，不记历史） */
-var resetBtn = document.getElementById("shakeReset");
-resetBtn.disabled = liuyaoShaking;
-if (!liuyaoShaking && liuyaoThrows.length > 0 && liuyaoThrows.length < 6){
-resetBtn.textContent = window.__miyuAbortArm ? "确认中止？已摇 " + liuyaoThrows.length + " 爻作废" : "中止本次摇卦";
-resetBtn.setAttribute("aria-label", "中止本次摇卦，已摇的爻作废，不记入历史");
-} else {
-resetBtn.textContent = "重新摇";
-resetBtn.setAttribute("aria-label", "清空已摇的六爻重新开始");
-}
-document.getElementById("tabManual").disabled = inProgress;
-document.getElementById("liuyaoQuestion").disabled = inProgress;
-document.querySelectorAll('input[name="liuyaoTopic"]').forEach(function(el){ el.disabled = inProgress;});
-for (var i = 1; i <= 6; i++) document.getElementById("lyYao" + i).disabled = inProgress;
-}
-/* 三枚独立公平硬币：每枚取一个密码学随机字节的最低位（0/1 等概率，无取模偏差）；
-   背=3、字=2，故 6:7:8:9 = 1:3:3:1。crypto 不可用时才回退 Math.random。 */
-function miyuFairCoins(){
-try {
-var b = new Uint8Array(3);
-window.crypto.getRandomValues(b);
-return [0,1,2].map(function(i){ return (b[i] & 1)? 3: 2;});
-} catch (e) {
-return [0,1,2].map(function(){ return Math.random() < 0.5? 3: 2;});
-}
-}
-document.getElementById("shakeBtn").addEventListener("click", function(){
-if (liuyaoShaking || liuyaoThrows.length >= 6) return; /* 连点不产生第二爻 */
-window.__miyuAbortArm = false;
-var coins = miyuFairCoins(); /* 结果先定，动画只负责展示，绝不重抽 */
-var sum = coins[0] + coins[1] + coins[2];
-var pos = liuyaoThrows.length;
-liuyaoShaking = true;
-[1,2,3].forEach(function(i){
-var el = document.getElementById("coin" + i);
-el.textContent = "钱";
-el.classList.remove("idle", "shaking");
-void el.offsetWidth; /* 重启动画 */
-el.classList.add("shaking");
-});
-document.getElementById("coinNote").textContent = YAO_NAMES[pos] + "已锁定，铜钱落定中…";
-renderThrows();
-var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-setTimeout(function(){
-coins.forEach(function(c, i){
-var el = document.getElementById("coin" + (i+1));
-el.textContent = c === 3? "背": "字";
-el.classList.remove("idle", "shaking");
-});
-liuyaoThrows.push(sum);
-liuyaoThrowCoins.push(coins.slice());
-document.getElementById("lyYao" + (pos+1)).value = String(sum);
-document.getElementById("coinNote").textContent =
-YAO_NAMES[pos] + "：第1枚" + (coins[0] === 3? "背": "字") + "、第2枚" + (coins[1] === 3? "背": "字") + "、第3枚" + (coins[2] === 3? "背": "字") +
-"，合计 " + sum + "，为" + YAO_LABEL[sum] + ((sum === 6 || sum === 9)? "（动爻）": "（静爻）") + "。";
-liuyaoShaking = false;
-renderThrows();
-if (liuyaoThrows.length === 6) castLiuyaoAndRecord(liuyaoThrows.slice(), "shake");
-}, reduced? 30: 650);
-});
-document.getElementById("shakeReset").addEventListener("click", function(){
-if (liuyaoShaking) return;
-if (liuyaoThrows.length > 0 && liuyaoThrows.length < 6 && !window.__miyuAbortArm){
-window.__miyuAbortArm = true;
-renderThrows();
-document.getElementById("coinNote").textContent = "已摇 " + liuyaoThrows.length + " 爻。再点一次「确认中止」作废本次摇卦（不记入历史），或继续摇下一爻。";
-setTimeout(function(){ if (window.__miyuAbortArm){ window.__miyuAbortArm = false; renderThrows(); } }, 5000);
-return;
-}
-window.__miyuAbortArm = false;
-liuyaoThrows = [];
-liuyaoThrowCoins = [];
-[1,2,3].forEach(function(i){
-var el = document.getElementById("coin" + i);
-el.textContent = "钱";
-el.classList.add("idle");
-});
+/* 六爻只允许手动输入：自己摇好六爻后逐爻填入，站内不做自动/随机摇卦。 */
+document.getElementById("manualClear").addEventListener("click", function(){
 for (var i = 1; i <= 6; i++) document.getElementById("lyYao" + i).value = "";
-document.getElementById("coinNote").textContent = COIN_NOTE_DEFAULT;
-lastLiuyaoText=""; lastLiuyaoExport=null; document.getElementById("liuyaoResult").classList.remove("show");
-renderThrows();
+var err = document.getElementById("liuyaoError");
+err.classList.remove("show"); err.textContent = "";
+document.getElementById("lyYao1").focus();
 });
-renderThrows();
 
 document.getElementById("liuyaoForm").addEventListener("submit", function(ev){
 ev.preventDefault();
 var err = document.getElementById("liuyaoError");
 err.classList.remove("show");
-if (liuyaoMode === "shake"){
-if (liuyaoThrows.length < 6){
-err.textContent = "还差 " + (6 - liuyaoThrows.length) + " 爻，点「摇" + YAO_NAMES[liuyaoThrows.length] + "」摇满六爻。";
-err.classList.add("show");
-}
-return;
-}
 var values = [];
 for (var i = 1; i <= 6; i++){
 var v = parseInt(document.getElementById("lyYao" + i).value, 10);
@@ -5595,7 +5562,7 @@ document.getElementById("liuyaoResult").classList.add("show");
 }
 
 /* ================= 六爻历史记录（模块 2A + 2B，方案 v5） =================
-   铜钱摇卦与手动起卦共用 castLiuyaoAndRecord 保存；默认「查看原卦」
+   手动填爻经 castLiuyaoAndRecord 保存；默认「查看原卦」
    只显示保存的原始排盘快照，不重新计算；「按今天重排」由用户主动
    选择，调用现有 castLiuyao。导出 / 导入 / 删除 / 清空按 v5：严格
    字段校验、全量校验后一次性提交、文件内与已有记录分别去重、20 条
@@ -5776,7 +5743,7 @@ var guaText = rec.movingLines.length? rec.benGua + " 之 " + rec.bianGua: rec.be
 var dongText = rec.movingLines.length?
 rec.movingLines.map(function(pos){ return YAO_NAMES[pos - 1];}).join("、") + "动": "无动爻";
 var sub = "问" + rec.topicLabel + (rec.question? "：" + rec.question: "") +
-" · " + dongText + " · " + (rec.source === "manual"? "手动起卦": "铜钱摇卦");
+" · " + dongText + " · " + (rec.source === "manual"? "手动填爻": "旧版记录");
 function act(action, label, cls){
 return '<button type="button" class="copy-btn lh-btn' + (cls || "") + '" data-history-action="' + action +
 '" data-history-id="' + escapeHtml(rec.id) + '" aria-label="' + label + "：" + escapeHtml(guaText) + '">' + label + "</button>";
@@ -5839,7 +5806,7 @@ benGua: names.benGua,
 bianGua: names.bianGua,
 movingLines: names.movingLines,
 pillars: miyuCurrentLiuyaoPillars(),
-source: source === "manual"? "manual": "shake",
+source: "manual",
 resultText: (lastLiuyaoText || "").trim()
 };
 var loaded = loadLiuyaoHistoryDetailed();
@@ -8215,6 +8182,8 @@ Object.assign(DICTS["zh-Hant"],{"命主称呼":"命主稱呼","本站无姓名�
 Object.assign(DICTS.en,{"命主称呼：命主（本站无姓名输入，未提供姓名）":"Subject: the chart subject (this site has no name input; no name provided)","男命":"Male","女命":"Female","实岁":"actual age","农历":"Lunar date","日元":"Day Master","日支":"Day branch","五行缺失（明字计数，不算藏干）":"Missing elements (visible characters only, hidden stems excluded)","今前后5年流年（立春年界，本站年柱函数派生）":"Annual pillars five years before and after (Lichun boundary, derived by the site year-pillar function)","未实现字段：星运、自坐、纳音全名、小运、整柱截脚/自合等整柱关系、胎元、命宫、流月流日（均未提供）":"Not implemented: star-fortune stages, self-seating, full nayin names, minor luck, whole-pillar relations, fetal origin, life palace, monthly/daily pillars (none provided)"});
 Object.assign(DICTS.en,{"出生地（决定经度与时区）":"Birthplace (sets longitude and time zone)","搜索城市，如：广州 / Toronto":"Search a city, e.g. Guangzhou / Toronto","用我的定位选最近城市":"Use my location for the nearest city","定位只在你点击时于本机使用，不上传、不保存精确坐标；也可以手动搜索选择。":"Location is used on this device only when you tap, to pick the nearest city. Precise coordinates are not uploaded or saved; you can also search manually.","夏令时回拨：这个钟表时间出现两次":"Daylight-saving fall-back: this clock time occurs twice","第一次出现（默认）":"First occurrence (default)","第二次出现":"Second occurrence","两次相差 1 小时，请按出生记录选择；不确定先用第一次。":"The two differ by one hour. Choose from the birth record; if unsure, use the first.","两次相差 1 小时；不确定先用第一次。":"The two differ by one hour; if unsure, use the first.","出生时间（紫微必须知道时辰）":"Birth time (Zi Wei requires the hour)","命宫、身宫由生时决定；只知大概时段时，填该时段中间时间并自行留意误差。":"Life and Body Palaces depend on the birth hour. If you only know a rough period, enter its midpoint and allow for error.","知道确切出生时间":"Exact birth time known","不知道，只知日期（不排时柱）":"Unknown; date only (no Hour Pillar)","自定义时区（固定 UTC 偏移，不含夏令时）":"Custom time zone (fixed UTC offset, no DST)","按出生地经度校正为真太阳时（推荐）":"Correct to true solar time by longitude (recommended)","不校正，按钟表时间排盘":"No correction; use clock time","真太阳时按经度差与时差方程修正钟表时间，时辰交界附近可能改变时柱。":"True solar time adjusts clock time by longitude and the equation of time; near an hour boundary it can change the Hour Pillar.","真太阳时按经度差与时差方程修正钟表时间，时辰交界附近可能改变命宫。":"True solar time adjusts clock time by longitude and the equation of time; near an hour boundary it can change the Life Palace.","其他城市（手动填经度与时区）…":"Other city (enter longitude and time zone)…","起局时间（本机时区）":"Casting time (device time zone)","中国大陆":"Mainland China","港澳台":"Hong Kong, Macau, Taiwan","加拿大":"Canada","美国":"United States","欧洲":"Europe","澳洲新西兰":"Australia and New Zealand","亚洲其他":"Other Asia","时区":"time zone","夏令时重叠时刻第":"DST overlap, occurrence ","次出现":"","固定":"fixed","不含夏令时":"no DST","定位附近":"Near my location","起局时间（本机设备时区）":"Casting time (device time zone)","起局时间按这台设备的时区解释，本站不提供起局地时区选择。设备时区与起局地不同时，结果会与按起局地时间排的不同；请先把设备时区改到起局地，或自行换算成设备时区的时间再填。":"Casting time is read in this device's time zone; there is no casting-place time zone option. If the device zone differs from the casting place, the chart will differ from one cast in local time there. Set the device zone to the casting place first, or convert the time yourself.","设备时区，无起局地时区选择":"device time zone, no casting-place zone option","固定偏移不是 IANA 时区，不会自动处理夏令时。出生地有夏令时请优先选预置城市；用自定义时，请按出生当日实际偏移手动选择。":"A fixed offset is not an IANA time zone and does not handle daylight saving automatically. If the birthplace observes DST, prefer a preset city; with a custom offset, pick the actual offset on the birth date yourself.","固定偏移，非 IANA 时区，不自动处理夏令时":"fixed offset, not an IANA zone, DST not handled automatically","城市经度为城市中心约数（保留 2 位小数）；经度差 0.25° 约等于 1 分钟真太阳时。临近时辰交界时请选“其他城市”手动填精确经度，本站不保证分钟级准确。":"City longitudes are city-centre approximations (2 decimal places); 0.25° of longitude is about 1 minute of true solar time. Near an hour boundary, choose Other city and enter the exact longitude. Minute-level accuracy is not guaranteed.","已选最近城市（300 公里内降级选择，用该城中心经度，与实际位置的经度差可能带来数分钟真太阳时误差，临近时辰交界请手动填精确经度）：":"Nearest city selected (degraded choice within 300 km; uses that city's centre longitude, which may differ from your actual longitude by several minutes of true solar time—enter the exact longitude near an hour boundary): ","命宫、身宫由生时决定；时辰未知则不能准确排盘，本站不提供未知时辰排盘，请先核实出生时辰。只知大概时段时，填该时段中间时间并自行留意误差。":"Life and Body Palaces depend on the birth hour. If the hour is unknown the chart cannot be cast accurately, and this site does not offer unknown-hour casting—please verify the birth hour first. If you only know a rough period, enter its midpoint and allow for error.","起局时间按设备时区、无起局地时区选择":"casting time uses the device time zone, with no casting-place zone option","城市经度为中心约数（0.25°≈1 分钟真太阳时），不保证分钟级准确":"city longitudes are centre approximations (0.25° ≈ 1 minute of true solar time); minute-level accuracy is not guaranteed"});
 Object.assign(DICTS["zh-Hant"],{"出生地（决定经度与时区）":"出生地（決定經度與時區）","搜索城市，如：广州 / Toronto":"搜尋城市，如：廣州 / Toronto","用我的定位选最近城市":"用我的定位選最近城市","定位只在你点击时于本机使用，不上传、不保存精确坐标；也可以手动搜索选择。":"定位只在你點擊時於本機使用，不上傳、不保存精確坐標；也可以手動搜尋選擇。","夏令时回拨：这个钟表时间出现两次":"夏令時回撥：這個鐘表時間出現兩次","第一次出现（默认）":"第一次出現（預設）","第二次出现":"第二次出現","两次相差 1 小时，请按出生记录选择；不确定先用第一次。":"兩次相差 1 小時，請按出生記錄選擇；不確定先用第一次。","两次相差 1 小时；不确定先用第一次。":"兩次相差 1 小時；不確定先用第一次。","出生时间（紫微必须知道时辰）":"出生時間（紫微必須知道時辰）","命宫、身宫由生时决定；只知大概时段时，填该时段中间时间并自行留意误差。":"命宮、身宮由生時決定；只知大概時段時，填該時段中間時間並自行留意誤差。","知道确切出生时间":"知道確切出生時間","不知道，只知日期（不排时柱）":"不知道，只知日期（不排時柱）","自定义时区（固定 UTC 偏移，不含夏令时）":"自定義時區（固定 UTC 偏移，不含夏令時）","按出生地经度校正为真太阳时（推荐）":"按出生地經度校正為真太陽時（推薦）","不校正，按钟表时间排盘":"不校正，按鐘表時間排盤","真太阳时按经度差与时差方程修正钟表时间，时辰交界附近可能改变时柱。":"真太陽時按經度差與時差方程修正鐘表時間，時辰交界附近可能改變時柱。","真太阳时按经度差与时差方程修正钟表时间，时辰交界附近可能改变命宫。":"真太陽時按經度差與時差方程修正鐘表時間，時辰交界附近可能改變命宮。","其他城市（手动填经度与时区）…":"其他城市（手動填經度與時區）…","起局时间（本机时区）":"起局時間（本機時區）","中国大陆":"中國大陸","港澳台":"港澳台","加拿大":"加拿大","美国":"美國","欧洲":"歐洲","澳洲新西兰":"澳洲紐西蘭","亚洲其他":"亞洲其他","时区":"時區","夏令时重叠时刻":"夏令時重疊時刻","次出现":"次出現","固定":"固定","不含夏令時":"不含夏令時","定位附近":"定位附近","起局时间（本机设备时区）":"起局時間（本機設備時區）","起局时间按这台设备的时区解释，本站不提供起局地时区选择。设备时区与起局地不同时，结果会与按起局地时间排的不同；请先把设备时区改到起局地，或自行换算成设备时区的时间再填。":"起局時間按這台設備的時區解釋，本站不提供起局地時區選擇。設備時區與起局地不同時，結果會與按起局地時間排的不同；請先把設備時區改到起局地，或自行換算成設備時區的時間再填。","设备时区，无起局地时区选择":"設備時區，無起局地時區選擇","固定偏移不是 IANA 时区，不会自动处理夏令时。出生地有夏令时请优先选预置城市；用自定义时，请按出生当日实际偏移手动选择。":"固定偏移不是 IANA 時區，不會自動處理夏令時。出生地有夏令時請優先選預置城市；用自定義時，請按出生當日實際偏移手動選擇。","固定偏移，非 IANA 时区，不自动处理夏令时":"固定偏移，非 IANA 時區，不自動處理夏令時","城市经度为城市中心约数（保留 2 位小数）；经度差 0.25° 约等于 1 分钟真太阳时。临近时辰交界时请选“其他城市”手动填精确经度，本站不保证分钟级准确。":"城市經度為城市中心約數（保留 2 位小數）；經度差 0.25° 約等於 1 分鐘真太陽時。臨近時辰交界時請選「其他城市」手動填精確經度，本站不保證分鐘級準確。","已选最近城市（300 公里内降级选择，用该城中心经度，与实际位置的经度差可能带来数分钟真太阳时误差，临近时辰交界请手动填精确经度）：":"已選最近城市（300 公里內降級選擇，用該城中心經度，與實際位置的經度差可能帶來數分鐘真太陽時誤差，臨近時辰交界請手動填精確經度）：","命宫、身宫由生时决定；时辰未知则不能准确排盘，本站不提供未知时辰排盘，请先核实出生时辰。只知大概时段时，填该时段中间时间并自行留意误差。":"命宮、身宮由生時決定；時辰未知則不能準確排盤，本站不提供未知時辰排盤，請先核實出生時辰。只知大概時段時，填該時段中間時間並自行留意誤差。","起局时间按设备时区、无起局地时区选择":"起局時間按設備時區、無起局地時區選擇","城市经度为中心约数（0.25°≈1 分钟真太阳时），不保证分钟级准确":"城市經度為中心約數（0.25°≈1 分鐘真太陽時），不保證分鐘級準確"});
+/* v28c-i18n：详细介绍/更新日志/手动摇法繁体词条 */
+Object.assign(DICTS["zh-Hant"],{"0个正面、3个反面": "0個正面、3個反面", "1个正面、2个反面": "1個正面、2個反面", "2个正面、1个反面": "2個正面、1個反面", "3个正面、0个反面": "3個正面、0個反面", "AI 深挖默认脱敏加发送前预览，完整版二次确认；分享复制自动脱敏。": "AI 深挖默認脫敏加發送前預覽，完整版二次確認；分享復制自動脫敏。", "——先看结论与所问之事的重点。": "——先看結論與所問之事的重點。", "——用 AI 深挖这盘、复制脱敏分享版；八字还能就盘连着问。": "——用 AI 深挖這盤、復制脫敏分享版；八字還能就盤連著問。", "——盘面本身：四柱、卦象、九宫或十二宫，结论从哪来。": "——盤面本身：四柱、卦象、九宮或十二宮，結論從哪來。", "——规则与口径、已支持与未支持，折叠在结果里随时展开核对。": "——規則與口徑、已支持與未支持，折疊在結果裡隨時展開核對。", "。用普通硬币时，先定好哪一面算字面，六次都按同一个标准，不要中途换。": "。用普通硬幣時，先定好哪一面算字面，六次都按同一個標準，不要中途換。", "三枚一起摇一摇，丢在桌上。": "三枚一起搖一搖，丟在桌上。", "不收费算命，不卖改运产品，不接在线 AI 模型。解读含简化与不同流派口径，结果可能不准确，不能证明预测准确；不要拿它做医疗、投资、法律、心理或人生重大决定，重要的事请咨询专业人士并相信自己的判断。": "不收費算命，不賣改運產品，不接在線 AI 模型。解讀含簡化與不同流派口徑，結果可能不準確，不能證明預測準確；不要拿它做醫療、投資、法律、心理或人生重大決定，重要的事請咨詢專業人士並相信自己的判斷。", "专家参数折叠：真太阳时与夏令时收进高级设置，夏令时歧义出现时自动展开。": "專家參數折疊：真太陽時與夏令時收進高級設置，夏令時歧義出現時自動展開。", "为何这样排": "為何這樣排", "主链路收敛": "主鏈路收斂", "书房": "書房", "书房会联网向 GitHub 请求公开书库目录与文件，请求不带生辰或排盘，但 GitHub 会看到通常的网络请求信息。": "書房會聯網向 GitHub 請求公開書庫目錄與文件，請求不帶生辰或排盤，但 GitHub 會看到通常的網絡請求信息。", "书房建成：分类浏览、搜索、在线阅读与下载，站长可上架新书。": "書房建成：分類瀏覽、搜索、在線閱讀與下載，站長可上架新書。", "五术常见问题、奇门八门速查、梅花外应记录（只存本机）。": "五術常見問題、奇門八門速查、梅花外應記錄（只存本機）。", "五术排盘、书房、拾趣阁、国学入门、AI 提示词生成器与反馈齐备的公开版。": "五術排盤、書房、拾趣閣、國學入門、AI 提示詞生成器與反饋齊備的公開版。", "五术排盘、起卦与提示词生成都在浏览器本地完成，生辰不上传，排盘不需要账号或密钥。": "五術排盤、起卦與提示詞生成都在瀏覽器本地完成，生辰不上傳，排盤不需要賬號或密鑰。", "五术速览：适合问什么 · 要填什么 · 按什么口径": "五術速覽：適合問什麼 · 要填什麼 · 按什麼口徑", "交节表定年月，真太阳时按出生地经度校正（可关，专家参数里折叠），晚子时按次日；格局为月令取格并标透藏，旺衰为多因素评分并给分级喜忌与争议点。城市经度为中心约数，不保证分钟级准确。": "交節表定年月，真太陽時按出生地經度校正（可關，專家參數裡折疊），晚子時按次日；格局為月令取格並標透藏，旺衰為多因素評分並給分級喜忌與爭議點。城市經度為中心約數，不保證分鐘級準確。", "什么都不用填，用此刻时间起卦；或随手报两个正整数。": "什麼都不用填，用此刻時間起卦；或隨手報兩個正整數。", "今天的时间名字：年、月、日、时四柱与今日宜忌。宜忌按日干支五行生成，只作文化娱乐口径提醒，不作行事依据。": "今天的時間名字：年、月、日、時四柱與今日宜忌。宜忌按日干支五行生成，只作文化娛樂口徑提醒，不作行事依據。", "今日密语卡、时辰罗盘、节气倒计时、五行小试炼、随手翻一卦；国学入门三篇短文讲日主、梅花起卦与紫微排盘。纯文化娱乐，同日同卡。": "今日密語卡、時辰羅盤、節氣倒計時、五行小試煉、隨手翻一卦；國學入門三篇短文講日主、梅花起卦與紫微排盤。純文化娛樂，同日同卡。", "从八字与梅花开始": "從八字與梅花開始", "全站视觉收敛为宣纸底、墨字、朱砂主色与黛青辅色，工具色只作小面积标识。": "全站視覺收斂為宣紙底、墨字、朱砂主色與黛青輔色，工具色只作小面積標識。", "八字排盘 · 就盘问事": "八字排盤 · 就盤問事", "八字排盘（出生地经度真太阳时校正）、梅花起卦、每日干支与今日宜忌、就盘问事、六爻纳甲装卦与历史记录、结果保存为图片、本机表单记忆。": "八字排盤（出生地經度真太陽時校正）、梅花起卦、每日干支與今日宜忌、就盤問事、六爻納甲裝卦與歷史記錄、結果保存為圖片、本機表單記憶。", "八字白话与书房": "八字白話與書房", "八字解读改白话：专业术语与结果在前，解释紧跟其后，并标明实验性口径。": "八字解讀改白話：專業術語與結果在前，解釋緊跟其後，並標明實驗性口徑。", "公开基线版": "公開基線版", "六次都填好，点「六次都填好了，开始排卦」。": "六次都填好，點「六次都填好了，開始排卦」。", "六爻取消站内机械/自动摇卦：手动填六爻是唯一入卦方式，板块内附大白话摇法说明；历史记录保留，旧记录仍可查看、导出与导入。": "六爻取消站內機械/自動搖卦：手動填六爻是唯一入卦方式，板塊內附大白話搖法說明；歷史記錄保留，舊記錄仍可查看、導出與導入。", "六爻只接受手动填入：先选想问的事，自己拿三枚硬币摇六次（下面有大白话摇法），再把每次的正反面结果逐爻填进来，本站不提供自动或机械摇卦。装卦会排出本卦、变卦、卦宫、纳甲、六亲、世应、六神与动爻，再结合所问之事给一段文化娱乐口径的解读。用神旺衰含月令旺相休囚死（以月建五行为准）与站内简化评分，已标注六冲六合、进退神、伏吟反吟、暗动/日破、真假空破，并按《增删卜易》卦例严口径判定三合成局（虚一待用/实成）；月建按嵌入交节表（1899–2101）定节；交节时刻本身仍应核对本机时钟。": "六爻只接受手動填入：先選想問的事，自己拿三枚硬幣搖六次（下面有大白話搖法），再把每次的正反面結果逐爻填進來，本站不提供自動或機械搖卦。裝卦會排出本卦、變卦、卦宮、納甲、六親、世應、六神與動爻，再結合所問之事給一段文化娛樂口徑的解讀。用神旺衰含月令旺相休囚死（以月建五行為準）與站內簡化評分，已標注六沖六合、進退神、伏吟反吟、暗動/日破、真假空破，並按《增刪卜易》卦例嚴口徑判定三合成局（虛一待用/實成）；月建按嵌入交節表（1899–2101）定節；交節時刻本身仍應核對本機時鐘。", "六爻纳甲 · 装卦": "六爻納甲 · 裝卦", "六爻：旺相休囚死以月建五行为准，三合成局严口径，暗动/日破、真假空破标注。": "六爻：旺相休囚死以月建五行為準，三合成局嚴口徑，暗動/日破、真假空破標注。", "其他板块": "其他板塊", "准备三枚一样的硬币。": "準備三枚一樣的硬幣。", "出生年月日时与出生地（1900–2100）；时辰可填未知。": "出生年月日時與出生地（1900–2100）；時辰可填未知。", "出生年月日时与出生地；时辰必填，可带入八字表单的生辰。": "出生年月日時與出生地；時辰必填，可帶入八字表單的生辰。", "去梅花、六爻、奇门；": "去梅花、六爻、奇門；", "反馈": "反饋", "口径严谨化": "口徑嚴謹化", "口径：": "口徑：", "古籍按分类浏览、搜索，在线读 txt/md，或打开、下载 PDF 与 EPUB。书房需要联网读取公开书库；其余板块断网也能用。": "古籍按分類瀏覽、搜索，在線讀 txt/md，或打開、下載 PDF 與 EPUB。書房需要聯網讀取公開書庫；其餘板塊斷網也能用。", "只接受手动填入。自己拿三枚硬币摇六次，按板块里的大白话说明把每次正反面逐爻填进来；本站不提供自动或机械摇卦。": "只接受手動填入。自己拿三枚硬幣搖六次，按板塊裡的大白話說明把每次正反面逐爻填進來；本站不提供自動或機械搖卦。", "同样再摇五次": "同樣再搖五次", "回归修复：深色地点按钮、底部五栏遮挡、注意事项展开标签、地点选后撤销。": "回歸修復：深色地點按鈕、底部五欄遮擋、注意事項展開標籤、地點選後撤銷。", "复制结果与保存图片含完整生辰，自己留存没问题；发给别人请用脱敏版，分享复制会自动脱敏。": "復制結果與保存圖片含完整生辰，自己留存沒問題；發給別人請用脫敏版，分享復制會自動脫敏。", "奇门遁甲": "奇門遁甲", "奇门遁甲与紫微斗数板块加入，五术齐全。": "奇門遁甲與紫微鬥數板塊加入，五術齊全。", "学习补强": "學習補強", "学国学": "學國學", "定位只在你点击时于本机选最近城市，不上传、不保存精确坐标；也可以手动搜索选择。": "定位只在你點擊時于本機選最近城市，不上傳、不保存精確坐標；也可以手動搜索選擇。", "密语是一个免费的国学学习小站：把八字、梅花易数、六爻纳甲、奇门遁甲、紫微斗数五套老工具做成谁都能上手的网页排盘，再配书房、国学入门和拾趣阁。这一页讲清每个板块适合做什么、要填什么、按什么口径排、边界在哪。版本变化看": "密語是一個免費的國學學習小站：把八字、梅花易數、六爻納甲、奇門遁甲、紫微鬥數五套老工具做成誰都能上手的網頁排盤，再配書房、國學入門和拾趣閣。這一頁講清每個板塊適合做什麼、要填什麼、按什麼口徑排、邊界在哪。版本變化看", "少阳（7）· 阳爻，不变（静爻）": "少陽（7）· 陽爻，不變（靜爻）", "少阴（8）· 阴爻，不变（静爻）": "少陰（8）· 陰爻，不變（靜爻）", "心里想着要问的那件事，一件事摇一卦，摇的过程中不要换问题。": "心裡想著要問的那件事，一件事搖一卦，搖的過程中不要換問題。", "怎么开始": "怎麼開始", "怎么摇、怎么填": "怎麼搖、怎麼填", "怎么摇、怎么填（照着做就行）": "怎麼搖、怎麼填（照著做就行）", "手机底部五栏导航加抽屉，站长入口收进页脚。": "手機底部五欄導航加抽屜，站長入口收進頁腳。", "拾趣阁 · 国学入门": "拾趣閣 · 國學入門", "排盘依据": "排盤依據", "排盘对不上、文案看不懂、想要新功能，都可以写。反馈只在你确认后由邮件应用发送，或复制下来自己发。": "排盤對不上、文案看不懂、想要新功能，都可以寫。反饋只在你確認後由郵件應用發送，或復制下來自己發。", "提示词只有你主动复制到外部服务时才会离开本页，复制前请看一遍预览，删去不想外发的内容。": "提示詞只有你主動復制到外部服務時才會離開本頁，復制前請看一遍預覽，刪去不想外發的內容。", "数一数几个正面、几个反面": "數一數幾個正面、幾個反面", "新增「更新日志」，首页学国学卡、页脚与底部「本机」抽屉都加入口。": "新增「更新日志」，首頁學國學卡、頁腳與底部「本機」抽屜都加入口。", "新增「详细介绍」：五术适合问什么、要填什么、按什么口径，结果四层怎么读，隐私与本机数据一次讲清。": "新增「詳細介紹」：五術適合問什麼、要填什麼、按什麼口徑，結果四層怎麼讀，隱私與本機數據一次講清。", "时家奇门拆补转盘，中五寄坤二，阴阳遁局数、值符值使齐全，门宫五态与部分格局有标注；倾向评分为站内简化评分。起局时间按设备时区，无起局地时区选择。": "時家奇門拆補轉盤，中五寄坤二，陰陽遁局數、值符值使齊全，門宮五態與部分格局有標注；傾向評分為站內簡化評分。起局時間按設備時區，無起局地時區選擇。", "本盘要点": "本盤要點", "本站不接在线模型，而是帮你把盘面整理成一份提示词，自己拿去问外部 AI。默认脱敏版：只带五行、十神、宫位等派生结构，不带姓名、具体问题、出生日期时间、地点与完整四柱；生成前可预览，完整版需二次确认。": "本站不接在線模型，而是幫你把盤面整理成一份提示詞，自己拿去問外部 AI。默認脫敏版：只帶五行、十神、宮位等派生結構，不帶姓名、具體問題、出生日期時間、地點與完整四柱；生成前可預覽，完整版需二次確認。", "梅花易数": "梅花易數", "每个版本改了什么，按时间倒序。功能怎么用看": "每個版本改了什麼，按時間倒序。功能怎麼用看", "看今日干支与今日密语卡；": "看今日干支與今日密語卡；", "看自己——十二宫看人生各面：命宫、夫妻、财帛、官禄等。": "看自己——十二宮看人生各面：命宮、夫妻、財帛、官祿等。", "看自己——性格底色、格局喜用、大运流年，排完就着这张盘连着问姻缘、事业、财运、学业。": "看自己——性格底色、格局喜用、大運流年，排完就著這張盤連著問姻緣、事業、財運、學業。", "等边距、44px 触控目标、可见焦点与减动效尊重；深色模式次要文字对比度整理。": "等邊距、44px 觸控目標、可見焦點與減動效尊重；深色模式次要文字對比度整理。", "紫微斗数": "紫微鬥數", "紫微流时与岁前/将前十二神；奇门门宫五态等格局标注；八字岁运标注。": "紫微流時與歲前/將前十二神；奇門門宮五態等格局標注；八字歲運標注。", "纳甲装卦为通行规则，排出卦宫、六亲、世应、六神；旺相休囚死以月建五行为准，三合成局按卦例严口径判定，暗动/日破、真假空破有标注，旺衰总评为站内简化评分。历史记录只存本机，可导出备份。": "納甲裝卦為通行規則，排出卦宮、六親、世應、六神；旺相休囚死以月建五行為準，三合成局按卦例嚴口徑判定，暗動/日破、真假空破有標注，旺衰總評為站內簡化評分。歷史記錄只存本機，可導出備份。", "结果四层：本盘要点、排盘依据、为何这样排、下一步，五术统一。": "結果四層：本盤要點、排盤依據、為何這樣排、下一步，五術統一。", "结果怎么读": "結果怎麼讀", "统一生辰档案：单人档案八字与紫微共用，临时他人模式退出即清、不覆盖本人。": "統一生辰檔案：單人檔案八字與紫微共用，臨時他人模式退出即清、不覆蓋本人。", "综合学习助手 · v28c": "综合學習助手 · v28c", "老阳（9）· 阳爻，会变（动爻）": "老陽（9）· 陽爻，會變（動爻）", "老阴（6）· 阴爻，会变（动爻）": "老陰（6）· 陰爻，會變（動爻）", "自己摇好六爻，手动填入装卦：卦宫、纳甲、六亲、世应、六神与用神旺衰。": "自己搖好六爻，手動填入裝卦：卦宮、納甲、六親、世應、六神與用神旺衰。", "表单、生辰档案、六爻历史、收藏与打卡只存这台设备的浏览器，可在各板块清除；清理浏览器或换设备会丢失，六爻历史请定期导出备份。": "表單、生辰檔案、六爻歷史、收藏與打卡只存這台設備的瀏覽器，可在各板塊清除；清理瀏覽器或換設備會丟失，六爻歷史請定期導出備份。", "记分小窍门：反面（背）记 3 分，正面（字）记 2 分，三枚加起来就是 6、7、8、9，和下面每个选项后面标的数字对得上，填之前可以核对一遍。": "記分小竅門：反面（背）記 3 分，正面（字）記 2 分，三枚加起來就是 6、7、8、9，和下面每個選項後面標的數字對得上，填之前可以核對一遍。", "讲文化、学方法、陪你多认识自己一点。排盘按页面标明的规则在你的浏览器里计算，白话解读紧跟专业术语，规则清单写明已支持与未支持的部分，不装神秘。": "講文化、學方法、陪你多認識自己一點。排盤按頁面標明的規則在你的瀏覽器裡計算，白話解讀緊跟專業術語，規則清單寫明已支持與未支持的部分，不裝神秘。", "设计改观": "設計改觀", "详细介绍": "詳細介紹", "详细介绍、更新日志与六爻手动填爻": "詳細介紹、更新日志與六爻手動填爻", "读书房与国学入门。生辰档案填一次，八字与紫微共用；为他人排盘用临时模式，退出即清、不覆盖本人档案。": "讀書房與國學入門。生辰檔案填一次，八字與紫微共用；為他人排盤用臨時模式，退出即清、不覆蓋本人檔案。", "起局日期时间（默认此刻），可写想问的事。": "起局日期時間（默認此刻），可寫想問的事。", "还没有记录，手动填一卦试试。": "還沒有記錄，手動填一卦試試。", "这不是什么": "這不是什麼", "这是什么": "這是什麼", "进入前注意事项确认，页脚可随时再看；简繁切换覆盖新入口。": "進入前注意事項確認，頁腳可隨時再看；簡繁切換覆蓋新入口。", "适合：": "適合：", "通行安星加通行本生年四化，年界以春节为准、子时按当日、闰月十五/十六分界；十四主星、庙旺、辅煞杂曜、大限小限与今日流年流月流日流时齐全。各派取法不同，页面标明本站口径。": "通行安星加通行本生年四化，年界以春節為準、子時按當日、閏月十五/十六分界；十四主星、廟旺、輔煞雜曜、大限小限與今日流年流月流日流時齊全。各派取法不同，頁面標明本站口徑。", "邵雍时间/数字起卦，看本卦、互卦、变卦与体用生克；23 点后按次日子时，闰月按本月数。外应可记录、只存本机，不自动判读。": "邵雍時間/數字起卦，看本卦、互卦、變卦與體用生克；23 點後按次日子時，閏月按本月數。外應可記錄、只存本機，不自動判讀。", "问一件事": "問一件事", "问一件事——心里默念一件具体的事，随手一问、最快。": "問一件事——心裡默念一件具體的事，隨手一問、最快。", "问一件事——看时机与局势，九宫星门神一眼看全。": "問一件事——看時機與局勢，九宮星門神一眼看全。", "问一件事——细问局势，看用神旺衰、世应与动变。": "問一件事——細問局勢，看用神旺衰、世應與動變。", "隐私与本机数据": "隱私與本機數據", "首页四意图：问一件事、看自己、看今天、学国学，新手先选意图再进工具。": "首頁四意圖：問一件事、看自己、看今天、學國學，新手先選意圖再進工具。", "首页按意图分四路：": "首頁按意圖分四路：", "，依次填第2次到第6次。卦是从下往上记的：第1次在最下，第6次是上爻、在最上，不要填反。哪一次没看清，就只重摇那一次；已经记下的不要改。": "，依次填第2次到第6次。卦是從下往上記的：第1次在最下，第6次是上爻、在最上，不要填反。哪一次沒看清，就只重搖那一次；已經記下的不要改。", "，对照下面四种结果，这就是一爻。把结果填进「第1次 · 初爻」——它是卦最下面的一行。": "，對照下面四種結果，這就是一爻。把結果填進「第1次 · 初爻」——它是卦最下面的一行。", "；排盘口径以各板块规则清单为准。": "；排盤口徑以各板塊規則清單為準。"});
 var KEY="miyu-lang-v1", lang="zh-CN";
 try{var saved=localStorage.getItem(KEY); if(saved==="zh-Hant"||saved==="en"||saved==="zh-CN") lang=saved;}catch(e){}
 var indexes={};
@@ -8310,9 +8279,9 @@ en:["1900-2100; solar-term table; optional true solar time; late Zi hour uses th
 meihua:{"zh-CN":["本机时间或两个正整数起卦；本卦、互卦、变卦、动爻、体用生克；23 点后按次日子时，闰月按本月数；外应记录（只存本机）。","真太阳时换算、外应自动判读、精细应期、互变生克与卦气旺衰全体系。"],
 "zh-Hant":["本機時間或兩個正整數起卦；本卦、互卦、變卦、動爻、體用生克；23 點後按次日子時，閏月按本月數；外應記錄（只存本機）。","真太陽時換算、外應自動判讀、精細應期、互變生克與卦氣旺衰全體系。"],
 en:["Device-time or two-positive-integer casting; original, nuclear and changed hexagrams, moving line, Body-Use interaction; after 23:00 uses the next day, leap month counts as its month; external-omen notes saved on this device only.","True-solar conversion, automatic external-omen interpretation, fine timing, and full nuclear/changed interaction and seasonal-strength systems."]},
-liuyao:{"zh-CN":["三币摇卦或手动六爻；纳甲、八宫、六亲、世应、六神、月建日辰、旬空月破、动变、历史记录；月令旺相休囚死与简化旺衰评分；六冲六合、爻级冲合、进退神、伏吟反吟、暗动/日破、真假空破标注；三合成局按卦例严口径判定（虚一待用/实成）。","三合宽口径（两动一静即成）与入墓未排；伏神只在用神不上卦时列出，不全列。"],
-"zh-Hant":["三幣搖卦或手動六爻；納甲、八宮、六親、世應、六神、月建日辰、旬空月破、動變、歷史記錄；月令旺相休囚死與簡化旺衰評分；六沖六合、爻級沖合、進退神、伏吟反吟、暗動/日破、真假空破標註；三合成局按卦例嚴口徑判定（虛一待用/實成）。","三合寬口徑（兩動一靜即成）與入墓未排；伏神只在用神不上卦時列出，不全列。"],
-en:["Three-coin or manual lines; Najia, palace, Six Relatives, Self/Other, Six Spirits, month/day, void/month break, movement, history; seasonal strength (Wang/Xiang/Xiu/Qiu/Si by month branch) with a simplified strength score; Six Clash/Harmony, line clash/harmony, advancing/retreating spirit, Fu Yin/Fan Yin, hidden movement/day break and true/false void labels; Three Harmonies judged by the strict case-based rule (pending/completed).","The loose Three-Harmonies rule (two moving + one static) and entering-the-tomb are not implemented; Hidden Spirit is listed only when the Useful God is absent, not in full."]},
+liuyao:{"zh-CN":["手动填入六爻（自己摇好后逐爻录入，站内不自动摇卦）；纳甲、八宫、六亲、世应、六神、月建日辰、旬空月破、动变、历史记录；月令旺相休囚死与简化旺衰评分；六冲六合、爻级冲合、进退神、伏吟反吟、暗动/日破、真假空破标注；三合成局按卦例严口径判定（虚一待用/实成）。","三合宽口径（两动一静即成）与入墓未排；伏神只在用神不上卦时列出，不全列。"],
+"zh-Hant":["手動填入六爻（自己搖好後逐爻錄入，站內不自動搖卦）；納甲、八宮、六親、世應、六神、月建日辰、旬空月破、動變、歷史記錄；月令旺相休囚死與簡化旺衰評分；六沖六合、爻級沖合、進退神、伏吟反吟、暗動/日破、真假空破標註；三合成局按卦例嚴口徑判定（虛一待用/實成）。","三合寬口徑（兩動一靜即成）與入墓未排；伏神只在用神不上卦時列出，不全列。"],
+en:["Manually entered lines only (cast with three coins yourself, then enter each line; no automatic casting on site); Najia, palace, Six Relatives, Self/Other, Six Spirits, month/day, void/month break, movement, history; seasonal strength (Wang/Xiang/Xiu/Qiu/Si by month branch) with a simplified strength score; Six Clash/Harmony, line clash/harmony, advancing/retreating spirit, Fu Yin/Fan Yin, hidden movement/day break and true/false void labels; Three Harmonies judged by the strict case-based rule (pending/completed).","The loose Three-Harmonies rule (two moving + one static) and entering-the-tomb are not implemented; Hidden Spirit is listed only when the Useful God is absent, not in full."]},
 qimen:{"zh-CN":["1900–2100 本机日期时间；时家拆补转盘、阴阳遁、值符值使、九宫星门神、天地盘、空亡马星；简化倾向评分；门宫五态与部分格局标注（青龙返首/飞鸟跌穴双口径、玉女守门、三奇得使、天地人遁）。","完整特殊格局清单、真太阳时与出生地时区选择；外部推导的格局不是本站排盘字段。"],
 "zh-Hant":["1900–2100 本機日期時間；時家拆補轉盤、陰陽遁、值符值使、九宮星門神、天地盤、空亡馬星；簡化傾向評分；門宮五態與部分格局標註（青龍返首/飛鳥跌穴雙口徑、玉女守門、三奇得使、天地人遁）。","完整特殊格局清單、真太陽時與出生地時區選擇；外部推導的格局不是本站排盤欄位。"],
 en:["1900-2100 device date/time; hour-based Chai Bu rotating plate, yin/yang dun, Chief/Envoy, palaces, stars/gates/deities, plates, void and horse; simplified tendency score; gate-palace five-state and selected pattern labels.","A complete special-pattern list, true solar time, or place/time-zone selection; externally inferred patterns are not Mi Yu chart fields."]},
@@ -8533,7 +8502,7 @@ omenTitle:"梅花外应记录",omenPh:"起卦时听见/看见什么？方位、�
 faqData:{
 bazi:[["按什么时间算？","按出生地当地时间，并可按经度校正真太阳时；年月以节气交界为准，不以农历正月初一换年。"],["出生地在海外怎么办？","选出生城市，时区与经度自动带入；临近时辰交界请填精确经度。"],["不知道时辰能排吗？","可先看年月日三柱，时柱与相关判断会标注缺失，不要把三柱结论当完整命盘。"]],
 meihua:[["外应怎么记？","起卦当下所见所闻先原样记录：方位、远近、声音、动作。外应与卦象互参，不事后硬凑。"],["等距是什么意思？","外应取象讲究与起卦时刻贴近、同场出现；隔太久或无关场景不算外应。"],["数字起卦准吗？","梅花讲究不动不占：心里真有事、随手报数才起；反复重报挑卦会失真。"]],
-liuyao:[["解卦第一步看什么？","先定用神：所问之事对应哪一爻，再看用神旺衰、动静与日月生克，最后看变爻与世应。"],["静卦没动爻怎么办？","看用神与世爻旺衰及日月冲合，静卦多主事态未动、宜守不宜强求。"],["铜钱正反怎么记？","有字面为字、另一面为背；本站摇卦自动记录，手动填按页面提示逐爻录入。"]],
+liuyao:[["解卦第一步看什么？","先定用神：所问之事对应哪一爻，再看用神旺衰、动静与日月生克，最后看变爻与世应。"],["静卦没动爻怎么办？","看用神与世爻旺衰及日月冲合，静卦多主事态未动、宜守不宜强求。"],["铜钱正反怎么记？","有字的一面是正面（字），另一面是反面（背）。自己摇六次后，按页面大白话说明逐爻手动录入；本站不提供自动摇卦。"]],
 qimen:[["按什么时间起局？","按起局时刻与设备时区；人在异地时请确认设备时区与所在地一致。"],["八门怎么快速记？","休生开为三吉门，死惊伤为凶，杜景中平；但须合宫星神同看，见上方速查卡。"],["格局逢空还算吗？","本站标注成立受空：格局仍在，效力打折，不直接取消。"]],
 ziwei:[["出生地时区怎么算？","填出生城市后按当地时区与真太阳时定生时；海外出生同样选城市即可。"],["南半球怎么排？","紫微按农历生日与生时安星，不因南北半球翻转宫位；时区换算正确即可，各派对节气与子时口径有别，本站已标注。"],["不知道时辰能排吗？","命宫身宫由生时决定，时辰未知不能准确排盘，本站不提供未知时辰排盘。"]]}},
 "zh-Hant":{faq:"常見問題",gatesTitle:"奇門八門速查卡",gates:[["休門","水 · 宜休整、談判"],["生門","土 · 宜求財、生長"],["傷門","木 · 宜行動、競技"],["杜門","木 · 宜隱藏、保密"],["景門","火 · 宜展示、文書"],["死門","土 · 宜了結、祭祀"],["驚門","金 · 宜口舌、驚擾"],["開門","金 · 宜開創、求職"]],
@@ -8542,7 +8511,7 @@ omenTitle:"梅花外應記錄",omenPh:"起卦時聽見/看見什麼？方位、�
 faqData:{
 bazi:[["按什麼時間算？","按出生地當地時間，並可按經度校正真太陽時；年月以節氣交界為準。"],["出生地在海外怎麼辦？","選出生城市，時區與經度自動帶入；臨近時辰交界請填精確經度。"],["不知道時辰能排嗎？","可先看年月日三柱，時柱相關判斷會標註缺失。"]],
 meihua:[["外應怎麼記？","起卦當下所見所聞先原樣記錄：方位、遠近、聲音、動作。"],["等距是什麼意思？","外應講究與起卦時刻貼近、同場出現；隔太久不算。"],["數字起卦準嗎？","心裡真有事、隨手報數才起；反覆重報挑卦會失真。"]],
-liuyao:[["解卦第一步看什麼？","先定用神，再看旺衰動靜與日月生克，最後看變爻與世應。"],["靜卦沒動爻怎麼辦？","看用神與世爻旺衰及日月沖合，靜卦多主事態未動。"],["銅錢正反怎麼記？","有字面為字、另一面為背；本站搖卦自動記錄。"]],
+liuyao:[["解卦第一步看什麼？","先定用神，再看旺衰動靜與日月生克，最後看變爻與世應。"],["靜卦沒動爻怎麼辦？","看用神與世爻旺衰及日月沖合，靜卦多主事態未動。"],["銅錢正反怎麼記？","有字的一面是正面（字），另一面是反面（背）。自己搖六次後，按頁面說明逐爻手動錄入；本站不提供自動搖卦。"]],
 qimen:[["按什麼時間起局？","按起局時刻與設備時區；異地請確認時區一致。"],["八門怎麼快速記？","休生開三吉，死驚傷為凶，杜景中平；須合宮星神同看。"],["格局逢空還算嗎？","標註成立受空：格局仍在，效力打折。"]],
 ziwei:[["出生地時區怎麼算？","填出生城市按當地時區與真太陽時定生時。"],["南半球怎麼排？","按農曆生日與生時安星，不因南北半球翻轉宮位；時區換算正確即可。"],["不知道時辰能排嗎？","命宮身宮由生時決定，時辰未知不能準確排盤。"]]}},
 "en":{faq:"FAQ",gatesTitle:"Qimen Eight Gates quick card",gates:[["Rest 休","Water · rest, negotiation"],["Life 生","Earth · growth, income"],["Harm 伤","Wood · action, competition"],["Block 杜","Wood · hiding, privacy"],["Scene 景","Fire · display, documents"],["Death 死","Earth · closure"],["Shock 惊","Metal · disputes, alarm"],["Open 开","Metal · beginnings, careers"]],
@@ -8660,7 +8629,7 @@ a{color:var(--dai)}
 <script>
 /* v28a：底部导航抽屉、赞助板块空时隐藏、新入口简繁切换。不改五术算法与本机数据格式。 */
 (function(){"use strict";
-var HANT={"问一件事":"問一件事","心里有一件具体的事，想看看局势与变量。":"心裡有一件具體的事，想看看局勢與變量。","梅花易数":"梅花易數","随手一问，最快":"隨手一問，最快","六爻纳甲":"六爻納甲","摇钱细问，看用神":"搖錢細問，看用神","奇门遁甲":"奇門遁甲","看时机与局势":"看時機與局勢","看自己":"看自己","用生辰排一张属于自己的盘，慢慢认识自己。":"用生辰排一張屬於自己的盤，慢慢認識自己。","八字排盘":"八字排盤","生辰四柱与大运":"生辰四柱與大運","紫微斗数":"紫微斗數","十二宫看人生各面":"十二宮看人生各面","看今天":"看今天","先看看今天叫什么名字，再翻一张今日卡。":"先看看今天叫什麼名字，再翻一張今日卡。","今日干支":"今日干支","今天的时间名字":"今天的時間名字","今日密语卡":"今日密語卡","翻一张，收藏打卡":"翻一張，收藏打卡","学国学":"學國學","工具之外，读原文，懂道理。":"工具之外，讀原文，懂道理。","书房":"書房","古籍浏览与阅读":"古籍瀏覽與閱讀","国学入门":"國學入門","三篇短文慢慢读":"三篇短文慢慢讀","首页":"首頁","问事":"問事","排盘":"排盤","本机":"本機","首":"首","问":"問","盘":"盤","书":"書","机":"機","关闭":"關閉","表单、六爻历史、收藏与打卡只存这台设备，可在各板块里清除；生辰不上传。":"表單、六爻歷史、收藏與打卡只存這台設備，可在各板塊裡清除；生辰不上傳。","拾趣阁":"拾趣閣","今日卡、收藏与打卡":"今日卡、收藏與打卡","三篇短文":"三篇短文","AI 深度分析":"AI 深度分析","生成提示词，自己拿去问":"生成提示詞，自己拿去問","反馈":"反饋","有问题或建议，写信告诉站长":"有問題或建議，寫信告訴站長","注意事项":"注意事項","随时再看一遍边界说明":"隨時再看一遍邊界說明","更多":"更多","用生辰看自己":"用生辰看自己"};
+var HANT={"问一件事":"問一件事","心里有一件具体的事，想看看局势与变量。":"心裡有一件具體的事，想看看局勢與變量。","梅花易数":"梅花易數","随手一问，最快":"隨手一問，最快","六爻纳甲":"六爻納甲","手动填爻，看用神":"手動填爻，看用神","奇门遁甲":"奇門遁甲","看时机与局势":"看時機與局勢","看自己":"看自己","用生辰排一张属于自己的盘，慢慢认识自己。":"用生辰排一張屬於自己的盤，慢慢認識自己。","八字排盘":"八字排盤","生辰四柱与大运":"生辰四柱與大運","紫微斗数":"紫微斗數","十二宫看人生各面":"十二宮看人生各面","看今天":"看今天","先看看今天叫什么名字，再翻一张今日卡。":"先看看今天叫什麼名字，再翻一張今日卡。","今日干支":"今日干支","今天的时间名字":"今天的時間名字","今日密语卡":"今日密語卡","翻一张，收藏打卡":"翻一張，收藏打卡","学国学":"學國學","工具之外，读原文，懂道理。":"工具之外，讀原文，懂道理。","书房":"書房","古籍浏览与阅读":"古籍瀏覽與閱讀","国学入门":"國學入門","三篇短文慢慢读":"三篇短文慢慢讀","首页":"首頁","问事":"問事","排盘":"排盤","本机":"本機","首":"首","问":"問","盘":"盤","书":"書","机":"機","关闭":"關閉","表单、六爻历史、收藏与打卡只存这台设备，可在各板块里清除；生辰不上传。":"表單、六爻歷史、收藏與打卡只存這台設備，可在各板塊裡清除；生辰不上傳。","拾趣阁":"拾趣閣","今日卡、收藏与打卡":"今日卡、收藏與打卡","三篇短文":"三篇短文","AI 深度分析":"AI 深度分析","生成提示词，自己拿去问":"生成提示詞，自己拿去問","反馈":"反饋","有问题或建议，写信告诉站长":"有問題或建議，寫信告訴站長","注意事项":"注意事項","随时再看一遍边界说明":"隨時再看一遍邊界說明","更多":"更多","用生辰看自己":"用生辰看自己"};
 function lang(){try{return localStorage.getItem("miyu-lang-v1")==="zh-Hant"?"zh-Hant":"zh-CN"}catch(e){return "zh-CN"}}
 function tr(zh){return lang()==="zh-Hant"?(HANT[zh]||zh):zh}
 function applyI18n(){
@@ -8675,11 +8644,11 @@ function applyI18n(){
  });
 }
 var SHEETS={
- ask:{title:"问一件事",links:[["#meihua","梅花易数","随手一问，最快"],["#liuyao","六爻纳甲","摇钱细问，看用神"],["#qimen","奇门遁甲","看时机与局势"]]},
+ ask:{title:"问一件事",links:[["#meihua","梅花易数","随手一问，最快"],["#liuyao","六爻纳甲","手动填爻，看用神"],["#qimen","奇门遁甲","看时机与局势"]]},
  chart:{title:"看自己",links:[["#bazi","八字排盘","生辰四柱与大运"],["#ziwei","紫微斗数","十二宫看人生各面"]]},
- local:{title:"本机与更多",note:true,links:[["#today","今日干支","今天的时间名字"],["#fun","拾趣阁","今日卡、收藏与打卡"],["#intro","国学入门","三篇短文"],["#aiPrompt","AI 深度分析","生成提示词，自己拿去问"],["#feedback","反馈","有问题或建议，写信告诉站长"],["#gateReview","注意事项","随时再看一遍边界说明"]]}
+ local:{title:"本机与更多",note:true,links:[["#today","今日干支","今天的时间名字"],["#fun","拾趣阁","今日卡、收藏与打卡"],["#intro","国学入门","三篇短文"],["#aiPrompt","AI 深度分析","生成提示词，自己拿去问"],["#feedback","反馈","有问题或建议，写信告诉站长"],["#about","详细介绍","五术怎么选、口径与隐私"],["#changelog","更新日志","每个版本改了什么"],["#gateReview","注意事项","随时再看一遍边界说明"]]}
 };
-HANT["本机与更多"]="本機與更多";HANT["站长入口"]="站長入口";HANT["书库"]="書庫";
+HANT["本机与更多"]="本機與更多";HANT["详细介绍"]="詳細介紹";HANT["五术怎么选 · 更新日志"]="五術怎麼選 · 更新日誌";HANT["五术怎么选、口径与隐私"]="五術怎麼選、口徑與隱私";HANT["更新日志"]="更新日誌";HANT["每个版本改了什么"]="每個版本改了什麼";HANT["站长入口"]="站長入口";HANT["书库"]="書庫";
 var sheet=document.getElementById("bottomSheet"),title=document.getElementById("sheetTitle"),
  links=document.getElementById("sheetLinks"),note=document.getElementById("sheetNote"),
  btns=Array.prototype.slice.call(document.querySelectorAll(".bottom-nav [data-sheet]")),openKey=null;
@@ -9291,15 +9260,60 @@ document.addEventListener("change",function(e){
 if(e.target&&e.target.id==="miyuLang")setTimeout(function(){
 applyI18n();refreshProfileBars();syncGateSummary();
 expertUpdaters.forEach(function(u){u()});
-var reset=$("shakeReset");
-if(reset&&lang()==="zh-Hant"){
-reset.textContent=reset.textContent.replace("中止本次摇卦","中止本次搖卦")
-.replace("确认中止","確認中止").replace("已摇","已搖").replace("重新摇","重新搖");
-}
 },0);
 });
 applyI18n();
 })();
 </script>
+
+<style>
+/* ===== v28c：详细介绍 / 更新日志 / 六爻手动摇法说明 ===== */
+#about{--t:#31556e;--tdeep:#27465c;--t2:#7a4510;--tint:#dbe7ee}
+#changelog{--t:#7a4510;--tdeep:#63370c;--t2:#31556e;--tint:#eed7b2}
+@media (prefers-color-scheme: dark){
+#about{--t:#9fc3d8;--tdeep:#b7d4e6;--tint:#1c2b36}
+#changelog{--t:#f0bd72;--tdeep:#f5cf96;--tint:#38240e}
+}
+.howto{border:1px solid var(--line2);border-radius:14px;background:var(--paper-2,var(--card2));padding:16px 18px 12px;margin-bottom:16px}
+.howto h3{margin:0 0 10px;font-size:17px}
+.howto-steps{margin:0 0 12px;padding-left:1.4em;color:var(--ink2)}
+.howto-steps li{margin-bottom:7px}
+.howto-map{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.howto-map li{border:1px solid var(--line2);border-radius:10px;padding:9px 12px;background:var(--card)}
+.howto-map b{display:block}
+.howto-map span{color:var(--ink2);font-size:14.5px}
+.howto-note{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+@media (max-width:640px){.howto-map{grid-template-columns:1fr}.howto{padding:14px 14px 10px}}
+.dc-rows{display:grid;gap:0;margin-bottom:8px}
+.dc-row{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:13px 2px;border-bottom:1px solid var(--line2)}
+.dc-row:last-child{border-bottom:0}
+.dc-row h3{margin:2px 0 0;font-size:16.5px}
+.dc-row h3 a{text-decoration:none}
+.dc-row h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.dc-row p{margin:0;color:var(--ink2)}
+.dc-sub{margin:26px 0 12px;font-size:18px}
+.dc-arts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dc-art{border:1px solid var(--line2);border-radius:14px;background:var(--paper-2,var(--card2));padding:15px 17px 11px}
+.dc-art h4{margin:0 0 8px;font-size:16.5px}
+.dc-art h4 a{text-decoration:none}
+.dc-art h4 a:hover{text-decoration:underline;text-underline-offset:4px}
+.dc-art p{margin:0 0 7px;color:var(--ink2);font-size:15px}
+.dc-layers{margin:0 0 10px;padding-left:1.4em;color:var(--ink2)}
+.dc-layers li{margin-bottom:6px}
+.dc-note{color:var(--ink2);margin:0}
+.dc-list{margin:0;padding-left:1.3em;color:var(--ink2)}
+.dc-list li{margin-bottom:6px}
+@media (max-width:760px){.dc-arts{grid-template-columns:1fr}.dc-row{grid-template-columns:1fr;gap:3px}}
+.dc-log{list-style:none;margin:0;padding:0}
+.dc-ver{padding:16px 2px;border-bottom:1px solid var(--line2)}
+.dc-ver:last-child{border-bottom:0;padding-bottom:4px}
+.dc-ver-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.dc-badge{font-weight:800;font-size:13px;color:#fff;background:var(--tdeep);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.dc-ver-now .dc-badge{background:var(--accent)}
+.dc-ver-head time{color:var(--ink3);font-size:13.5px}
+.dc-ver-head h3{margin:0;font-size:16.5px}
+.dc-ver ul{margin:0;padding-left:1.3em;color:var(--ink2)}
+.dc-ver li{margin-bottom:5px}
+</style>
 </body>
 </html>
